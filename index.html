@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سباق الأسئلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لعبة سهرة بين الربع، خفيفة وسريعة
+   IDEA: لوحة مسابقة تلفزيونية بالليل
+   PICTURE: السؤال نفسه بخط كبير مع عداد يتناقص
+   COLOUR and TYPE: ليلي بنفسجي غامق، ذهبي للفعل، أخضر/أحمر للنتيجة؛ Lalezar للعناوين وTajawal للنص
+   LAYOUT: عمود واحد بعرض الجوال */
+:root{color-scheme:dark;--bg:#160f2c;--card:#231a45;--line:#3a2d6b;--ink:#f4effd;--mut:#b8acd9;--gold:#ffb72b;--ok:#3fd68b;--bad:#ff6b7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#3b2350 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:16px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font:28px Lalezar,Tajawal,sans-serif;color:var(--gold)}
+.code{font:700 15px/1 Tajawal;letter-spacing:.12em;color:var(--mut);direction:ltr}
+h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h1{font-size:38px}h2{font-size:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+input{width:100%;font:500 18px Tajawal,sans-serif;color:var(--ink);background:#1c1538;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+input:focus{border-color:var(--gold)}
+input.cd{direction:ltr;text-align:center;letter-spacing:.3em;text-transform:uppercase;font-weight:800}
+button{font:800 18px Tajawal,sans-serif;border:0;border-radius:14px;padding:14px 18px;min-height:52px;cursor:pointer;width:100%;color:#2a1a00;background:var(--gold)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #fff6;outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
+.or{text-align:center;color:var(--mut);margin:16px 0 6px;font-size:15px}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.how p{margin:6px 0;color:var(--mut)}.how b{color:var(--ink)}
+.big{font:clamp(44px,14vw,72px)/1 Lalezar,sans-serif;color:var(--gold);letter-spacing:.1em;direction:ltr;text-align:center;margin:6px 0}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:#2f245a;border-radius:99px;padding:6px 14px;font-weight:700}
+.chip.me{outline:2px solid var(--gold)}
+.chip.on{background:#1f4b3a}
+.seg{display:flex;gap:8px}.seg button{background:#2f245a;color:var(--ink)}.seg button.sel{background:var(--gold);color:#2a1a00}
+.qnum{color:var(--mut);font-weight:700;font-size:15px}
+.q{font:clamp(28px,7.5vw,40px)/1.25 Lalezar,sans-serif;margin:10px 0 18px;text-wrap:balance}
+.bar{height:10px;background:#2f245a;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .25s linear}
+.tm{display:flex;justify-content:space-between;color:var(--mut);font-size:15px}
+.note{color:var(--mut);font-size:15px;text-align:center;margin-top:10px}
+.ans{background:#1f4b3a;border-radius:16px;padding:12px 16px;margin:8px 0 14px;font-weight:800;font-size:20px}
+.ans small{display:block;color:#a6e9c8;font-weight:500;font-size:14px}
+.rl{list-style:none;padding:0;margin:0}
+.rl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.rl li:last-child{border:0}
+.rk{font:22px Lalezar,sans-serif;color:var(--mut);text-align:center}
+.nm{font-weight:800}.nm .y{color:var(--gold);font-size:13px;margin-inline-start:6px}
+.tot{font-weight:800;font-size:19px;white-space:nowrap;direction:ltr}
+.sub{grid-column:2/4;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.pod{display:flex;align-items:flex-end;gap:8px;margin:20px 0 6px}
+.pod div{flex:1;text-align:center;border-radius:14px 14px 4px 4px;padding:10px 6px;background:#2f245a}
+.pod .p1{background:linear-gradient(#ffcf5e,#e89a10);color:#2a1a00;min-height:150px}
+.pod .p2{min-height:115px}.pod .p3{min-height:90px}
+.pod b{display:block;font-size:17px;overflow-wrap:anywhere}.pod span{font:26px Lalezar,sans-serif}
+.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="logo">سباق الأسئلة</div><div class="code" id="codeTag"></div></div>
+  <div id="app"><p class="note">جاري التحميل…</p></div>
+</main>
+<script>
+{
+const TL = 20; // ثواني لكل سؤال
+const BANK = [
+ ["ما عاصمة اليابان؟",["طوكيو"]],
+ ["كم عدد أجزاء القرآن الكريم؟",["30","ثلاثين","ثلاثون"]],
+ ["كم عدد سور القرآن الكريم؟",["114"]],
+ ["ما أطول سورة في القرآن الكريم؟",["البقرة","سورة البقرة"]],
+ ["ما أكبر قارة في العالم مساحةً؟",["آسيا","اسيا"]],
+ ["ما أطول نهر في العالم؟",["النيل","نهر النيل"]],
+ ["ما عاصمة أستراليا؟",["كانبرا"]],
+ ["كم عدد لاعبي الفريق الواحد في كرة القدم داخل الملعب؟",["11","احدعشر","أحد عشر"]],
+ ["ما أسرع حيوان بري؟",["الفهد","فهد"]],
+ ["كم ضلعًا للشكل السداسي؟",["6","سته","ستة"]],
+ ["ما الكوكب الملقب بالكوكب الأحمر؟",["المريخ"]],
+ ["ما أكبر كوكب في المجموعة الشمسية؟",["المشتري"]],
+ ["في أي سنة ميلادية أُعلن توحيد المملكة العربية السعودية؟",["1932"]],
+ ["ما عاصمة كندا؟",["أوتاوا","اوتاوا","اوتاوه"]],
+ ["كم يومًا في السنة الكبيسة؟",["366"]],
+ ["ما العنصر الكيميائي الذي رمزه O؟",["الأكسجين","الاكسجين","اكسجين","أكسجين"]],
+ ["ما أعلى جبل في العالم؟",["إيفرست","ايفرست","افرست","جبل ايفرست"]],
+ ["ما أكبر محيط في العالم؟",["الهادئ","المحيط الهادئ","الهادي","الباسيفيكي"]],
+ ["كم عدد أركان الإسلام؟",["5","خمسه","خمسة"]],
+ ["ما عملة اليابان؟",["الين","ين"]],
+ ["ما عاصمة تركيا؟",["أنقرة","انقره"]],
+ ["كم ثانية في الساعة الواحدة؟",["3600"]],
+ ["ما أصغر دولة في العالم مساحةً؟",["الفاتيكان","فاتيكان"]],
+ ["كم قلبًا للأخطبوط؟",["3","ثلاثه","ثلاثة"]],
+ ["ما أكبر صحراء رملية في السعودية؟",["الربع الخالي","ربع الخالي"]],
+ ["أي مدينة تُلقب بمدينة الضباب؟",["لندن"]],
+ ["كم عدد كواكب المجموعة الشمسية؟",["8","ثمانيه","ثمانية"]],
+ ["ما عاصمة البرازيل؟",["برازيليا"]],
+ ["كم عدد عظام جسم الإنسان البالغ؟",["206"]],
+ ["ما الحيوان الملقب بسفينة الصحراء؟",["الجمل","جمل","البعير","الناقة"]],
+ ["ما أكبر عضو في جسم الإنسان؟",["الجلد","جلد"]],
+ ["ما الغاز الذي تمتصه النباتات لصنع غذائها؟",["ثاني أكسيد الكربون","ثاني اكسيد الكربون","co2"]],
+ ["في أي مدينة يقع برج خليفة؟",["دبي"]],
+ ["كم عدد ألوان قوس قزح؟",["7","سبعه","سبعة"]],
+ ["ما أكبر دولة عربية مساحةً؟",["الجزائر","جزائر"]],
+ ["ما عاصمة منطقة القصيم؟",["بريدة","بريده"]],
+ ["ما أكبر حيوان ثديي في العالم؟",["الحوت الأزرق","الحوت الازرق","الحوت"]],
+ ["كم عدد أسنان الإنسان البالغ مع ضروس العقل؟",["32"]],
+ ["ما عاصمة إسبانيا؟",["مدريد"]],
+ ["كم عدد حروف اللغة العربية؟",["28"]],
+ ["ما عاصمة كوريا الجنوبية؟",["سيول","سول"]],
+ ["ما أقرب كوكب إلى الشمس؟",["عطارد"]],
+ ["ما المادة التي تعطي النبات لونه الأخضر؟",["الكلوروفيل","اليخضور","كلوروفيل"]],
+ ["كم دقيقة في اليوم الواحد؟",["1440"]],
+ ["ما عاصمة إيطاليا؟",["روما"]]
+];
+const LINES = {
+  fast:["أسرع من البرق!","ما شاء الله، حاضر الذهن","صاروخ، ما لحقنا نشوفك"],
+  ok:["صح، بس على مهلك","جبتها، الحمد لله","صحيحة ولو متأخرة شوي"],
+  bad:["قريب… بس لا","وش ذا الجواب؟ 😂","المرة الجاية إن شاء الله"],
+  none:["نايم؟ 😴","الجوال طاح من يدك؟","ولا حرف!"]
+};
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DB = 'https://yzeedplay-default-rtdb.europe-west1.firebasedatabase.app';
+const PID = 'p' + Math.random().toString(36).slice(2,10);
+let R = null, code = '', myName = '', isHost = false, solo = false;
+let G = null, order = [], hostT0 = 0, lastKey = '', nPick = 10;
+let L = {k:'', start:0, sent:false};
+
+try { myName = localStorage.getItem('qname') || ''; } catch(e) {}
+const hashCode = ((new URLSearchParams(location.search)).get('r') || (location.hash || '').replace('#','')).toUpperCase();
+
+// ---------- غرفة Firebase ----------
+function fbRoom(c){
+  const base = DB + '/rooms/' + c;
+  let tree = {}, me = {}, subs = [], seenAt = {}, q = Promise.resolve(), es = null, hb = null;
+  const notify = () => subs.forEach(f => { try { f({}); } catch(e) {} });
+  function setAt(path, data){
+    const parts = path.split('/').filter(Boolean), now = Date.now();
+    if(!parts.length){ tree = (data && typeof data === 'object') ? data : {}; Object.keys(tree).forEach(k => seenAt[k] = now); return; }
+    seenAt[parts[0]] = now;
+    let o = tree;
+    for(let i = 0; i < parts.length - 1; i++){ if(!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
+    const last = parts[parts.length-1];
+    if(data === null) delete o[last]; else o[last] = data;
+  }
+  const send = (method, path, body) => { q = q.then(() => fetch(base + path + '.json', {method, body: body === undefined ? undefined : JSON.stringify(body)}).catch(() => {})); return q; };
+  const room = {
+    open(){
+      es = new EventSource(base + '.json');
+      es.addEventListener('put', e => { try { const m = JSON.parse(e.data); setAt(m.path, m.data); notify(); } catch(x) {} });
+      es.addEventListener('patch', e => { try { const m = JSON.parse(e.data); for(const k in m.data) setAt(m.path.replace(/\/$/,'') + '/' + k, m.data[k]); notify(); } catch(x) {} });
+      hb = setInterval(() => room.presence({s: Date.now()}), 5000);
+    },
+    peers(){
+      const now = Date.now();
+      return Object.keys(tree).filter(k => k === PID || (now - (seenAt[k] || 0) < 16000 && tree[k] && typeof tree[k] === 'object'))
+        .map(k => ({peer:k, sameTab:k === PID, isMe:k === PID, kind:'viewer', presence: k === PID ? me : tree[k]}));
+    },
+    presence(patch){
+      const n = {...me}; for(const k in patch){ if(patch[k] === null) delete n[k]; else n[k] = patch[k]; } me = n;
+      tree[PID] = me; notify();
+      return send('PATCH', '/' + PID, patch);
+    },
+    onPeers(f){ subs.push(f); return () => {}; },
+    leave(all){ if(es) es.close(); clearInterval(hb); return send('DELETE', all ? '' : '/' + PID); }
+  };
+  return room;
+}
+
+// ---------- مطابقة الإجابات ----------
+function norm(s){
+  s = String(s || '').trim().toLowerCase();
+  s = s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  s = s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  s = s.replace(/[^\p{L}\p{N}\s]/gu,' ');
+  return s.split(/\s+/).filter(Boolean).map(w => (w.length > 3 && w.startsWith('ال')) ? w.slice(2) : w).join('');
+}
+function lev(a,b){
+  const m=a.length,n=b.length; let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}
+  return p[n];
+}
+function match(v, answers){
+  const nv = norm(v); if(!nv) return false;
+  if(/^\d+$/.test(nv)) return answers.some(a => norm(a) === nv);
+  return answers.some(a => { const na = norm(a); if(na === nv) return true; if(/^\d+$/.test(na)) return false;
+    const tol = na.length <= 3 ? 0 : na.length <= 6 ? 1 : 2; return lev(na, nv) <= tol; });
+}
+function pick(arr, seed){ let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))|0; return arr[Math.abs(h)%arr.length]; }
+
+// ---------- قراءة الحالة ----------
+const players = () => R.peers().filter(p => p.kind === 'viewer' && p.presence && typeof p.presence.n === 'string' && p.presence.n);
+function hostState(){
+  const h = R.peers().find(p => p.presence && p.presence.g && typeof p.presence.g === 'object');
+  const g = h && h.presence.g; if(!g) return null;
+  if(!['lobby','q','r','end'].includes(g.ph)) return null;
+  return g;
+}
+const me = () => R.peers().find(p => p.sameTab) || {presence:{}, peer:'me'};
+
+// ---------- منطق المضيف ----------
+function setG(patch){ G = {...G, ...patch}; R.presence({g:G}).catch(()=>{}); }
+function startGame(){
+  const idx = BANK.map((_,i)=>i);
+  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  order = idx.slice(0, nPick);
+  G = {...G, gid: Math.random().toString(36).slice(2,7), n: order.length, sc: {}};
+  startQ(0);
+}
+function startQ(i){ hostT0 = Date.now(); setG({ph:'q', qi:i, q:order[i], res:null}); }
+function score(){
+  const g = G, ans = BANK[g.q][1], sc = {...g.sc}, res = [];
+  for(const p of players()){
+    const a = p.presence.a, has = a && a.gid === g.gid && a.qi === g.qi;
+    const v = has ? String(a.v || '').slice(0,40) : '';
+    const ms = has ? Math.min(Math.max(+a.ms || 0, 0), TL*1000) : TL*1000;
+    const ok = has && match(v, ans);
+    const pts = ok ? Math.max(200, Math.round(1000 - 800 * ms / (TL*1000))) : 0;
+    const nm = String(p.presence.n).slice(0,20);
+    sc[p.peer] = [nm, (sc[p.peer] ? sc[p.peer][1] : 0) + pts];
+    res.push([p.peer, ok ? 1 : 0, pts, v, has ? 1 : 0]);
+  }
+  setG({ph:'r', sc, res});
+}
+function hostTick(){
+  if(!isHost || !G) return;
+  const ps = players();
+  if(G.ph === 'q'){
+    const all = ps.length && ps.every(p => { const a = p.presence.a; return a && a.gid === G.gid && a.qi === G.qi; });
+    if(all || Date.now() - hostT0 > TL*1000 + 1500) score();
+  } else if(G.ph === 'r'){
+    if(ps.length && ps.every(p => p.presence.rd === G.gid + ':' + G.qi)) next();
+  }
+}
+function next(){ if(G.qi + 1 >= G.n) setG({ph:'end', res:null}); else startQ(G.qi + 1); }
+
+// ---------- الدخول ----------
+function home(){
+  lastKey = 'home';
+  $('#codeTag').textContent = '';
+  app.innerHTML = `<div class="pop">
+    <h1>وش اسمك؟</h1>
+    <input id="nm" maxlength="20" placeholder="اسمك يطلع للكل" autocomplete="off">
+    <div class="row"><button id="mk">سوّ غرفة</button></div>
+    <p class="or">أو ادخل غرفة صاحبك</p>
+    <input id="cd" class="cd" maxlength="4" placeholder="الكود" autocomplete="off" inputmode="latin">
+    <div class="row"><button id="jn" class="ghost">ادخل</button></div>
+    <p class="err" id="er"></p>
+    <div class="card how"><h2>كيف تلعب؟</h2>
+      <p>سؤال واحد يطلع للكل بنفس اللحظة.</p>
+      <p>اكتب إجابتك من جوالك (كلمة أو رقم). الأخطاء الإملائية البسيطة مقبولة.</p>
+      <p>الصح الأسرع ياخذ <b>1000</b> نقطة، وتنزل كل ما تأخرت لين <b>200</b>. الغلط صفر.</p>
+      <p>بعد كل سؤال يطلع ترتيب الكل مع تعليق على كل واحد.</p>
+      <p>اضغط «جاهز»، وأول ما يجهز الكل يبدأ السؤال اللي بعده.</p>
+      <p>اللي يجمع أكثر نقاط في النهاية يفوز.</p>
+    </div></div>`;
+  $('#nm').value = myName;
+  if(/^[A-Z0-9]{4}$/.test(hashCode)) $('#cd').value = hashCode;
+  $('#mk').onclick = () => enter(true);
+  $('#jn').onclick = () => enter(false);
+}
+async function enter(host){
+  const nm = $('#nm').value.trim().slice(0,20), er = $('#er');
+  if(!nm){ er.textContent = 'اكتب اسمك أول'; $('#nm').focus(); return; }
+  myName = nm; try { localStorage.setItem('qname', nm); } catch(e) {}
+  let c = host ? Array.from({length:4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('') : $('#cd').value.trim().toUpperCase();
+  if(!host && !/^[A-Z0-9]{4}$/.test(c)){ er.textContent = 'الكود أربع خانات'; return; }
+  er.textContent = 'لحظة…';
+  if(!host){
+    try {
+      const r = await fetch(DB + '/rooms/' + c + '.json?shallow=true');
+      const d = await r.json();
+      if(!d){ er.textContent = 'ما فيه غرفة بهالكود، تأكد منه'; return; }
+    } catch(e) { er.textContent = 'تأكد من الإنترنت وجرب مرة ثانية'; return; }
+  }
+  const room = fbRoom(c);
+  room.open();
+  go(room, c, host, false);
+}
+function go(room, c, host, isSolo){
+  R = room; code = c; isHost = host; solo = isSolo;
+  $('#codeTag').textContent = isSolo ? '' : code;
+  const base = {n: myName};
+  if(host){ G = {ph:'lobby', qi:-1, gid:'', sc:{}}; base.g = G; }
+  R.presence(base).catch(()=>{});
+  R.onPeers(() => draw(), () => {});
+  draw();
+}
+window.addEventListener('pagehide', () => { if(R && !isHost) R.leave(false); });
+window.addEventListener('keydown', e => { if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'av') $('#sb') && $('#sb').click(); });
+
+// ---------- الرسم ----------
+function rankList(g){
+  return Object.entries(g.sc || {}).filter(([,v]) => Array.isArray(v)).sort((a,b) => (+b[1][1]||0) - (+a[1][1]||0));
+}
+function draw(){
+  if(!R) return;
+  const g = hostState(), mine = me();
+  if(!g){ if(lastKey !== 'wait'){ lastKey = 'wait'; app.innerHTML = `<div class="card pop"><h2>ننتظر صاحب الغرفة…</h2><p class="note">تأكد من الكود <b>${esc(code)}</b>، أو صاحب الغرفة طلع منها.</p><button class="ghost" id="bk">رجوع</button></div>`; $('#bk').onclick = leave; } return; }
+  const q = BANK[g.q] || null;
+
+  if(g.ph === 'lobby'){
+    const key = 'lobby';
+    if(lastKey !== key){ lastKey = key;
+      app.innerHTML = `<div class="pop">
+        ${solo ? '<h2>تجربة لحالك</h2>' : `<p class="note" style="margin:0">كود الغرفة</p><div class="big">${esc(code)}</div>
+        <div class="row" style="margin-top:4px"><button id="sh">شارك الرابط</button><button class="ghost" id="cp">انسخ الكود</button></div>
+        <p class="note">أرسل الرابط لربعك، وكل واحد يدخل من جواله.</p>`}
+        <div class="card"><b>اللاعبين (<span id="pc">0</span>)</b><div class="pl" id="pl"></div></div>
+        ${isHost ? `<div class="card"><b>عدد الأسئلة</b><div class="seg" style="margin-top:10px">${[5,10,15].map(n=>`<button data-n="${n}" class="${n===nPick?'sel':''}">${n}</button>`).join('')}</div></div>
+        <button id="go">ابدأ اللعب</button>` : '<p class="note">ننتظر صاحب الغرفة يبدأ…</p>'}
+        <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
+      const sh = $('#sh'); if(sh) sh.onclick = () => { const url = location.origin + location.pathname + '?r=' + code;
+        if(navigator.share) navigator.share({title:'سباق الأسئلة', text:'تعال العب معي! الكود: ' + code, url}).catch(()=>{});
+        else navigator.clipboard.writeText(url).then(() => sh.textContent = 'تم نسخ الرابط ✓', () => sh.textContent = url); };
+      const cp = $('#cp'); if(cp) cp.onclick = () => navigator.clipboard.writeText(code).then(() => cp.textContent = 'تم النسخ ✓', () => cp.textContent = code);
+      app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { nPick = +b.dataset.n; app.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('sel', x === b)); });
+      const gb = $('#go'); if(gb) gb.onclick = startGame;
+      $('#bk').onclick = leave;
+    }
+    const ps = players();
+    $('#pc').textContent = ps.length;
+    $('#pl').innerHTML = ps.map(p => `<span class="chip ${p.sameTab?'me':''}">${esc(p.presence.n)}${p.sameTab?' (أنت)':''}</span>`).join('');
+    return;
+  }
+
+  if(g.ph === 'q' && q){
+    const k = g.gid + ':' + g.qi;
+    if(L.k !== k){ L = {k, start: Date.now(), sent: false}; }
+    const left = Math.max(0, TL - (Date.now() - L.start)/1000);
+    if(left <= 0 && !L.sent){ L.sent = true; R.presence({a:{gid:g.gid, qi:g.qi, v:'', ms:TL*1000}}).catch(()=>{}); }
+    const key = 'q' + k + (L.sent ? 's' : '');
+    if(lastKey !== key){ lastKey = key;
+      app.innerHTML = `<div class="pop">
+        <div class="qnum">سؤال ${g.qi+1} من ${g.n}</div>
+        <div class="q">${esc(q[0])}</div>
+        <div class="bar"><i id="br"></i></div><div class="tm"><span id="tl"></span><span id="ac"></span></div>
+        ${L.sent ? `<div class="card" style="text-align:center"><b>${L.v ? 'وصلت إجابتك: ' + esc(L.v) : 'خلص وقتك'}</b><p class="note" style="margin:4px 0 0">ننتظر الباقين…</p></div>`
+          : `<div style="margin-top:14px"><input id="av" maxlength="40" placeholder="إجابتك" autocomplete="off"></div><div class="row"><button id="sb">أرسل</button></div>`}
+      </div>`;
+      const sb = $('#sb');
+      if(sb){ const av = $('#av'); av.focus({preventScroll:true});
+        sb.onclick = () => { const v = av.value.trim(); if(!v) { av.focus(); return; }
+          L.sent = true; L.v = v.slice(0,40); R.presence({a:{gid:g.gid, qi:g.qi, v:L.v, ms:Date.now()-L.start}}).catch(()=>{}); draw(); }; }
+    }
+    const ps = players(), done = ps.filter(p => { const a = p.presence.a; return a && a.gid === g.gid && a.qi === g.qi; }).length;
+    $('#br').style.width = (left / TL * 100) + '%';
+    $('#tl').textContent = Math.ceil(left) + ' ثانية';
+    $('#ac').textContent = `جاوب ${done} من ${ps.length}`;
+    return;
+  }
+
+  if(g.ph === 'r' && q){
+    const rdv = g.gid + ':' + g.qi, imReady = mine.presence.rd === rdv;
+    const key = 'r' + rdv + (imReady ? 'y' : '');
+    if(lastKey !== key){ lastKey = key;
+      const res = {}; (Array.isArray(g.res) ? g.res : []).forEach(r => { if(Array.isArray(r)) res[r[0]] = r; });
+      const fastest = (Array.isArray(g.res) ? g.res : []).filter(r => r[1]).sort((a,b) => b[2]-a[2])[0];
+      const rows = rankList(g).map(([peer,[nm,tot]], i) => {
+        const r = res[peer], ok = r && r[1], pts = r ? +r[2]||0 : 0;
+        const pool = !r || !r[4] ? LINES.none : ok ? (fastest && fastest[0] === peer ? LINES.fast : LINES.ok) : (r[3] ? LINES.bad : LINES.none);
+        const line = pick(pool, peer + rdv);
+        return `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer === mine.peer ? '<span class="y">أنت</span>' : ''}</span><span class="tot">${+tot||0}</span>
+          <span class="sub"><span class="${ok?'ok':'bad'}">${r && r[3] ? esc(r[3]) : '—'} ${ok ? `+${pts}` : ''}</span><span>${esc(line)}</span></span></li>`;
+      }).join('');
+      app.innerHTML = `<div class="pop">
+        <div class="qnum">سؤال ${g.qi+1} من ${g.n}</div>
+        <div class="ans"><small>الإجابة الصحيحة</small>${esc(q[1][0])}</div>
+        <div class="card"><ul class="rl">${rows}</ul></div>
+        <button id="rd" ${imReady?'disabled':''}>${imReady ? 'جاهز ✓' : (g.qi+1 >= g.n ? 'جاهز للنتيجة' : 'جاهز')}</button>
+        <p class="note" id="rc"></p>
+        ${isHost && !solo ? '<div class="row"><button class="ghost" id="fx">التالي بدون انتظار</button></div>' : ''}
+      </div>`;
+      $('#rd').onclick = () => { R.presence({rd: rdv}).catch(()=>{}); };
+      const fx = $('#fx'); if(fx) fx.onclick = next;
+    }
+    const ps = players();
+    $('#rc').textContent = `جاهز ${ps.filter(p => p.presence.rd === rdv).length} من ${ps.length}`;
+    return;
+  }
+
+  if(g.ph === 'end'){
+    const key = 'end' + g.gid;
+    if(lastKey !== key){ lastKey = key;
+      const rl = rankList(g), top = rl.slice(0,3);
+      const pod = [top[1], top[0], top[2]].map((t,i) => t ? `<div class="p${[2,1,3][i]}"><span>${[2,1,3][i]}</span><b>${esc(t[1][0])}</b>${+t[1][1]||0}</div>` : '<div style="visibility:hidden"></div>').join('');
+      app.innerHTML = `<div class="pop">
+        <h1 style="text-align:center">${top[0] ? 'الفايز: ' + esc(top[0][1][0]) : 'انتهت اللعبة'}</h1>
+        ${solo ? '' : `<div class="pod">${pod}</div>`}
+        <div class="card"><ul class="rl">${rl.map(([peer,[nm,tot]], i) => `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer===mine.peer?'<span class="y">أنت</span>':''}</span><span class="tot">${+tot||0}</span></li>`).join('')}</ul></div>
+        ${isHost ? '<button id="ag">جولة جديدة</button>' : '<p class="note">صاحب الغرفة يقدر يبدأ جولة جديدة</p>'}
+        <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
+      const ag = $('#ag'); if(ag) ag.onclick = () => setG({ph:'lobby', qi:-1, sc:{}, res:null});
+      $('#bk').onclick = leave;
+    }
+  }
+}
+function leave(){ try { R && R.leave(isHost); } catch(e) {} R = null; G = null; isHost = false; L = {k:''}; home(); }
+
+setInterval(() => { if(R){ hostTick(); draw(); } }, 250);
+home();
+}
+</script>
+</body>
+</html>
