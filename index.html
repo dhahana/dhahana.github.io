@@ -7,11 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: لعبة سهرة بين الربع، خفيفة وسريعة
-   IDEA: لوحة مسابقة تلفزيونية بالليل
-   PICTURE: السؤال نفسه بخط كبير مع عداد يتناقص
-   COLOUR and TYPE: ليلي بنفسجي غامق، ذهبي للفعل، أخضر/أحمر للنتيجة؛ Lalezar للعناوين وTajawal للنص
-   LAYOUT: عمود واحد بعرض الجوال */
 :root{color-scheme:dark;--bg:#160f2c;--card:#231a45;--line:#3a2d6b;--ink:#f4effd;--mut:#b8acd9;--gold:#ffb72b;--ok:#3fd68b;--bad:#ff6b7a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 60% at 50% -10%,#3b2350 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;min-height:100vh}
@@ -20,26 +15,31 @@ main{max-width:560px;margin:0 auto;padding:16px 18px 40px}
 .logo{font:28px Lalezar,Tajawal,sans-serif;color:var(--gold)}
 .code{font:700 15px/1 Tajawal;letter-spacing:.12em;color:var(--mut);direction:ltr}
 h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.15;margin:0 0 12px;text-wrap:balance}
-h1{font-size:38px}h2{font-size:28px}
+h1{font-size:38px}h2{font-size:26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.card>b:first-child{display:block;margin-bottom:10px}
 input{width:100%;font:500 18px Tajawal,sans-serif;color:var(--ink);background:#1c1538;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
 input:focus{border-color:var(--gold)}
-input.cd{direction:ltr;text-align:center;letter-spacing:.3em;text-transform:uppercase;font-weight:800}
-button{font:800 18px Tajawal,sans-serif;border:0;border-radius:14px;padding:14px 18px;min-height:52px;cursor:pointer;width:100%;color:#2a1a00;background:var(--gold)}
+input.cd{direction:ltr;text-align:center;letter-spacing:.25em;text-transform:uppercase;font-weight:800}
+button{font:800 18px Tajawal,sans-serif;border:0;border-radius:14px;padding:12px 16px;min-height:50px;cursor:pointer;width:100%;color:#2a1a00;background:var(--gold)}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid #fff6;outline-offset:2px}
 .row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
-.or{text-align:center;color:var(--mut);margin:16px 0 6px;font-size:15px}
+.or{text-align:center;color:var(--mut);margin:18px 0 6px;font-size:15px}
 .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
 .how p{margin:6px 0;color:var(--mut)}.how b{color:var(--ink)}
-.big{font:clamp(44px,14vw,72px)/1 Lalezar,sans-serif;color:var(--gold);letter-spacing:.1em;direction:ltr;text-align:center;margin:6px 0}
-.pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.big{font:clamp(44px,14vw,72px)/1 Lalezar,sans-serif;color:var(--gold);letter-spacing:.08em;direction:ltr;text-align:center;margin:6px 0}
+.pl{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#2f245a;border-radius:99px;padding:6px 14px;font-weight:700}
 .chip.me{outline:2px solid var(--gold)}
-.chip.on{background:#1f4b3a}
-.seg{display:flex;gap:8px}.seg button{background:#2f245a;color:var(--ink)}.seg button.sel{background:var(--gold);color:#2a1a00}
-.qnum{color:var(--mut);font-weight:700;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{background:#2f245a;color:var(--ink);flex:1 1 auto;width:auto;font-size:16px;min-height:46px}
+.seg button.sel{background:var(--gold);color:#2a1a00}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cats button{background:#2f245a;color:var(--ink);font-size:16px;min-height:58px;line-height:1.25}
+.cats button small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.cats button.sel{background:var(--gold);color:#2a1a00}.cats button.sel small{color:#5a3d00}
+.qnum{color:var(--mut);font-weight:700;font-size:15px;display:flex;justify-content:space-between}
 .q{font:clamp(28px,7.5vw,40px)/1.25 Lalezar,sans-serif;margin:10px 0 18px;text-wrap:balance}
 .bar{height:10px;background:#2f245a;border-radius:9px;overflow:hidden;margin:6px 0 4px}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .25s linear}
@@ -53,128 +53,165 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff6;outline-offset:
 .rk{font:22px Lalezar,sans-serif;color:var(--mut);text-align:center}
 .nm{font-weight:800}.nm .y{color:var(--gold);font-size:13px;margin-inline-start:6px}
 .tot{font-weight:800;font-size:19px;white-space:nowrap;direction:ltr}
-.sub{grid-column:2/4;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.sub{grid-column:2/4;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fix{width:auto;min-height:36px;padding:4px 12px;font-size:14px;border-radius:10px;flex:none}
+.fix.mk-ok{background:#1f4b3a;color:#bff3d8}.fix.mk-bad{background:#4b1f2a;color:#ffc9d0}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
-.pod{display:flex;align-items:flex-end;gap:8px;margin:20px 0 6px}
-.pod div{flex:1;text-align:center;border-radius:14px 14px 4px 4px;padding:10px 6px;background:#2f245a}
-.pod .p1{background:linear-gradient(#ffcf5e,#e89a10);color:#2a1a00;min-height:150px}
-.pod .p2{min-height:115px}.pod .p3{min-height:90px}
-.pod b{display:block;font-size:17px;overflow-wrap:anywhere}.pod span{font:26px Lalezar,sans-serif}
+.adm{background:#3a2a10;color:#ffd98a;border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0;text-align:center}
+.live{list-style:none;padding:0;margin:0}.live li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.live li:last-child{border:0}
+.stage{position:relative;display:flex;align-items:flex-end;gap:8px;margin:24px 0 10px;min-height:250px}
+.stage .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.stage .who{text-align:center;opacity:0;transform:translateY(16px) scale(.9);transition:all .6s cubic-bezier(.2,1.4,.4,1);margin-bottom:8px;min-height:64px}
+.stage .who b{display:block;font-size:18px;overflow-wrap:anywhere}.stage .who span{color:var(--mut);font-weight:700}
+.stage .blk{width:100%;border-radius:14px 14px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:34px Lalezar,sans-serif;background:#2f245a;transform-origin:bottom;transform:scaleY(.15);transition:transform .7s ease-out}
+.stage .c1 .blk{height:170px;background:linear-gradient(#ffd66e,#e3920c);color:#2a1a00}
+.stage .c2 .blk{height:125px;background:linear-gradient(#e7e7f4,#9d9bb8);color:#222}
+.stage .c3 .blk{height:95px;background:linear-gradient(#e6a274,#a35a2b);color:#2a1200}
+.stage .on .who{opacity:1;transform:none}.stage .on .blk{transform:scaleY(1)}
+.stage .c1.on .who b{color:var(--gold);font-size:22px}
+.reveal{font:30px Lalezar,sans-serif;text-align:center;min-height:44px;color:var(--gold)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.qr{background:#fff;border-radius:18px;padding:10px;width:min(260px,70vw);margin:6px auto 4px}.qr svg{display:block;width:100%;height:auto}
+#qrBig{position:fixed;inset:0;z-index:8;background:#0b0718ee;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#qrBig .qr{width:min(420px,88vw)}
 .pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}}
-@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+.shake{animation:sh .5s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.pop,.shake{animation:none}.bar i,.stage .who,.stage .blk{transition:none}}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
+<div id="qrBig"><div class="qr" id="qrB"></div><div class="big" id="qrC"></div><button class="ghost" id="qrX" style="max-width:320px">سكّر</button></div>
 <main>
   <div class="top"><div class="logo">سباق الأسئلة</div><div class="code" id="codeTag"></div></div>
   <div id="app"><p class="note">جاري التحميل…</p></div>
 </main>
 <script>
 {
-const TL = 20; // ثواني لكل سؤال
-const BANK = [
- ["ما عاصمة اليابان؟",["طوكيو"]],
- ["كم عدد أجزاء القرآن الكريم؟",["30","ثلاثين","ثلاثون"]],
- ["كم عدد سور القرآن الكريم؟",["114"]],
- ["ما أطول سورة في القرآن الكريم؟",["البقرة","سورة البقرة"]],
- ["ما أكبر قارة في العالم مساحةً؟",["آسيا","اسيا"]],
- ["ما أطول نهر في العالم؟",["النيل","نهر النيل"]],
- ["ما عاصمة أستراليا؟",["كانبرا"]],
- ["كم عدد لاعبي الفريق الواحد في كرة القدم داخل الملعب؟",["11","احدعشر","أحد عشر"]],
- ["ما أسرع حيوان بري؟",["الفهد","فهد"]],
- ["كم ضلعًا للشكل السداسي؟",["6","سته","ستة"]],
- ["ما الكوكب الملقب بالكوكب الأحمر؟",["المريخ"]],
- ["ما أكبر كوكب في المجموعة الشمسية؟",["المشتري"]],
- ["في أي سنة ميلادية أُعلن توحيد المملكة العربية السعودية؟",["1932"]],
- ["ما عاصمة كندا؟",["أوتاوا","اوتاوا","اوتاوه"]],
- ["كم يومًا في السنة الكبيسة؟",["366"]],
- ["ما العنصر الكيميائي الذي رمزه O؟",["الأكسجين","الاكسجين","اكسجين","أكسجين"]],
- ["ما أعلى جبل في العالم؟",["إيفرست","ايفرست","افرست","جبل ايفرست"]],
- ["ما أكبر محيط في العالم؟",["الهادئ","المحيط الهادئ","الهادي","الباسيفيكي"]],
- ["كم عدد أركان الإسلام؟",["5","خمسه","خمسة"]],
- ["ما عملة اليابان؟",["الين","ين"]],
- ["ما عاصمة تركيا؟",["أنقرة","انقره"]],
- ["كم ثانية في الساعة الواحدة؟",["3600"]],
- ["ما أصغر دولة في العالم مساحةً؟",["الفاتيكان","فاتيكان"]],
- ["كم قلبًا للأخطبوط؟",["3","ثلاثه","ثلاثة"]],
- ["ما أكبر صحراء رملية في السعودية؟",["الربع الخالي","ربع الخالي"]],
- ["أي مدينة تُلقب بمدينة الضباب؟",["لندن"]],
- ["كم عدد كواكب المجموعة الشمسية؟",["8","ثمانيه","ثمانية"]],
- ["ما عاصمة البرازيل؟",["برازيليا"]],
- ["كم عدد عظام جسم الإنسان البالغ؟",["206"]],
- ["ما الحيوان الملقب بسفينة الصحراء؟",["الجمل","جمل","البعير","الناقة"]],
- ["ما أكبر عضو في جسم الإنسان؟",["الجلد","جلد"]],
- ["ما الغاز الذي تمتصه النباتات لصنع غذائها؟",["ثاني أكسيد الكربون","ثاني اكسيد الكربون","co2"]],
- ["في أي مدينة يقع برج خليفة؟",["دبي"]],
- ["كم عدد ألوان قوس قزح؟",["7","سبعه","سبعة"]],
- ["ما أكبر دولة عربية مساحةً؟",["الجزائر","جزائر"]],
- ["ما عاصمة منطقة القصيم؟",["بريدة","بريده"]],
- ["ما أكبر حيوان ثديي في العالم؟",["الحوت الأزرق","الحوت الازرق","الحوت"]],
- ["كم عدد أسنان الإنسان البالغ مع ضروس العقل؟",["32"]],
- ["ما عاصمة إسبانيا؟",["مدريد"]],
- ["كم عدد حروف اللغة العربية؟",["28"]],
- ["ما عاصمة كوريا الجنوبية؟",["سيول","سول"]],
- ["ما أقرب كوكب إلى الشمس؟",["عطارد"]],
- ["ما المادة التي تعطي النبات لونه الأخضر؟",["الكلوروفيل","اليخضور","كلوروفيل"]],
- ["كم دقيقة في اليوم الواحد؟",["1440"]],
- ["ما عاصمة إيطاليا؟",["روما"]]
-];
+const DB = 'https://yzeedplay-default-rtdb.europe-west1.firebasedatabase.app';
+const PID = 'p' + Math.random().toString(36).slice(2,10);
+
+const BANK = [["ما أسرع حيوان بري؟", ["الفهد", "فهد"]], ["كم ضلعًا للشكل السداسي؟", ["6", "سته", "ستة"]], ["كم يومًا في السنة الكبيسة؟", ["366"]], ["ما العنصر الكيميائي الذي رمزه O؟", ["الأكسجين", "الاكسجين", "اكسجين", "أكسجين"]], ["كم ثانية في الساعة الواحدة؟", ["3600"]], ["كم قلبًا للأخطبوط؟", ["3", "ثلاثه", "ثلاثة"]], ["كم عدد عظام جسم الإنسان البالغ؟", ["206"]], ["ما الحيوان الملقب بسفينة الصحراء؟", ["الجمل", "جمل", "البعير", "الناقة"]], ["ما أكبر عضو في جسم الإنسان؟", ["الجلد", "جلد"]], ["ما الغاز الذي تمتصه النباتات لصنع غذائها؟", ["ثاني أكسيد الكربون", "ثاني اكسيد الكربون", "co2"]], ["كم عدد ألوان قوس قزح؟", ["7", "سبعه", "سبعة"]], ["ما أكبر حيوان ثديي في العالم؟", ["الحوت الأزرق", "الحوت الازرق", "الحوت"]], ["كم عدد أسنان الإنسان البالغ مع ضروس العقل؟", ["32"]], ["كم عدد حروف اللغة العربية؟", ["28"]], ["ما المادة التي تعطي النبات لونه الأخضر؟", ["الكلوروفيل", "اليخضور", "كلوروفيل"]], ["كم دقيقة في اليوم الواحد؟", ["1440"]], ["ما الصيغة الكيميائية للماء؟", ["H2O"]], ["عند كم درجة مئوية يغلي الماء عند مستوى سطح البحر؟", ["100", "مية", "مئة"]], ["عند كم درجة مئوية يتجمد الماء؟", ["0", "صفر"]], ["ما أصلب مادة طبيعية معروفة؟", ["الألماس", "الالماس", "ألماس", "الماس"]], ["كم رِجلًا للعنكبوت؟", ["8", "ثمان", "ثمانية", "ثمانيه"]], ["كم رِجلًا للحشرة؟", ["6", "ست", "ستة", "سته"]], ["ما الحيوان الملقب بملك الغابة؟", ["الأسد", "الاسد", "أسد"]], ["ما أطول حيوان في العالم؟", ["الزرافة", "الزرافه", "زرافة"]], ["كم ساعة في الأسبوع؟", ["168"]], ["ما العضو الذي يضخ الدم في جسم الإنسان؟", ["القلب", "قلب"]], ["ما الطائر الذي لا يطير ويعيش في القطب الجنوبي؟", ["البطريق", "بطريق"]], ["ما المعدن الذي رمزه Fe؟", ["الحديد", "حديد"]], ["ما المعدن الذي رمزه Au؟", ["الذهب", "ذهب"]], ["كم لاعبًا لكل فريق داخل ملعب كرة السلة؟", ["5", "خمسة", "خمسه"]], ["كم درجة مجموع زوايا المثلث؟", ["180"]], ["كم ناتج 12 × 12؟", ["144"]], ["ما الجذر التربيعي للعدد 81؟", ["9", "تسعة", "تسعه"]], ["كم سنتيمترًا في المتر؟", ["100", "مية", "مئة"]], ["كم جرامًا في الكيلوجرام؟", ["1000", "ألف", "الف"]], ["ما الحشرة التي تصنع العسل؟", ["النحل", "النحلة", "نحل", "نحلة"]], ["ما أسرع طائر في العالم عند الانقضاض؟", ["الشاهين", "الصقر الجوال", "شاهين"]], ["ما اسم صغير الحصان؟", ["المهر", "مهر"]], ["ما اسم صغير الأسد؟", ["الشبل", "شبل"]], ["ما اسم بيت النحل؟", ["الخلية", "خلية", "الخليه"]], ["كم عدد الكروموسومات في خلية الإنسان؟", ["46"]], ["ما اللون الناتج من خلط الأزرق مع الأصفر؟", ["الأخضر", "الاخضر", "أخضر"]], ["ما الفيتامين الذي يصنعه الجسم عند التعرض للشمس؟", ["د", "فيتامين د", "D", "فيتامين دال"]], ["ما أطول عظمة في جسم الإنسان؟", ["عظمة الفخذ", "الفخذ", "عظم الفخذ"]], ["ما أصغر عظمة في جسم الإنسان؟", ["الركاب", "عظمة الركاب"]], ["كم عدد فصول السنة؟", ["4", "أربعة", "اربعه"]]];
+const CATS = {
+ misc:{t:'متنوع', d:'ثقافة عامة', q:BANK},
+ jah:{t:'الجاهلية', d:'شعراء وأيام العرب', q:[
+  ["من صاحب المعلقة التي مطلعها «قفا نبكِ من ذكرى حبيبٍ ومنزلِ»؟",["امرؤ القيس","امرئ القيس","امرء القيس"]],
+  ["من الشاعر الجاهلي الملقب بالملك الضليل؟",["امرؤ القيس","امرئ القيس","امرء القيس"]],
+  ["ما اسم أشهر أسواق العرب الأدبية في الجاهلية؟",["عكاظ","سوق عكاظ"]],
+  ["من الشاعر الفارس الذي اشتهر بحب عبلة؟",["عنترة","عنتره","عنترة بن شداد"]],
+  ["من يُضرب به المثل في الكرم من عرب الجاهلية؟",["حاتم الطائي","حاتم"]],
+  ["حرب داحس والغبراء كانت بين قبيلتي عبس و…؟",["ذبيان"]],
+  ["حرب البسوس كانت بين قبيلتي بكر و…؟",["تغلب"]],
+  ["ما اسم الشعراء الذين خرجوا على قبائلهم وعاشوا على الغزو؟",["الصعاليك","صعاليك"]],
+  ["من الشاعر الصعلوك صاحب «لامية العرب»؟",["الشنفرى","الشنفري"]],
+  ["ما اسم العام الذي وُلد فيه النبي ﷺ؟",["عام الفيل","الفيل"]],
+  ["من قائد جيش الفيل الذي أراد هدم الكعبة؟",["أبرهة","ابرهه","أبرهة الحبشي"]],
+  ["من الشاعر صاحب البيت «سئمتُ تكاليفَ الحياةِ ومن يعشْ ثمانين حولًا لا أبا لكَ يسأمِ»؟",["زهير","زهير بن أبي سلمى","زهير بن ابي سلمى"]],
+  ["ما اسم أكبر أصنام قريش الذي كان داخل الكعبة؟",["هبل"]],
+  ["من الشاعر الذي كانت تُضرب له قبة حمراء في عكاظ ليحكم بين الشعراء؟",["النابغة","النابغة الذبياني"]],
+  ["من الشاعرة التي اشتهرت برثاء أخيها صخر؟",["الخنساء","خنساء"]],
+  ["ما اسم المكان الذي كانت قريش تجتمع فيه للتشاور في مكة؟",["دار الندوة","الندوة"]],
+  ["من الشاعر صاحب معلقة «لخولةَ أطلالٌ ببرقةِ ثهمدِ»؟",["طرفة","طرفة بن العبد"]],
+  ["رحلة قريش في الشتاء كانت إلى اليمن، وفي الصيف إلى…؟",["الشام"]],
+  ["من جد النبي ﷺ الذي أعاد حفر بئر زمزم؟",["عبد المطلب","عبدالمطلب"]],
+  ["ما اسم القبيلة التي ينتمي لها النبي ﷺ؟",["قريش"]]
+ ]},
+ foot:{t:'كرة القدم', d:'محلي وعالمي', q:[
+  ["كم مرة فازت البرازيل بكأس العالم؟",["5","خمس","خمسه","خمسة"]],
+  ["أي منتخب فاز بكأس العالم 2022؟",["الأرجنتين","الارجنتين"]],
+  ["في أي دولة أقيمت كأس العالم 2022؟",["قطر"]],
+  ["أي منتخب فاز بأول كأس عالم سنة 1930؟",["الأوروغواي","الاوروغواي","الأوروجواي","اوروجواي","الأورغواي"]],
+  ["أي منتخب فازت عليه السعودية 2-1 في كأس العالم 2022؟",["الأرجنتين","الارجنتين"]],
+  ["من سجل هدف السعودية التاريخي على بلجيكا في كأس العالم 1994؟",["سعيد العويران","العويران"]],
+  ["أي نادٍ سعودي يُلقب بالزعيم؟",["الهلال"]],
+  ["أي نادٍ سعودي يُلقب بالعميد؟",["الاتحاد"]],
+  ["لأي نادٍ سعودي انضم كريستيانو رونالدو؟",["النصر"]],
+  ["كم دقيقة مدة مباراة كرة القدم الأصلية بدون إضافي؟",["90","تسعين"]],
+  ["أي نادٍ يلعب على ملعب سانتياغو برنابيو؟",["ريال مدريد","الريال"]],
+  ["أي نادٍ يملك أكثر ألقاب دوري أبطال أوروبا؟",["ريال مدريد","الريال"]],
+  ["في أي دولة يُلعب الدوري الممتاز «البريميرليغ»؟",["إنجلترا","انجلترا","انقلترا","بريطانيا"]],
+  ["أي لاعب يُلقب بالبرغوث؟",["ميسي","ليونيل ميسي"]],
+  ["أي دولة ستستضيف كأس العالم 2034؟",["السعودية","المملكة","المملكة العربية السعودية"]],
+  ["كم بطاقة صفراء في مباراة واحدة تساوي بطاقة حمراء؟",["2","اثنين","ثنتين"]],
+  ["ما اسم الجائزة الشهيرة لأفضل لاعب من مجلة فرانس فوتبول؟",["الكرة الذهبية","البالون دور","الكره الذهبيه"]],
+  ["كم مرة فاز المنتخب السعودي بكأس آسيا؟",["3","ثلاث","ثلاثه","ثلاثة"]],
+  ["أي نادٍ إنجليزي يُلقب بالشياطين الحمر؟",["مانشستر يونايتد","اليونايتد","مان يونايتد"]],
+  ["في أي مدينة يقع نادي التعاون السعودي؟",["بريدة","بريده"]]
+ ]},
+ space:{t:'الفضاء', d:'كواكب ورحلات', q:[
+  ["ما أقرب كوكب إلى الشمس؟",["عطارد"]],
+  ["ما أكبر كوكب في المجموعة الشمسية؟",["المشتري"]],
+  ["ما الكوكب الملقب بالكوكب الأحمر؟",["المريخ"]],
+  ["أي كوكب مشهور بحلقاته الكبيرة؟",["زحل"]],
+  ["من أول إنسان صعد إلى الفضاء؟",["يوري غاغارين","غاغارين","جاجارين","قاقارين"]],
+  ["من أول إنسان مشى على سطح القمر؟",["نيل آرمسترونغ","آرمسترونغ","ارمسترونغ","ارمسترونج","نيل ارمسترونج"]],
+  ["من أول رائد فضاء عربي، وهو سعودي؟",["سلطان بن سلمان","الأمير سلطان بن سلمان","الامير سلطان"]],
+  ["من أول رائدة فضاء سعودية؟",["ريانة برناوي","ريانه برناوي","ريانة"]],
+  ["كم عدد كواكب المجموعة الشمسية؟",["8","ثمانية","ثمانيه","ثمان"]],
+  ["ما اسم المجرة التي نعيش فيها؟",["درب التبانة","درب التبانه","درب اللبانة","الطريق اللبني"]],
+  ["ما أسخن كوكب في المجموعة الشمسية؟",["الزهرة","الزهره"]],
+  ["أي كوكب يسمى توأم الأرض لتشابه حجمهما؟",["الزهرة","الزهره"]],
+  ["ما اسم التلسكوب الفضائي الشهير الذي أُطلق سنة 1990؟",["هابل"]],
+  ["ما اسم وكالة الفضاء الأمريكية؟",["ناسا","NASA"]],
+  ["ما أبعد كوكب عن الشمس؟",["نبتون"]],
+  ["ما الكوكب القزم الذي كان يُعد الكوكب التاسع؟",["بلوتو"]],
+  ["كم دقيقة تقريبًا يحتاج ضوء الشمس ليصل إلى الأرض؟",["8","ثمان","ثماني","ثمانية"]],
+  ["ما اسم أول قمر صناعي في التاريخ؟",["سبوتنيك","سبوتنك"]],
+  ["في أي سنة هبط الإنسان على القمر لأول مرة؟",["1969"]],
+  ["ما اسم المسبار الإماراتي الذي وصل إلى المريخ؟",["الأمل","مسبار الأمل","الامل"]]
+ ]},
+ isl:{t:'إسلامية', d:'قرآن وسيرة', q:[
+  ["كم عدد أجزاء القرآن الكريم؟",["30","ثلاثين","ثلاثون"]],
+  ["كم عدد سور القرآن الكريم؟",["114"]],
+  ["ما أطول سورة في القرآن؟",["البقرة","سورة البقرة"]],
+  ["ما أقصر سورة في القرآن؟",["الكوثر","سورة الكوثر"]],
+  ["كم عدد أركان الإسلام؟",["5","خمسة","خمسه"]],
+  ["كم عدد أركان الإيمان؟",["6","ستة","سته"]],
+  ["من أول من أسلم من الرجال؟",["أبو بكر","ابو بكر","أبو بكر الصديق","ابوبكر"]],
+  ["ما السورة التي تعدل ثلث القرآن؟",["الإخلاص","الاخلاص","قل هو الله أحد"]],
+  ["في أي شهر نزل القرآن الكريم؟",["رمضان"]],
+  ["ما اسم أول مسجد بُني في الإسلام؟",["قباء","مسجد قباء"]],
+  ["من ثاني الخلفاء الراشدين؟",["عمر","عمر بن الخطاب"]],
+  ["كم سنة دعا النبي ﷺ في مكة قبل الهجرة؟",["13","ثلاث عشرة","ثلاث عشر","ثلاثطعش"]],
+  ["ما أول غزوة كبرى في الإسلام؟",["بدر","غزوة بدر"]],
+  ["ما السورة التي لا تبدأ بالبسملة؟",["التوبة","براءة","سورة التوبة"]],
+  ["من النبي الذي التقمه الحوت؟",["يونس","يونس عليه السلام","ذو النون"]],
+  ["من أول زوجات النبي ﷺ؟",["خديجة","خديجه","خديجة بنت خويلد"]],
+  ["كم عدد الصلوات المفروضة في اليوم والليلة؟",["5","خمس","خمسة"]],
+  ["من الصحابي الملقب بسيف الله المسلول؟",["خالد بن الوليد","خالد"]],
+  ["ما اسم الليلة التي هي خير من ألف شهر؟",["ليلة القدر","القدر"]],
+  ["كم عدد الأنبياء المذكورين بأسمائهم في القرآن؟",["25","خمسة وعشرين","خمس وعشرين"]]
+ ]}
+};
+
+CATS.geo = {t:'جغرافيا ودول', d:'عواصم وقارات', q:[["ما عاصمة اليابان؟", ["طوكيو"]], ["ما عاصمة أستراليا؟", ["كانبرا"]], ["ما عاصمة كندا؟", ["أوتاوا", "اوتاوا", "اوتاوه"]], ["ما عاصمة تركيا؟", ["أنقرة", "انقره"]], ["ما عاصمة البرازيل؟", ["برازيليا"]], ["ما عاصمة إسبانيا؟", ["مدريد"]], ["ما عاصمة كوريا الجنوبية؟", ["سيول", "سول"]], ["ما عاصمة إيطاليا؟", ["روما"]], ["ما عاصمة ألمانيا؟", ["برلين"]], ["ما عاصمة فرنسا؟", ["باريس"]], ["ما عاصمة روسيا؟", ["موسكو"]], ["ما عاصمة الصين؟", ["بكين"]], ["ما عاصمة الهند؟", ["نيودلهي", "دلهي", "نيو دلهي"]], ["ما عاصمة المغرب؟", ["الرباط"]], ["ما عاصمة السودان؟", ["الخرطوم"]], ["ما عاصمة العراق؟", ["بغداد"]], ["ما عاصمة الأردن؟", ["عمان", "عمّان"]], ["ما عاصمة سلطنة عُمان؟", ["مسقط"]], ["ما عاصمة اليمن؟", ["صنعاء", "صنعا"]], ["ما عاصمة البحرين؟", ["المنامة", "المنامه"]], ["ما عاصمة قطر؟", ["الدوحة", "الدوحه"]], ["ما عاصمة الإمارات؟", ["أبوظبي", "ابوظبي", "أبو ظبي", "ابو ظبي"]], ["ما عاصمة ليبيا؟", ["طرابلس"]], ["ما عاصمة باكستان؟", ["إسلام آباد", "اسلام اباد", "إسلام أباد"]], ["ما عاصمة الأرجنتين؟", ["بوينس آيرس", "بوينس ايرس", "بيونس ايرس"]], ["ما أصغر دولة في العالم مساحةً؟", ["الفاتيكان", "فاتيكان"]], ["ما أكبر دولة في العالم مساحةً؟", ["روسيا"]], ["ما أكبر قارة في العالم؟", ["آسيا", "اسيا"]], ["ما أصغر قارة في العالم؟", ["أستراليا", "استراليا"]], ["ما أطول نهر في العالم؟", ["النيل", "نهر النيل"]], ["ما أعلى جبل في العالم؟", ["إيفرست", "ايفرست", "افرست", "جبل ايفرست"]], ["ما أكبر محيط في العالم؟", ["الهادئ", "المحيط الهادئ", "الهادي"]], ["ما أكبر دولة عربية مساحةً؟", ["الجزائر", "جزائر"]], ["أي مدينة تُلقب بمدينة الضباب؟", ["لندن"]], ["في أي مدينة يقع برج خليفة؟", ["دبي"]], ["ما عملة اليابان؟", ["الين", "ين"]], ["ما عملة الاتحاد الأوروبي؟", ["اليورو", "يورو"]], ["ما أكبر صحراء حارة في العالم؟", ["الصحراء الكبرى", "الكبرى"]], ["أي دولة يشبه شكلها الحذاء على الخريطة؟", ["إيطاليا", "ايطاليا"]], ["في أي دولة تقع الأهرامات؟", ["مصر"]], ["في أي دولة يقع برج إيفل؟", ["فرنسا"]], ["في أي دولة يقع سور الصين العظيم؟", ["الصين"]], ["ما البحر الذي لا يغرق فيه الإنسان لشدة ملوحته؟", ["البحر الميت", "الميت"]], ["ما البحر الذي يقع غرب السعودية؟", ["البحر الأحمر", "الأحمر", "الاحمر"]]]};
+CATS.sa = {t:'السعودية', d:'تاريخ ومدن', q:[["في أي سنة ميلادية أُعلن توحيد المملكة العربية السعودية؟", ["1932"]], ["من مؤسس المملكة العربية السعودية؟", ["الملك عبدالعزيز", "عبدالعزيز", "عبد العزيز", "ابن سعود", "عبدالعزيز آل سعود"]], ["ما عاصمة منطقة القصيم؟", ["بريدة", "بريده"]], ["في أي منطقة تقع مدينة عنيزة؟", ["القصيم"]], ["ما أكبر صحراء رملية في السعودية؟", ["الربع الخالي", "ربع الخالي"]], ["في أي يوم من شهر سبتمبر يكون اليوم الوطني السعودي؟", ["23"]], ["في أي شهر ميلادي يكون يوم التأسيس السعودي؟", ["فبراير", "شباط"]], ["في أي سنة ميلادية قامت الدولة السعودية الأولى حسب يوم التأسيس؟", ["1727"]], ["ما اسم المدينة المستقبلية في شمال غرب المملكة؟", ["نيوم"]], ["ما المدينة التي تلقب بعروس البحر الأحمر؟", ["جدة", "جده"]], ["ما اسم شركة النفط الوطنية السعودية؟", ["أرامكو", "ارامكو", "أرامكو السعودية"]], ["ما عملة السعودية؟", ["الريال", "ريال", "الريال السعودي"]], ["كم عدد المناطق الإدارية في السعودية؟", ["13"]], ["في أي منطقة تقع مدينة أبها؟", ["عسير"]], ["ما عاصمة المنطقة الشرقية؟", ["الدمام"]], ["أي مدينة سعودية تلقب بمدينة الورد؟", ["الطائف"]], ["ما اسم الجسر الذي يربط السعودية بالبحرين؟", ["جسر الملك فهد", "الملك فهد"]], ["ماذا يوجد فوق السيفين في شعار المملكة؟", ["النخلة", "نخلة", "نخله"]], ["ما اسم الموقع الأثري في العُلا المسجل في اليونسكو؟", ["الحجر", "مدائن صالح", "الحِجر"]], ["ما اسم الحي التاريخي في الدرعية المسجل في اليونسكو؟", ["الطريف", "حي الطريف"]], ["ما الوادي الشهير الذي يمر بالقصيم ويعد من أطول أودية الجزيرة العربية؟", ["وادي الرمة", "الرمة", "الرمه"]], ["في أي مدينة تقع الكعبة المشرفة؟", ["مكة", "مكة المكرمة", "مكه"]], ["في أي مدينة يقع المسجد النبوي؟", ["المدينة", "المدينة المنورة", "المدينه"]], ["ما اسم رؤية المملكة الوطنية؟", ["رؤية 2030", "2030", "رؤيه 2030"]], ["ما اسم مطار الرياض الدولي؟", ["مطار الملك خالد", "الملك خالد"]]]};
+CATS.jah.q.push(...[["من صاحب المعلقة التي مطلعها «أمِن أمّ أوفى دمنةٌ لم تكلّمِ»؟", ["زهير", "زهير بن أبي سلمى", "زهير بن ابي سلمى"]], ["من صاحب المعلقة التي مطلعها «هل غادر الشعراء من متردّمِ»؟", ["عنترة", "عنتره", "عنترة بن شداد"]], ["من صاحب المعلقة التي مطلعها «ألا هبّي بصحنكِ فاصبحينا»؟", ["عمرو بن كلثوم"]], ["من صاحب المعلقة التي مطلعها «عفتِ الديار محلّها فمقامها»؟", ["لبيد", "لبيد بن ربيعة"]], ["من صاحب المعلقة التي مطلعها «آذنتنا ببينها أسماءُ»؟", ["الحارث بن حلزة", "الحارث"]], ["من الشاعر الجاهلي الملقب بعروة الصعاليك؟", ["عروة بن الورد", "عروة"]], ["من قتل كليب بن ربيعة فاشتعلت حرب البسوس؟", ["جساس", "جساس بن مرة"]], ["من أخو كليب الشاعر الذي طلب ثأره؟", ["المهلهل", "الزير سالم", "الزير", "مهلهل"]], ["داحس والغبراء… ماذا كانا؟", ["خيل", "فرسان", "فرسين", "خيول", "أفراس", "حصانين"]], ["ما اسم اليوم الذي انتصر فيه العرب على الفرس قبل الإسلام؟", ["ذي قار", "يوم ذي قار", "ذو قار"]], ["ما اسم المدينة التي كانت عاصمة المناذرة؟", ["الحيرة", "الحيره"]], ["من ملك الحيرة الذي كان مقتله سببًا في يوم ذي قار؟", ["النعمان بن المنذر", "النعمان"]], ["ما اسم والد امرئ القيس الذي قُتل فطالب بثأره؟", ["حجر", "حجر بن الحارث"]], ["كم عدد الأشهر الحُرُم؟", ["4", "أربعة", "اربعه", "أربع"]], ["من الملقب بحكيم العرب في الجاهلية؟", ["أكثم بن صيفي", "أكثم", "اكثم"]], ["إلى أي قبيلة ينتمي عنترة بن شداد؟", ["عبس"]], ["إلى أي قبيلة ينتمي حاتم الطائي؟", ["طيء", "طيئ", "طي", "طيئ"]], ["ما الاسم الحقيقي للشاعرة الخنساء؟", ["تماضر", "تماضر بنت عمرو"]], ["من الشاعر الجاهلي الملقب بصنّاجة العرب؟", ["الأعشى", "الاعشى", "ميمون بن قيس"]], ["في أي شهر كان يقام سوق عكاظ؟", ["ذو القعدة", "ذي القعدة", "القعدة"]]]);
+CATS.foot.q.push(...[["أي منتخب فاز بكأس العالم 2018؟", ["فرنسا"]], ["أي منتخب فاز بكأس العالم 2014؟", ["ألمانيا", "المانيا"]], ["أي منتخب فاز بكأس العالم 2010؟", ["إسبانيا", "اسبانيا"]], ["كم مرة فازت ألمانيا بكأس العالم؟", ["4", "أربع", "اربع", "أربعة"]], ["كم مرة فازت الأرجنتين بكأس العالم؟", ["3", "ثلاث", "ثلاثة", "ثلاثه"]], ["في أي سنة شارك المنتخب السعودي لأول مرة في كأس العالم؟", ["1994"]], ["كأس العالم 2026 تقام في أمريكا وكندا و…؟", ["المكسيك", "مكسيك"]], ["كم منتخبًا يشارك في كأس العالم 2026؟", ["48"]], ["من الهداف التاريخي لكأس العالم؟", ["كلوزه", "كلوزة", "ميروسلاف كلوزه", "كلوزي"]], ["أي نادٍ إسباني يُلقب بالبلوغرانا؟", ["برشلونة", "برشلونه", "البارسا"]], ["ما اسم ملعب نادي برشلونة؟", ["كامب نو", "الكامب نو", "كامبنو"]], ["أي نادٍ إيطالي يُلقب بالسيدة العجوز؟", ["يوفنتوس", "اليوفي", "يوفينتوس"]], ["أي نادٍ هو الأكثر فوزًا بالدوري الألماني؟", ["بايرن ميونخ", "البايرن", "بايرن"]], ["من اللاعب البرازيلي الملقب بالجوهرة السوداء؟", ["بيليه", "بيلي"]], ["كم تبديلًا يحق لكل فريق في المباراة الرسمية بدون أشواط إضافية؟", ["5", "خمسة", "خمس"]], ["أي نادٍ سعودي يُلقب بالعالمي؟", ["النصر"]], ["أي نادٍ سعودي يُلقب بقلعة الكؤوس؟", ["الأهلي", "الاهلي"]], ["أي نادٍ يُلقب بسكري القصيم؟", ["التعاون"]], ["أي نادٍ يلعب ديربي القصيم ضد التعاون؟", ["الرائد"]], ["من مدرب المنتخب السعودي عند فوزه على الأرجنتين في 2022؟", ["رينارد", "هيرفي رينارد", "هيرفي رونار", "رونار"]], ["من سجل هدف الفوز للسعودية على الأرجنتين في 2022؟", ["سالم الدوسري", "الدوسري"]]]);
+CATS.space.q.push(...[["كم قمرًا طبيعيًا للأرض؟", ["1", "واحد"]], ["أي كوكب يدور وهو مائل على جنبه تقريبًا؟", ["أورانوس", "اورانوس"]], ["ما اسم أكبر بركان في المجموعة الشمسية الموجود على المريخ؟", ["أوليمبوس", "اوليمبوس", "جبل أوليمبوس", "اوليمبس"]], ["ما اسم العاصفة الضخمة الشهيرة على كوكب المشتري؟", ["البقعة الحمراء", "البقعة الحمراء العظيمة", "البقعه الحمراء"]], ["ما أقرب نجم إلى الأرض؟", ["الشمس", "شمس"]], ["ما اسم البرنامج الأمريكي الذي أوصل الإنسان إلى القمر؟", ["أبولو", "ابولو"]], ["ما رقم مهمة أبولو التي هبطت على القمر أول مرة؟", ["11"]], ["ما اسم المحطة التي تدور حول الأرض ويعيش فيها رواد من عدة دول؟", ["محطة الفضاء الدولية", "الدولية", "ISS"]], ["ما اسم التلسكوب الفضائي الذي أُطلق سنة 2021؟", ["جيمس ويب", "ويب", "جيمس ويب الفضائي"]], ["كم يومًا تقريبًا تحتاج الأرض لتدور حول الشمس؟", ["365"]], ["كم ساعة تقريبًا تحتاج الأرض لتدور حول نفسها؟", ["24"]], ["ما اسم الحزام الصخري بين المريخ والمشتري؟", ["حزام الكويكبات", "الكويكبات"]], ["ما اسم الظاهرة عندما يحجب القمر الشمس؟", ["الكسوف", "كسوف", "كسوف الشمس"]], ["ما اسم الظاهرة عندما يقع ظل الأرض على القمر؟", ["الخسوف", "خسوف", "خسوف القمر"]], ["ما اسم شركة الفضاء التي أسسها إيلون ماسك؟", ["سبيس إكس", "سبيس اكس", "SpaceX"]], ["أي كوكب يملك أكبر عدد من الأقمار المعروفة؟", ["زحل"]], ["ما العنصر الأكثر وفرة في الشمس؟", ["الهيدروجين", "هيدروجين"]], ["كم كوكبًا صخريًا في المجموعة الشمسية؟", ["4", "أربعة", "اربعه", "أربع"]], ["ما وحدة قياس المسافات بين النجوم؟", ["السنة الضوئية", "سنة ضوئية", "السنه الضوئيه"]]]);
+CATS.isl.q.push(...[["ما أول سورة نزلت على النبي ﷺ؟", ["العلق", "اقرأ", "سورة العلق"]], ["كم عدد آيات سورة الفاتحة؟", ["7", "سبع", "سبعة"]], ["ما السورة التي تسمى أم الكتاب؟", ["الفاتحة", "الفاتحه"]], ["من النبي الملقب بخليل الله؟", ["إبراهيم", "ابراهيم"]], ["من النبي الملقب بكليم الله؟", ["موسى"]], ["ما اسم والدة النبي ﷺ؟", ["آمنة", "امنه", "آمنة بنت وهب"]], ["ما اسم مرضعة النبي ﷺ المشهورة؟", ["حليمة السعدية", "حليمة", "حليمه"]], ["كم عدد الخلفاء الراشدين؟", ["4", "أربعة", "اربعه"]], ["من الخليفة الراشد الثالث؟", ["عثمان", "عثمان بن عفان"]], ["من الخليفة الراشد الرابع؟", ["علي", "علي بن أبي طالب", "علي بن ابي طالب"]], ["في أي سنة هجرية كانت غزوة بدر؟", ["2", "الثانية", "ثانية"]], ["ما اسم الغزوة التي حفر فيها المسلمون خندقًا حول المدينة؟", ["الخندق", "الأحزاب", "غزوة الخندق"]], ["عند أي جبل وقعت الغزوة التي كانت في السنة الثالثة للهجرة؟", ["أحد", "احد", "جبل أحد"]], ["من مؤذن الرسول ﷺ؟", ["بلال", "بلال بن رباح"]], ["ما اسم ناقة النبي ﷺ؟", ["القصواء"]], ["ما السورة التي ذُكرت فيها البسملة مرتين؟", ["النمل", "سورة النمل"]], ["ما أول شهر في التقويم الهجري؟", ["محرم", "المحرم"]], ["ما السورة الوحيدة التي سميت باسم امرأة؟", ["مريم", "سورة مريم"]], ["كم ركعة صلاة المغرب؟", ["3", "ثلاث", "ثلاثة"]], ["كم ركعة صلاة الفجر؟", ["2", "ركعتين", "اثنتين", "ركعتان"]], ["ما الركن الخامس من أركان الإسلام؟", ["الحج", "حج"]], ["ما اسم والد النبي ﷺ؟", ["عبدالله", "عبد الله"]]]);
+const CAT_KEYS = ['misc','sa','geo','jah','isl','foot','space','all'];
+const catTitle = k => k === 'all' ? 'خليط من الكل' : (CATS[k] ? CATS[k].t : '');
+const getQ = q => (Array.isArray(q) && CATS[q[0]] && CATS[q[0]].q[q[1]]) || null;
+
 const LINES = {
-  fast:["أسرع من البرق!","ما شاء الله، حاضر الذهن","صاروخ، ما لحقنا نشوفك"],
-  ok:["صح، بس على مهلك","جبتها، الحمد لله","صحيحة ولو متأخرة شوي"],
-  bad:["قريب… بس لا","وش ذا الجواب؟ 😂","المرة الجاية إن شاء الله"],
-  none:["نايم؟ 😴","الجوال طاح من يدك؟","ولا حرف!"]
+  fast:["يا ذهين! ما أحد لحقك","ذهين ومفتّح، ما شاء الله","سبقتهم كلهم، الله يحفظك","ذهنك حاضر، تبارك الله","فزّيت عليها فزّة 🔥"],
+  ok:["صح، بس ارفق على نفسك وأسرع شوي","جبتها، عساك على القوة","صح، زين منك","صحيحة، بس تأخرت شوي","كفو، بس الذهين سبقك"],
+  fixed:["الأدمن فزع لك 😄","صححها لك الأدمن، احمد ربك","مقبولة بفزعة الأدمن","الأدمن رحمك هالمرة"],
+  bad:["ارفق، ما هي كذا","ارفق على نفسك وفكّر 😄","قريب بس لا، ارفق","ما ضبطت، المرة الجاية إن شاء الله","وش ذا؟ ارفق يا رجال 😂"],
+  none:["وينك؟ نايم 😴","ما كتبت شي!","سرحت؟","الجوال طاح من يدك؟","ولا حرف! وش السالفة؟"]
 };
 
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DB = 'https://yzeedplay-default-rtdb.europe-west1.firebasedatabase.app';
-const PID = 'p' + Math.random().toString(36).slice(2,10);
-let R = null, code = '', myName = '', isHost = false, solo = false;
-let G = null, order = [], hostT0 = 0, lastKey = '', nPick = 10;
+let R = null, code = '', myName = '', isHost = false;
+let G = null, hostT0 = 0, lastKey = '', timers = [];
+let S = {role:'play', cat:'misc', n:10, tl:20};
 let L = {k:'', start:0, sent:false};
-
 try { myName = localStorage.getItem('qname') || ''; } catch(e) {}
-const hashCode = ((new URLSearchParams(location.search)).get('r') || (location.hash || '').replace('#','')).toUpperCase();
-
-// ---------- غرفة Firebase ----------
-function fbRoom(c){
-  const base = DB + '/rooms/' + c;
-  let tree = {}, me = {}, subs = [], seenAt = {}, q = Promise.resolve(), es = null, hb = null;
-  const notify = () => subs.forEach(f => { try { f({}); } catch(e) {} });
-  function setAt(path, data){
-    const parts = path.split('/').filter(Boolean), now = Date.now();
-    if(!parts.length){ tree = (data && typeof data === 'object') ? data : {}; Object.keys(tree).forEach(k => seenAt[k] = now); return; }
-    seenAt[parts[0]] = now;
-    let o = tree;
-    for(let i = 0; i < parts.length - 1; i++){ if(!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
-    const last = parts[parts.length-1];
-    if(data === null) delete o[last]; else o[last] = data;
-  }
-  const send = (method, path, body) => { q = q.then(() => fetch(base + path + '.json', {method, body: body === undefined ? undefined : JSON.stringify(body)}).catch(() => {})); return q; };
-  const room = {
-    open(){
-      es = new EventSource(base + '.json');
-      es.addEventListener('put', e => { try { const m = JSON.parse(e.data); setAt(m.path, m.data); notify(); } catch(x) {} });
-      es.addEventListener('patch', e => { try { const m = JSON.parse(e.data); for(const k in m.data) setAt(m.path.replace(/\/$/,'') + '/' + k, m.data[k]); notify(); } catch(x) {} });
-      hb = setInterval(() => room.presence({s: Date.now()}), 5000);
-    },
-    peers(){
-      const now = Date.now();
-      return Object.keys(tree).filter(k => k === PID || (now - (seenAt[k] || 0) < 16000 && tree[k] && typeof tree[k] === 'object'))
-        .map(k => ({peer:k, sameTab:k === PID, isMe:k === PID, kind:'viewer', presence: k === PID ? me : tree[k]}));
-    },
-    presence(patch){
-      const n = {...me}; for(const k in patch){ if(patch[k] === null) delete n[k]; else n[k] = patch[k]; } me = n;
-      tree[PID] = me; notify();
-      return send('PATCH', '/' + PID, patch);
-    },
-    onPeers(f){ subs.push(f); return () => {}; },
-    leave(all){ if(es) es.close(); clearInterval(hb); return send('DELETE', all ? '' : '/' + PID); }
-  };
-  return room;
-}
+const urlCode = ((new URLSearchParams(location.search)).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
 
 // ---------- مطابقة الإجابات ----------
 function norm(s){
@@ -196,47 +233,1372 @@ function match(v, answers){
     const tol = na.length <= 3 ? 0 : na.length <= 6 ? 1 : 2; return lev(na, nv) <= tol; });
 }
 function pick(arr, seed){ let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))|0; return arr[Math.abs(h)%arr.length]; }
+const ptsFor = (ms, tl) => Math.max(200, Math.round(1000 - 800 * Math.min(ms, tl*1000) / (tl*1000)));
+
+// ---------- غرفة Firebase ----------
+function fbRoom(c){
+  const base = DB + '/rooms/' + c;
+  let tree = {}, me = {}, subs = [], seenAt = {}, q = Promise.resolve(), es = null, hb = null;
+  const notify = () => subs.forEach(f => { try { f(); } catch(e) {} });
+  function setAt(path, data){
+    const parts = path.split('/').filter(Boolean), now = Date.now();
+    if(!parts.length){ tree = (data && typeof data === 'object') ? data : {}; Object.keys(tree).forEach(k => seenAt[k] = now); return; }
+    seenAt[parts[0]] = now;
+    let o = tree;
+    for(let i = 0; i < parts.length - 1; i++){ if(!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
+    const last = parts[parts.length-1];
+    if(data === null) delete o[last]; else o[last] = data;
+  }
+  const send = (method, path, body) => { q = q.then(() => fetch(base + path + '.json', {method, body: body === undefined ? undefined : JSON.stringify(body)}).catch(() => {})); return q; };
+  const room = {
+    open(){
+      es = new EventSource(base + '.json');
+      es.addEventListener('put', e => { try { const m = JSON.parse(e.data); setAt(m.path, m.data); notify(); } catch(x) {} });
+      es.addEventListener('patch', e => { try { const m = JSON.parse(e.data); for(const k in m.data) setAt(m.path.replace(/\/$/,'') + '/' + k, m.data[k]); notify(); } catch(x) {} });
+      hb = setInterval(() => room.presence({s: Date.now()}), 5000);
+    },
+    peers(){
+      const now = Date.now();
+      return Object.keys(tree).filter(k => k === PID || (now - (seenAt[k] || 0) < 16000 && tree[k] && typeof tree[k] === 'object'))
+        .map(k => ({peer:k, sameTab:k === PID, presence: k === PID ? me : tree[k]}));
+    },
+    presence(patch){
+      const n = {...me}; for(const k in patch){ if(patch[k] === null) delete n[k]; else n[k] = patch[k]; } me = n;
+      tree[PID] = me; notify();
+      return send('PATCH', '/' + PID, patch);
+    },
+    onPeers(f){ subs.push(f); },
+    leave(all){ if(es) es.close(); clearInterval(hb); return send('DELETE', all ? '' : '/' + PID); }
+  };
+  return room;
+}
+
+const QRLIB=(function(){const D={},C={};function req(n){n=n.replace(/\.js$/,'');if(n==='.'||n==='./')n='./index';if(C[n])return C[n].exports;const m={exports:{}};C[n]=m;D[n](m,m.exports,req);return m.exports;}
+D['./QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+D['./QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+D['./QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+D['./QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+D['./QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+D['./QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+D['./QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+D['./QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+D['./QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+D['./index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+return {QRCode:req('./index'),L:req('./QRErrorCorrectLevel')};})();
+
+function qrSVG(text){
+  try {
+    const q = new QRLIB.QRCode(-1, QRLIB.L.M); q.addData(text); q.make();
+    const n = q.getModuleCount(), m = 4, sz = n + m*2; let d = '';
+    for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(q.modules[r][c]) d += `M${c+m} ${r+m}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${sz} ${sz}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="باركود الغرفة"><rect width="${sz}" height="${sz}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  } catch(e) { return ''; }
+}
+const joinURL = () => location.origin + location.pathname + '?r=' + code;
 
 // ---------- قراءة الحالة ----------
-const players = () => R.peers().filter(p => p.kind === 'viewer' && p.presence && typeof p.presence.n === 'string' && p.presence.n);
+const players = () => R.peers().filter(p => p.presence && typeof p.presence.n === 'string' && p.presence.n && !p.presence.spec);
 function hostState(){
   const h = R.peers().find(p => p.presence && p.presence.g && typeof p.presence.g === 'object');
   const g = h && h.presence.g; if(!g) return null;
   if(!['lobby','q','r','end'].includes(g.ph)) return null;
   return g;
 }
-const me = () => R.peers().find(p => p.sameTab) || {presence:{}, peer:'me'};
+const me = () => R.peers().find(p => p.sameTab) || {presence:{}, peer:PID};
+const amPlaying = () => !isHost || S.role === 'play';
 
-// ---------- منطق المضيف ----------
+// ---------- منطق الأدمن ----------
 function setG(patch){ G = {...G, ...patch}; R.presence({g:G}).catch(()=>{}); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function startGame(){
-  const idx = BANK.map((_,i)=>i);
-  for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
-  order = idx.slice(0, nPick);
-  G = {...G, gid: Math.random().toString(36).slice(2,7), n: order.length, sc: {}};
+  const keys = S.cat === 'all' ? Object.keys(CATS) : [S.cat];
+  const seen = new Set(), pool = [];
+  keys.forEach(k => CATS[k].q.forEach((q,i) => { const t = norm(q[0]); if(!seen.has(t)){ seen.add(t); pool.push([k,i,t]); } }));
+  let used = []; try { used = JSON.parse(localStorage.getItem('usedQ') || '[]'); } catch(e) {}
+  let usedSet = new Set(Array.isArray(used) ? used : []);
+  let fresh = pool.filter(p => !usedSet.has(p[2]));
+  if(fresh.length < S.n){ pool.forEach(p => usedSet.delete(p[2])); fresh = shuffle(fresh).concat(shuffle(pool.filter(p => !fresh.includes(p)))); }
+  else fresh = shuffle(fresh);
+  const order = fresh.slice(0, S.n).map(p => { usedSet.add(p[2]); return [p[0], p[1]]; });
+  try { localStorage.setItem('usedQ', JSON.stringify([...usedSet])); } catch(e) {}
+  R.presence({spec: S.role === 'watch' ? true : null}).catch(()=>{});
+  G = {...G, gid: Math.random().toString(36).slice(2,7), n: order.length, sc: {}, order, tl: S.tl, cat: S.cat};
   startQ(0);
 }
-function startQ(i){ hostT0 = Date.now(); setG({ph:'q', qi:i, q:order[i], res:null}); }
+function startQ(i){ hostT0 = Date.now(); setG({ph:'q', qi:i, q:G.order[i], res:null}); }
 function score(){
-  const g = G, ans = BANK[g.q][1], sc = {...g.sc}, res = [];
+  const g = G, qq = getQ(g.q), sc = {...g.sc}, res = [];
   for(const p of players()){
     const a = p.presence.a, has = a && a.gid === g.gid && a.qi === g.qi;
     const v = has ? String(a.v || '').slice(0,40) : '';
-    const ms = has ? Math.min(Math.max(+a.ms || 0, 0), TL*1000) : TL*1000;
-    const ok = has && match(v, ans);
-    const pts = ok ? Math.max(200, Math.round(1000 - 800 * ms / (TL*1000))) : 0;
+    const ms = has ? Math.min(Math.max(+a.ms || 0, 0), g.tl*1000) : g.tl*1000;
+    const ok = !!(has && v && qq && match(v, qq[1]));
+    const pts = ok ? ptsFor(ms, g.tl) : 0;
     const nm = String(p.presence.n).slice(0,20);
     sc[p.peer] = [nm, (sc[p.peer] ? sc[p.peer][1] : 0) + pts];
-    res.push([p.peer, ok ? 1 : 0, pts, v, has ? 1 : 0]);
+    res.push([p.peer, ok ? 1 : 0, pts, v, has && v ? 1 : 0, ms, 0]);
   }
   setG({ph:'r', sc, res});
+}
+function flip(peer){
+  const res = (G.res || []).map(r => r.slice()), sc = {...G.sc};
+  const r = res.find(x => x[0] === peer); if(!r || !sc[peer]) return;
+  const okNow = r[1] ? 0 : 1, newPts = okNow ? ptsFor(r[5], G.tl) : 0;
+  sc[peer] = [sc[peer][0], sc[peer][1] - r[2] + newPts];
+  r[1] = okNow; r[2] = newPts; r[6] = r[6] ? 0 : 1;
+  setG({res, sc});
 }
 function hostTick(){
   if(!isHost || !G) return;
   const ps = players();
   if(G.ph === 'q'){
     const all = ps.length && ps.every(p => { const a = p.presence.a; return a && a.gid === G.gid && a.qi === G.qi; });
-    if(all || Date.now() - hostT0 > TL*1000 + 1500) score();
+    if(all || Date.now() - hostT0 > G.tl*1000 + 1500) score();
   } else if(G.ph === 'r'){
     if(ps.length && ps.every(p => p.presence.rd === G.gid + ':' + G.qi)) next();
   }
@@ -245,166 +1607,214 @@ function next(){ if(G.qi + 1 >= G.n) setG({ph:'end', res:null}); else startQ(G.q
 
 // ---------- الدخول ----------
 function home(){
-  lastKey = 'home';
-  $('#codeTag').textContent = '';
+  lastKey = 'home'; $('#codeTag').textContent = '';
   app.innerHTML = `<div class="pop">
     <h1>وش اسمك؟</h1>
     <input id="nm" maxlength="20" placeholder="اسمك يطلع للكل" autocomplete="off">
-    <div class="row"><button id="mk">سوّ غرفة</button></div>
-    <p class="or">أو ادخل غرفة صاحبك</p>
-    <input id="cd" class="cd" maxlength="4" placeholder="الكود" autocomplete="off" inputmode="latin">
-    <div class="row"><button id="jn" class="ghost">ادخل</button></div>
+    <p class="or">${urlCode ? 'عندك دعوة لغرفة' : 'ادخل غرفة صاحبك'}</p>
+    <input id="cd" class="cd" maxlength="8" placeholder="كود الغرفة" autocomplete="off" autocapitalize="characters">
+    <div class="row"><button id="jn">ادخل</button></div>
     <p class="err" id="er"></p>
+    <p class="or">أو سوّ غرفتك وصِر الأدمن</p>
+    <input id="mycd" class="cd" maxlength="8" placeholder="كودك (اختياري)" autocomplete="off" autocapitalize="characters">
+    <div class="row"><button id="mk" class="ghost">سوّ غرفة</button></div>
+    <p class="err" id="er2"></p>
     <div class="card how"><h2>كيف تلعب؟</h2>
-      <p>سؤال واحد يطلع للكل بنفس اللحظة.</p>
-      <p>اكتب إجابتك من جوالك (كلمة أو رقم). الأخطاء الإملائية البسيطة مقبولة.</p>
+      <p>الأدمن يختار نوع الأسئلة، ويقدر يلعب معكم أو يدير بس. والأسئلة ما تتكرر بين الجولات.</p>
+      <p>سؤال واحد يطلع للكل، وكل واحد يكتب إجابته من جواله. الأخطاء الإملائية البسيطة مقبولة.</p>
       <p>الصح الأسرع ياخذ <b>1000</b> نقطة، وتنزل كل ما تأخرت لين <b>200</b>. الغلط صفر.</p>
-      <p>بعد كل سؤال يطلع ترتيب الكل مع تعليق على كل واحد.</p>
-      <p>اضغط «جاهز»، وأول ما يجهز الكل يبدأ السؤال اللي بعده.</p>
-      <p>اللي يجمع أكثر نقاط في النهاية يفوز.</p>
+      <p>الأدمن يقدر يصحح أي جواب انحسب غلط وهو صح.</p>
+      <p>في النهاية تنعلن المراكز: الثالث، ثم الثاني، ثم الفايز 🏆</p>
     </div></div>`;
   $('#nm').value = myName;
-  if(/^[A-Z0-9]{4}$/.test(hashCode)) $('#cd').value = hashCode;
-  $('#mk').onclick = () => enter(true);
+  if(urlCode) $('#cd').value = urlCode;
   $('#jn').onclick = () => enter(false);
+  $('#mk').onclick = () => enter(true);
 }
+const genCode = () => Array.from({length:4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 async function enter(host){
-  const nm = $('#nm').value.trim().slice(0,20), er = $('#er');
+  const nm = $('#nm').value.trim().slice(0,20), er = $(host ? '#er2' : '#er');
+  $('#er').textContent = ''; $('#er2').textContent = '';
   if(!nm){ er.textContent = 'اكتب اسمك أول'; $('#nm').focus(); return; }
   myName = nm; try { localStorage.setItem('qname', nm); } catch(e) {}
-  let c = host ? Array.from({length:4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('') : $('#cd').value.trim().toUpperCase();
-  if(!host && !/^[A-Z0-9]{4}$/.test(c)){ er.textContent = 'الكود أربع خانات'; return; }
+  let c = (host ? $('#mycd').value : $('#cd').value).trim().toUpperCase();
+  if(host && !c) c = genCode();
+  if(!/^[A-Z0-9]{3,8}$/.test(c)){ er.textContent = 'الكود من 3 إلى 8 خانات، حروف إنجليزية أو أرقام'; return; }
   er.textContent = 'لحظة…';
-  if(!host){
-    try {
-      const r = await fetch(DB + '/rooms/' + c + '.json?shallow=true');
-      const d = await r.json();
-      if(!d){ er.textContent = 'ما فيه غرفة بهالكود، تأكد منه'; return; }
-    } catch(e) { er.textContent = 'تأكد من الإنترنت وجرب مرة ثانية'; return; }
-  }
-  const room = fbRoom(c);
-  room.open();
-  go(room, c, host, false);
-}
-function go(room, c, host, isSolo){
-  R = room; code = c; isHost = host; solo = isSolo;
-  $('#codeTag').textContent = isSolo ? '' : code;
-  const base = {n: myName};
-  if(host){ G = {ph:'lobby', qi:-1, gid:'', sc:{}}; base.g = G; }
+  try {
+    const d = await (await fetch(DB + '/rooms/' + c + '.json')).json();
+    const alive = d && typeof d === 'object' && Object.values(d).some(p => p && Date.now() - (+p.s || 0) < 60000);
+    if(host && alive){ er.textContent = 'هالكود مستخدم الحين، اختر كود ثاني'; return; }
+    if(host && d) await fetch(DB + '/rooms/' + c + '.json', {method:'DELETE'});
+    if(!host && !alive){ er.textContent = 'ما فيه غرفة شغالة بهالكود، تأكد منه'; return; }
+  } catch(e) { er.textContent = 'تأكد من الإنترنت وجرب مرة ثانية'; return; }
+  const room = fbRoom(c); room.open();
+  R = room; code = c; isHost = host;
+  $('#codeTag').textContent = code + (host ? ' · أدمن' : '');
+  const base = {n: myName, s: Date.now()};
+  if(host){ G = {ph:'lobby', qi:-1, gid:'', sc:{}, cat:S.cat}; base.g = G; }
   R.presence(base).catch(()=>{});
-  R.onPeers(() => draw(), () => {});
+  R.onPeers(() => draw());
   draw();
 }
 window.addEventListener('pagehide', () => { if(R && !isHost) R.leave(false); });
-window.addEventListener('keydown', e => { if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'av') $('#sb') && $('#sb').click(); });
+window.addEventListener('keydown', e => { if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'av' && $('#sb')) $('#sb').click(); });
+
+// ---------- تأثيرات ----------
+function confetti(ms){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('#fx'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#ffb72b','#3fd68b','#ff6b7a','#8fb4ff','#ffffff','#d78bff'];
+  const ps = Array.from({length:160}, () => ({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.5, vx:(Math.random()-.5)*3, vy:2+Math.random()*4, r:Math.random()*6.28, vr:(Math.random()-.5)*.3, w:6+Math.random()*6, c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0 = performance.now();
+  (function f(t){
+    cx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); cx.restore(); if(p.y > cv.height && t - t0 < ms - 1500){ p.y = -10; p.x = Math.random()*cv.width; } });
+    if(t - t0 < ms) requestAnimationFrame(f); else cx.clearRect(0,0,cv.width,cv.height);
+  })(t0);
+}
+function showQR(){ $('#qrB').innerHTML = qrSVG(joinURL()); $('#qrC').textContent = code; $('#qrBig').style.display = 'flex'; }
+$('#qrX').onclick = () => { $('#qrBig').style.display = 'none'; };
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
 // ---------- الرسم ----------
-function rankList(g){
-  return Object.entries(g.sc || {}).filter(([,v]) => Array.isArray(v)).sort((a,b) => (+b[1][1]||0) - (+a[1][1]||0));
-}
+const rankList = g => Object.entries(g.sc || {}).filter(([,v]) => Array.isArray(v)).sort((a,b) => (+b[1][1]||0) - (+a[1][1]||0));
 function draw(){
   if(!R) return;
   const g = hostState(), mine = me();
-  if(!g){ if(lastKey !== 'wait'){ lastKey = 'wait'; app.innerHTML = `<div class="card pop"><h2>ننتظر صاحب الغرفة…</h2><p class="note">تأكد من الكود <b>${esc(code)}</b>، أو صاحب الغرفة طلع منها.</p><button class="ghost" id="bk">رجوع</button></div>`; $('#bk').onclick = leave; } return; }
-  const q = BANK[g.q] || null;
+  if(!g){ if(lastKey !== 'wait'){ lastKey = 'wait'; app.innerHTML = `<div class="card pop"><h2>ننتظر الأدمن…</h2><p class="note">الأدمن طلع من الغرفة أو لسا ما دخل.</p><button class="ghost" id="bk">رجوع</button></div>`; $('#bk').onclick = leave; } return; }
 
-  if(g.ph === 'lobby'){
-    const key = 'lobby';
-    if(lastKey !== key){ lastKey = key;
-      app.innerHTML = `<div class="pop">
-        ${solo ? '<h2>تجربة لحالك</h2>' : `<p class="note" style="margin:0">كود الغرفة</p><div class="big">${esc(code)}</div>
-        <div class="row" style="margin-top:4px"><button id="sh">شارك الرابط</button><button class="ghost" id="cp">انسخ الكود</button></div>
-        <p class="note">أرسل الرابط لربعك، وكل واحد يدخل من جواله.</p>`}
-        <div class="card"><b>اللاعبين (<span id="pc">0</span>)</b><div class="pl" id="pl"></div></div>
-        ${isHost ? `<div class="card"><b>عدد الأسئلة</b><div class="seg" style="margin-top:10px">${[5,10,15].map(n=>`<button data-n="${n}" class="${n===nPick?'sel':''}">${n}</button>`).join('')}</div></div>
-        <button id="go">ابدأ اللعب</button>` : '<p class="note">ننتظر صاحب الغرفة يبدأ…</p>'}
-        <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
-      const sh = $('#sh'); if(sh) sh.onclick = () => { const url = location.origin + location.pathname + '?r=' + code;
-        if(navigator.share) navigator.share({title:'سباق الأسئلة', text:'تعال العب معي! الكود: ' + code, url}).catch(()=>{});
-        else navigator.clipboard.writeText(url).then(() => sh.textContent = 'تم نسخ الرابط ✓', () => sh.textContent = url); };
-      const cp = $('#cp'); if(cp) cp.onclick = () => navigator.clipboard.writeText(code).then(() => cp.textContent = 'تم النسخ ✓', () => cp.textContent = code);
-      app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { nPick = +b.dataset.n; app.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('sel', x === b)); });
-      const gb = $('#go'); if(gb) gb.onclick = startGame;
-      $('#bk').onclick = leave;
-    }
-    const ps = players();
-    $('#pc').textContent = ps.length;
-    $('#pl').innerHTML = ps.map(p => `<span class="chip ${p.sameTab?'me':''}">${esc(p.presence.n)}${p.sameTab?' (أنت)':''}</span>`).join('');
-    return;
-  }
-
-  if(g.ph === 'q' && q){
-    const k = g.gid + ':' + g.qi;
-    if(L.k !== k){ L = {k, start: Date.now(), sent: false}; }
-    const left = Math.max(0, TL - (Date.now() - L.start)/1000);
-    if(left <= 0 && !L.sent){ L.sent = true; R.presence({a:{gid:g.gid, qi:g.qi, v:'', ms:TL*1000}}).catch(()=>{}); }
-    const key = 'q' + k + (L.sent ? 's' : '');
-    if(lastKey !== key){ lastKey = key;
-      app.innerHTML = `<div class="pop">
-        <div class="qnum">سؤال ${g.qi+1} من ${g.n}</div>
-        <div class="q">${esc(q[0])}</div>
-        <div class="bar"><i id="br"></i></div><div class="tm"><span id="tl"></span><span id="ac"></span></div>
-        ${L.sent ? `<div class="card" style="text-align:center"><b>${L.v ? 'وصلت إجابتك: ' + esc(L.v) : 'خلص وقتك'}</b><p class="note" style="margin:4px 0 0">ننتظر الباقين…</p></div>`
-          : `<div style="margin-top:14px"><input id="av" maxlength="40" placeholder="إجابتك" autocomplete="off"></div><div class="row"><button id="sb">أرسل</button></div>`}
-      </div>`;
-      const sb = $('#sb');
-      if(sb){ const av = $('#av'); av.focus({preventScroll:true});
-        sb.onclick = () => { const v = av.value.trim(); if(!v) { av.focus(); return; }
-          L.sent = true; L.v = v.slice(0,40); R.presence({a:{gid:g.gid, qi:g.qi, v:L.v, ms:Date.now()-L.start}}).catch(()=>{}); draw(); }; }
-    }
-    const ps = players(), done = ps.filter(p => { const a = p.presence.a; return a && a.gid === g.gid && a.qi === g.qi; }).length;
-    $('#br').style.width = (left / TL * 100) + '%';
-    $('#tl').textContent = Math.ceil(left) + ' ثانية';
-    $('#ac').textContent = `جاوب ${done} من ${ps.length}`;
-    return;
-  }
-
-  if(g.ph === 'r' && q){
-    const rdv = g.gid + ':' + g.qi, imReady = mine.presence.rd === rdv;
-    const key = 'r' + rdv + (imReady ? 'y' : '');
-    if(lastKey !== key){ lastKey = key;
-      const res = {}; (Array.isArray(g.res) ? g.res : []).forEach(r => { if(Array.isArray(r)) res[r[0]] = r; });
-      const fastest = (Array.isArray(g.res) ? g.res : []).filter(r => r[1]).sort((a,b) => b[2]-a[2])[0];
-      const rows = rankList(g).map(([peer,[nm,tot]], i) => {
-        const r = res[peer], ok = r && r[1], pts = r ? +r[2]||0 : 0;
-        const pool = !r || !r[4] ? LINES.none : ok ? (fastest && fastest[0] === peer ? LINES.fast : LINES.ok) : (r[3] ? LINES.bad : LINES.none);
-        const line = pick(pool, peer + rdv);
-        return `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer === mine.peer ? '<span class="y">أنت</span>' : ''}</span><span class="tot">${+tot||0}</span>
-          <span class="sub"><span class="${ok?'ok':'bad'}">${r && r[3] ? esc(r[3]) : '—'} ${ok ? `+${pts}` : ''}</span><span>${esc(line)}</span></span></li>`;
-      }).join('');
-      app.innerHTML = `<div class="pop">
-        <div class="qnum">سؤال ${g.qi+1} من ${g.n}</div>
-        <div class="ans"><small>الإجابة الصحيحة</small>${esc(q[1][0])}</div>
-        <div class="card"><ul class="rl">${rows}</ul></div>
-        <button id="rd" ${imReady?'disabled':''}>${imReady ? 'جاهز ✓' : (g.qi+1 >= g.n ? 'جاهز للنتيجة' : 'جاهز')}</button>
-        <p class="note" id="rc"></p>
-        ${isHost && !solo ? '<div class="row"><button class="ghost" id="fx">التالي بدون انتظار</button></div>' : ''}
-      </div>`;
-      $('#rd').onclick = () => { R.presence({rd: rdv}).catch(()=>{}); };
-      const fx = $('#fx'); if(fx) fx.onclick = next;
-    }
-    const ps = players();
-    $('#rc').textContent = `جاهز ${ps.filter(p => p.presence.rd === rdv).length} من ${ps.length}`;
-    return;
-  }
-
-  if(g.ph === 'end'){
-    const key = 'end' + g.gid;
-    if(lastKey !== key){ lastKey = key;
-      const rl = rankList(g), top = rl.slice(0,3);
-      const pod = [top[1], top[0], top[2]].map((t,i) => t ? `<div class="p${[2,1,3][i]}"><span>${[2,1,3][i]}</span><b>${esc(t[1][0])}</b>${+t[1][1]||0}</div>` : '<div style="visibility:hidden"></div>').join('');
-      app.innerHTML = `<div class="pop">
-        <h1 style="text-align:center">${top[0] ? 'الفايز: ' + esc(top[0][1][0]) : 'انتهت اللعبة'}</h1>
-        ${solo ? '' : `<div class="pod">${pod}</div>`}
-        <div class="card"><ul class="rl">${rl.map(([peer,[nm,tot]], i) => `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer===mine.peer?'<span class="y">أنت</span>':''}</span><span class="tot">${+tot||0}</span></li>`).join('')}</ul></div>
-        ${isHost ? '<button id="ag">جولة جديدة</button>' : '<p class="note">صاحب الغرفة يقدر يبدأ جولة جديدة</p>'}
-        <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
-      const ag = $('#ag'); if(ag) ag.onclick = () => setG({ph:'lobby', qi:-1, sc:{}, res:null});
-      $('#bk').onclick = leave;
-    }
-  }
+  if(g.ph === 'lobby') return drawLobby(g);
+  if(g.ph === 'q') return drawQ(g, mine);
+  if(g.ph === 'r') return drawR(g, mine);
+  if(g.ph === 'end') return drawEnd(g, mine);
 }
-function leave(){ try { R && R.leave(isHost); } catch(e) {} R = null; G = null; isHost = false; L = {k:''}; home(); }
+
+function drawLobby(g){
+  if(lastKey !== 'lobby'){ lastKey = 'lobby';
+    const segs = (name, opts, cur) => `<div class="seg">${opts.map(([v,t]) => `<button data-${name}="${v}" class="${String(v)===String(cur)?'sel':''}">${t}</button>`).join('')}</div>`;
+    app.innerHTML = `<div class="pop">
+      <p class="note" style="margin:0">امسحوا الباركود بكاميرا الجوال وادخلوا</p>
+      <div class="qr" id="qr">${qrSVG(joinURL())}</div>
+      <p class="note" style="margin:0">أو ادخلوا بالكود</p><div class="big">${esc(code)}</div>
+      <div class="row" style="margin-top:4px"><button id="sh">شارك الرابط</button><button class="ghost" id="zq">كبّر الباركود</button></div>
+      <div class="card"><b>اللاعبين (<span id="pc">0</span>)</b><div class="pl" id="pl"></div></div>
+      ${isHost ? `
+      <div class="card"><b>وش دورك؟</b>${segs('role', [['play','أدمن وألعب'],['watch','أدمن أدير بس']], S.role)}</div>
+      <div class="card"><b>نوع الأسئلة</b><div class="cats">${CAT_KEYS.map(k => `<button data-cat="${k}" class="${k===S.cat?'sel':''}">${esc(catTitle(k))}<small>${k==='all'?'من كل الفئات':esc(CATS[k].d)}</small></button>`).join('')}</div></div>
+      <div class="card"><b>عدد الأسئلة</b>${segs('n', [[5,'5'],[10,'10'],[15,'15']], S.n)}</div>
+      <div class="card"><b>وقت كل سؤال</b>${segs('tl', [[10,'10 ث'],[20,'20 ث'],[30,'30 ث']], S.tl)}</div>
+      <button id="go">ابدأ اللعب</button>` : `<div class="card" style="text-align:center"><b>الفئة: <span id="lcat"></span></b><p class="note" style="margin:0">ننتظر الأدمن يبدأ…</p></div>`}
+      <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
+    const sh = $('#sh'); sh.onclick = () => { const url = joinURL();
+      if(navigator.share) navigator.share({title:'سباق الأسئلة', text:'تعال العب معي! الكود: ' + code, url}).catch(()=>{});
+      else navigator.clipboard.writeText(url).then(() => sh.textContent = 'تم نسخ الرابط ✓', () => sh.textContent = url); };
+    $('#zq').onclick = showQR;
+    ['role','cat','n','tl'].forEach(k => app.querySelectorAll(`[data-${k}]`).forEach(b => b.onclick = () => {
+      const v = b.dataset[k]; S[k] = (k === 'n' || k === 'tl') ? +v : v;
+      app.querySelectorAll(`[data-${k}]`).forEach(x => x.classList.toggle('sel', x === b));
+      if(k === 'role') R.presence({spec: v === 'watch' ? true : null}).catch(()=>{});
+      if(k === 'cat') setG({cat: v});
+    }));
+    const gb = $('#go'); if(gb) gb.onclick = () => { if(!players().length){ gb.textContent = 'لازم لاعب واحد على الأقل'; gb.classList.add('shake'); setTimeout(() => { gb.textContent = 'ابدأ اللعب'; gb.classList.remove('shake'); }, 1500); return; } startGame(); };
+    $('#bk').onclick = leave;
+  }
+  const ps = players();
+  $('#pc').textContent = ps.length;
+  $('#pl').innerHTML = ps.length ? ps.map(p => `<span class="chip ${p.sameTab?'me':''}">${esc(p.presence.n)}${p.sameTab?' (أنت)':''}</span>`).join('') : '<span class="note" style="margin:0">ما فيه أحد للحين</span>';
+  const lc = $('#lcat'); if(lc) lc.textContent = catTitle(g.cat) || '—';
+}
+
+function drawQ(g, mine){
+  const qq = getQ(g.q); if(!qq) return;
+  const k = g.gid + ':' + g.qi, play = amPlaying();
+  if(L.k !== k){ L = {k, start: Date.now(), sent: false, v:''}; }
+  const left = Math.max(0, g.tl - (Date.now() - L.start)/1000);
+  if(play && left <= 0 && !L.sent){ L.sent = true; R.presence({a:{gid:g.gid, qi:g.qi, v:'', ms:g.tl*1000}}).catch(()=>{}); }
+  const key = 'q' + k + (L.sent ? 's' : '');
+  if(lastKey !== key){ lastKey = key;
+    app.innerHTML = `<div class="pop">
+      <div class="qnum"><span>سؤال ${g.qi+1} من ${g.n}</span><span>${esc(catTitle(g.q[0]))}</span></div>
+      <div class="q">${esc(qq[0])}</div>
+      <div class="bar"><i id="br"></i></div><div class="tm"><span id="tl"></span><span id="ac"></span></div>
+      ${!play ? `<div class="adm">أنت الأدمن · الجواب: <b>${esc(qq[1][0])}</b></div><div class="card"><b>مين جاوب</b><ul class="live" id="lv"></ul></div>
+        <button class="ghost" id="end">أنهِ السؤال الحين</button>`
+      : L.sent ? `<div class="card" style="text-align:center"><b>${L.v ? 'وصلت إجابتك: ' + esc(L.v) : 'خلص وقتك'}</b><p class="note" style="margin:4px 0 0">ننتظر الباقين…</p></div>`
+      : `<div style="margin-top:14px"><input id="av" maxlength="40" placeholder="إجابتك" autocomplete="off"></div><div class="row"><button id="sb">أرسل</button></div>`}
+    </div>`;
+    const sb = $('#sb');
+    if(sb){ const av = $('#av'); av.focus({preventScroll:true});
+      sb.onclick = () => { const v = av.value.trim(); if(!v){ av.focus(); return; }
+        L.sent = true; L.v = v.slice(0,40); R.presence({a:{gid:g.gid, qi:g.qi, v:L.v, ms:Date.now()-L.start}}).catch(()=>{}); draw(); }; }
+    const eb = $('#end'); if(eb) eb.onclick = () => score();
+  }
+  const ps = players(), answered = p => { const a = p.presence.a; return a && a.gid === g.gid && a.qi === g.qi; };
+  $('#br').style.width = (left / g.tl * 100) + '%';
+  $('#tl').textContent = Math.ceil(left) + ' ثانية';
+  $('#ac').textContent = `جاوب ${ps.filter(answered).length} من ${ps.length}`;
+  const lv = $('#lv');
+  if(lv) lv.innerHTML = ps.map(p => `<li><span>${esc(p.presence.n)}</span><span class="${answered(p)?'ok':''}">${answered(p) ? '✓ ' + esc(p.presence.a.v || '—') : '…'}</span></li>`).join('');
+}
+
+function drawR(g, mine){
+  const qq = getQ(g.q); if(!qq) return;
+  const rdv = g.gid + ':' + g.qi, play = amPlaying(), imReady = mine.presence.rd === rdv;
+  const resArr = Array.isArray(g.res) ? g.res : [];
+  const key = 'r' + rdv + (imReady ? 'y' : '') + '|' + resArr.map(r => r[1] + '' + r[6]).join('');
+  if(lastKey !== key){ lastKey = key;
+    const res = {}; resArr.forEach(r => { if(Array.isArray(r)) res[r[0]] = r; });
+    const fastest = resArr.filter(r => r[1] && !r[6]).sort((a,b) => b[2]-a[2])[0];
+    const rows = rankList(g).map(([peer,[nm,tot]], i) => {
+      const r = res[peer], ok = r && r[1], pts = r ? +r[2]||0 : 0;
+      const pool = !r || !r[4] ? LINES.none : ok ? (r[6] ? LINES.fixed : fastest && fastest[0] === peer ? LINES.fast : LINES.ok) : (r[3] ? LINES.bad : LINES.none);
+      const fix = isHost && r && r[4] ? `<button class="fix ${ok?'mk-bad':'mk-ok'}" data-fix="${esc(peer)}">${ok ? '✗ خلّه غلط' : '✓ احسبه صح'}</button>` : `<span>${esc(pick(pool, peer + rdv))}</span>`;
+      return `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer === mine.peer ? '<span class="y">أنت</span>' : ''}</span><span class="tot">${+tot||0}</span>
+        <span class="sub"><span class="${ok?'ok':'bad'}">${r && r[3] ? esc(r[3]) : '—'} ${ok ? `+${pts}` : ''}${r && r[6] ? ' (تصحيح)' : ''}</span>${fix}</span></li>`;
+    }).join('');
+    app.innerHTML = `<div class="pop">
+      <div class="qnum"><span>سؤال ${g.qi+1} من ${g.n}</span><span>${esc(catTitle(g.q[0]))}</span></div>
+      <div class="ans"><small>الإجابة الصحيحة</small>${esc(qq[1][0])}</div>
+      ${isHost ? '<div class="adm">أنت الأدمن: إذا فيه جواب صح انحسب غلط، اضغط «احسبه صح»</div>' : ''}
+      <div class="card"><ul class="rl">${rows || '<li>ما فيه لاعبين</li>'}</ul></div>
+      ${play ? `<button id="rd" ${imReady?'disabled':''}>${imReady ? 'جاهز ✓' : (g.qi+1 >= g.n ? 'جاهز للنتيجة' : 'جاهز')}</button>` : ''}
+      <p class="note" id="rc"></p>
+      ${isHost ? `<div class="row"><button class="${play?'ghost':''}" id="nx">${g.qi+1 >= g.n ? 'اعلن النتيجة' : 'السؤال اللي بعده'}</button></div>` : ''}
+    </div>`;
+    const rd = $('#rd'); if(rd) rd.onclick = () => { R.presence({rd: rdv}).catch(()=>{}); };
+    const nx = $('#nx'); if(nx) nx.onclick = next;
+    app.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => flip(b.dataset.fix));
+  }
+  const ps = players();
+  $('#rc').textContent = `جاهز ${ps.filter(p => p.presence.rd === rdv).length} من ${ps.length}`;
+}
+
+function drawEnd(g, mine){
+  const key = 'end' + g.gid;
+  if(lastKey === key) return;
+  lastKey = key; timers.forEach(clearTimeout); timers = [];
+  const rl = rankList(g), top = [rl[0], rl[1], rl[2]];
+  const col = (i) => { const t = top[i]; if(!t) return '<div class="col" style="visibility:hidden"></div>'; return `<div class="col c${i+1}" id="c${i+1}"><div class="who">${t ? `<b>${esc(t[1][0])}</b><span>${+t[1][1]||0}</span>` : ''}</div><div class="blk">${i+1}</div></div>`; };
+  app.innerHTML = `<div class="pop">
+    <h1 style="text-align:center">النتيجة النهائية</h1>
+    <div class="reveal" id="rv">…</div>
+    <div class="stage">${col(1)}${col(0)}${col(2)}</div>
+    <div class="card" id="all" style="display:none"><ul class="rl">${rl.map(([peer,[nm,tot]], i) => `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer===mine.peer?'<span class="y">أنت</span>':''}</span><span class="tot">${+tot||0}</span></li>`).join('')}</ul></div>
+    <div id="after" style="display:none">${isHost ? '<button id="ag">جولة جديدة</button>' : '<p class="note">الأدمن يقدر يبدأ جولة جديدة</p>'}
+    <div class="row"><button class="ghost" id="bk">اطلع</button></div></div></div>`;
+  const rv = $('#rv'), show = i => { const c = $('#c' + i); if(c) c.classList.add('on'); };
+  const steps = [];
+  if(top[2]) steps.push(['المركز الثالث 🥉', () => show(3)]);
+  if(top[1]) steps.push(['المركز الثاني 🥈', () => show(2)]);
+  steps.push(['والمركز الأول…', () => {}]);
+  let t = 600;
+  steps.forEach(([txt, fn]) => { later(() => { rv.textContent = txt; fn(); }, t); t += 2200; });
+  later(() => { rv.textContent = top[0] ? '🏆 الفايز: ' + top[0][1][0] : 'انتهت اللعبة'; show(1); confetti(5000); }, t + 600);
+  later(() => { $('#all').style.display = ''; $('#after').style.display = ''; }, t + 2200);
+  const ag = $('#ag'); if(ag) ag.onclick = () => { lastKey = ''; setG({ph:'lobby', qi:-1, sc:{}, res:null}); };
+  $('#bk').onclick = leave;
+}
+
+function leave(){ timers.forEach(clearTimeout); try { R && R.leave(isHost); } catch(e) {} R = null; G = null; isHost = false; L = {k:''}; home(); }
 
 setInterval(() => { if(R){ hostTick(); draw(); } }, 250);
 home();
