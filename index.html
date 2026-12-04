@@ -13,8 +13,9 @@
 body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 12% 0%,#ffe4c2 0,transparent 38%),radial-gradient(circle at 100% 18%,#d4f5ef 0,transparent 34%);background-attachment:fixed;color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;min-height:100vh}
 main{max-width:560px;margin:0 auto;padding:14px 18px 44px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.logo{display:flex;align-items:center;gap:8px;font:800 30px/1 'Baloo Bhaijaan 2',Tajawal,sans-serif;color:var(--ink)}
-.logo svg{width:34px;height:34px}
+.logo{font:800 34px/1.1 'Baloo Bhaijaan 2',Tajawal,sans-serif;color:var(--pri);padding:2px 0}
+.tl{display:flex;gap:8px;align-items:center}
+.jt{width:auto;min-height:38px;padding:6px 14px;font-size:15px;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 2px 0 var(--line);border-radius:99px}
 .code{font:800 14px/1 Tajawal;letter-spacing:.1em;color:var(--mut);direction:ltr;background:var(--chip);padding:7px 10px;border-radius:99px}
 .code:empty{display:none}
 h1,h2{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif;font-weight:800;line-height:1.15;margin:0 0 10px;text-wrap:balance}
@@ -71,6 +72,32 @@ button:focus-visible,input:focus-visible{outline:3px solid #ff6b2c66;outline-off
 .adm{background:#fff3c4;color:#6b5200;border-radius:12px;padding:8px 12px;font-size:14px;margin:8px 0;text-align:center}
 .live{list-style:none;padding:0;margin:0}.live li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1.5px dashed var(--line)}
 .live li:last-child{border:0}
+.stg{opacity:0;animation:stg .45s ease-out forwards}@keyframes stg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wait{text-align:center}.wait .pl{justify-content:center;margin-top:8px}.chip.dn{background:#e6f8f0;color:var(--ok)}
+.kopt h4{margin:0 0 4px;font-size:15px}.kopt.true h4{color:var(--ok)}
+.nxv{margin-top:8px}
+.opts button.sel:disabled{opacity:1;background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 3px 0 #c2410c}
+.hex{width:100%;height:auto;display:block;margin:8px auto;max-height:62vh}
+.hsel polygon{animation:hpl 1s infinite alternate}@keyframes hpl{to{fill:#ffb300}}
+.hstrip{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:8px}
+.hs{border-radius:16px;padding:8px 10px;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.hs.b{background:#2f6bff}.hs.r{background:#e5484d}.hs small{opacity:.92;font-size:12px}.dt{letter-spacing:.15em;font-size:18px}
+.hr{text-align:center;font-size:13px;color:var(--mut);line-height:1.2;align-self:center}.hr b{font-size:28px;color:var(--ink)}.hr small{display:block}
+.hcard.b{border-color:#2f6bff;box-shadow:0 2px 0 #2f6bff}.hcard.r{border-color:#e5484d;box-shadow:0 2px 0 #e5484d}
+.hbig{font:800 40px/1 'Baloo Bhaijaan 2',sans-serif;margin:4px 0 8px}.hbig small{font-size:15px;color:var(--mut)}
+.hletter{font:800 76px/1 'Baloo Bhaijaan 2',sans-serif;text-align:center;color:var(--pri);margin:4px 0}
+.mb{width:auto;flex:1 1 auto;min-height:48px;font-size:17px}.mb.b{background:#2f6bff;box-shadow:0 3px 0 #1f4fd1}.mb.r{background:#e5484d;box-shadow:0 3px 0 #b8343a}
+.tbtn{box-shadow:none}.tbtn.b{background:#fff;color:#2f6bff;border:2.5px solid #2f6bff}.tbtn.r{background:#fff;color:#e5484d;border:2.5px solid #e5484d}.tbtn.b.sel{background:#2f6bff;color:#fff}.tbtn.r.sel{background:#e5484d;color:#fff}
+.buzz{min-height:150px;font-size:36px;border-radius:28px;margin-top:14px}.buzz.b{background:#2f6bff;box-shadow:0 6px 0 #1f4fd1}.buzz.r{background:#e5484d;box-shadow:0 6px 0 #b8343a}
+.chip.b{background:#e3ebff;color:#1f4fd1}.chip.r{background:#fde4e5;color:#b8343a}
+textarea{width:100%;font:500 17px Tajawal,sans-serif;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;resize:vertical;color:var(--ink);background:#fff;outline:none}
+body.tvmode main{max-width:1400px}body.tvmode .hex{max-height:calc(100vh - 190px)}@media(min-width:900px){.tvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center}}body.tvmode .hs b{font-size:24px}
+.tvq{text-align:center}.tvq .q{font-size:clamp(22px,3.2vw,40px);text-align:center}.tvt{text-align:center;font-size:clamp(20px,2.6vw,34px);font-weight:800;margin:6px 0}
+.tvbz{display:inline-block;padding:6px 18px;border-radius:99px;color:#fff;font-size:24px;font-weight:800;background:var(--ink)}.tvbz.b{background:#2f6bff}.tvbz.r{background:#e5484d}
+.hla{margin:0 0 4px}
+.hero{text-align:center;margin:8px 0 6px}.hero h1{font-size:30px;margin:0}.hero p{color:var(--mut);margin:4px 0 0}
+.lbl{display:block;font-weight:800;margin:0 0 6px}
+details.more{margin-top:10px;color:var(--mut)}details.more summary{cursor:pointer;font-size:15px}
 .kopt{border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:8px 0;background:#fff}
 .kopt.true{border-color:var(--ok);background:#e6f8f0}
 .kopt b{font-size:18px}.kopt div{font-size:14px;color:var(--mut)}
@@ -100,7 +127,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ff6b2c66;outline-off
 <canvas id="fx"></canvas>
 <div id="qrBig"><div class="qr" id="qrB"></div><div class="big" id="qrC"></div><button class="ghost" id="qrX" style="max-width:320px">سكّر</button></div>
 <main>
-  <div class="top"><div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="15" fill="#ffd23f"/><path d="M17 33h14v5a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#1d2340"/><path d="M19 22c2-6 8-6 10 0" stroke="#ff6b2c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="19" cy="17" r="2" fill="#1d2340"/><circle cx="29" cy="17" r="2" fill="#1d2340"/><path d="M24 1v3M9 6l2 2M39 6l-2 2M3 20h3M42 20h3" stroke="#ff6b2c" stroke-width="2.5" stroke-linecap="round"/></svg>ذهانة</div><div class="code" id="codeTag"></div></div>
+  <div class="top"><div class="logo">ذهانة</div><div class="tl"><div class="code" id="codeTag"></div><button class="jt" id="joinTop" style="display:none">🔑 ادخل بكود</button></div></div>
   <div id="app"><p class="note">جاري التحميل…</p></div>
 </main>
 <script>
@@ -366,6 +393,39 @@ CATS.jah.q.push(...[
  ["سوق جاهلي ثالث مع عكاظ ومجنّة؟",["ذو المجاز","ذي المجاز"]]
 ]);
 
+// ---------- أسئلة نمط الحروف: الجواب يبدأ بالحرف ----------
+const HQ = {
+'أ':[["أكبر قارة في العالم؟","آسيا"],["حيوان يُلقب بسفينة الصحراء؟","الإبل"],["من أول الخلفاء الراشدين؟","أبو بكر الصديق"],["ما عاصمة تركيا؟","أنقرة"],["دولة تشتهر بحيوان الكنغر؟","أستراليا"],["أبو البشر؟","آدم عليه السلام"],["الشهر الميلادي الثامن؟","أغسطس"],["المحيط اللي يفصل أفريقيا وأوروبا عن الأمريكتين؟","الأطلسي"],["أطول سلسلة جبال على اليابسة، في أمريكا الجنوبية؟","الأنديز"]],
+'ب':[["عاصمة العراق؟","بغداد"],["طائر لا يطير ويعيش في القطب الجنوبي؟","البطريق"],["عاصمة لبنان؟","بيروت"],["مؤذن الرسول ﷺ؟","بلال بن رباح"],["أول غزوة كبرى في الإسلام؟","بدر"],["عاصمة ألمانيا؟","برلين"],["عاصمة منطقة القصيم؟","بريدة"],["أكبر دولة في أمريكا الجنوبية؟","البرازيل"],["حشرة صغيرة تمص الدم وتعيش في الفراش؟","البق"]],
+'ت':[["ثمر النخيل إذا نضج وجفّ؟","التمر"],["زاحف ضخم يعيش في الأنهار وفكّه قوي؟","التمساح"],["في أي منطقة سعودية تقع نيوم؟","تبوك"],["الفاكهة اللي طاحت على نيوتن حسب القصة المشهورة؟","التفاح"],["دولة عاصمتها أنقرة؟","تركيا"],["الكتاب اللي أُنزل على موسى عليه السلام؟","التوراة"],["دولة عربية عاصمتها تحمل نفس اسمها وفيها آثار قرطاج؟","تونس"],["الشجرة اللي أقسم الله بها مع الزيتون في سورة؟","التين"]],
+'ث':[["حيوان يُضرب فيه المثل بالمكر؟","الثعلب"],["قوم النبي صالح عليه السلام؟","ثمود"],["ماء متجمد ينزل من السماء في البلاد الباردة؟","الثلج"],["نبات قريب من البصل ورائحته قوية؟","الثوم"],["منطقة في الفضاء جاذبيتها قوية لدرجة إن الضوء ما يفلت منها؟","الثقب الأسود"],["كم عدد أضلاع المثلث؟","ثلاثة"],["الغار اللي اختبأ فيه النبي ﷺ وأبو بكر في الهجرة؟","ثور"],["ذكر البقر؟","الثور"]],
+'ج':[["عاصمة إندونيسيا؟","جاكرتا"],["أكبر دولة عربية مساحة؟","الجزائر"],["المدينة الملقبة بعروس البحر الأحمر؟","جدة"],["الملك اللي نزل بالوحي على الأنبياء؟","جبريل عليه السلام"],["حيوان له سنام؟","الجمل"],["اليوم اللي يُسن فيه قراءة سورة الكهف؟","الجمعة"],["منتج من الحليب، منه الشيدر والموزاريلا؟","الجبن"],["منطقة سعودية جنوبية تشتهر بالمانجو والفل؟","جازان"]],
+'ح':[["حيوان يغيّر لونه حسب المكان؟","الحرباء"],["الغار اللي نزل فيه الوحي أول مرة؟","حراء"],["العربي اللي يُضرب فيه المثل بالكرم؟","حاتم الطائي"],["مدينة سورية مشهورة بقلعتها؟","حلب"],["الركن الخامس من أركان الإسلام؟","الحج"],["مرضعة النبي ﷺ؟","حليمة السعدية"],["أكبر حيوان في العالم؟","الحوت الأزرق"],["المعركة اللي انتصر فيها صلاح الدين قبل تحرير القدس؟","حطين"]],
+'خ':[["عاصمة السودان؟","الخرطوم"],["الغزوة اللي حفر فيها المسلمون حول المدينة؟","الخندق"],["أول زوجات النبي ﷺ؟","خديجة رضي الله عنها"],["القائد الملقب بسيف الله المسلول؟","خالد بن الوليد"],["الحيوان الثديي الوحيد اللي يطير؟","الخفاش"],["ظاهرة وقوع ظل الأرض على القمر؟","الخسوف"],["صغير الضأن، ويُضحى به في العيد؟","الخروف"],["ما اسم الخليج اللي على شرق السعودية؟","الخليج العربي"]],
+'د':[["عاصمة سوريا؟","دمشق"],["المدينة اللي فيها برج خليفة؟","دبي"],["عاصمة المنطقة الشرقية؟","الدمام"],["المدينة اللي فيها حي الطريف التاريخي؟","الدرعية"],["عاصمة قطر؟","الدوحة"],["الطائر اللي يصيح عند الفجر؟","الديك"],["حيوان بحري ذكي يتواصل بالصفير؟","الدولفين"],["حيوان ضخم ينام الشتاء كله، منه القطبي والبني؟","الدب"]],
+'ذ':[["معدن أصفر ثمين رمزه Au؟","الذهب"],["حيوان يعوي ويعيش في قطيع؟","الذئب"],["الملك اللي بنى السد على يأجوج ومأجوج؟","ذو القرنين"],["حبوب يُسوى منها الفشار؟","الذرة"],["حشرة ورد إن في أحد جناحيها داء وفي الثاني شفاء؟","الذباب"],["الشهر اللي فيه الحج وعيد الأضحى؟","ذو الحجة"],["لقب الخليفة عثمان بن عفان؟","ذو النورين"],["اليوم اللي انتصر فيه العرب على الفرس قبل الإسلام؟","ذي قار"]],
+'ر':[["عاصمة السعودية؟","الرياض"],["عاصمة المغرب؟","الرباط"],["عاصمة إيطاليا؟","روما"],["أكبر دولة في العالم مساحة؟","روسيا"],["الشهر التاسع في التقويم الهجري؟","رمضان"],["أكبر صحراء رملية في السعودية؟","الربع الخالي"],["فاكهة حمراء فيها حبوب كثيرة داخل قشرة؟","الرمان"],["عضو التنفس في جسم الإنسان؟","الرئة"]],
+'ز':[["أطول حيوان رقبة؟","الزرافة"],["الكوكب المشهور بحلقاته؟","زحل"],["المعدن السائل في حرارة الغرفة؟","الزئبق"],["البئر المباركة في مكة؟","زمزم"],["الركن الثالث من أركان الإسلام؟","الزكاة"],["صاحب المعلقة «أمن أم أوفى دمنة لم تكلم»؟","زهير بن أبي سلمى"],["شجرة مباركة ذُكرت في القرآن ويُعصر منها زيت؟","الزيتون"],["عنب مجفف؟","الزبيب"]],
+'س':[["عاصمة كوريا الجنوبية؟","سيول"],["حيوان يحمل بيته على ظهره ويمشي ببطء؟","السلحفاة"],["النبي اللي سخّر الله له الجن والريح؟","سليمان عليه السلام"],["دولة عاصمتها الخرطوم؟","السودان"],["حيوان صغير ذيله كثيف ويعيش في الأشجار؟","السنجاب"],["كم عدد أيام الأسبوع؟","سبعة"],["من سجل هدف الفوز على الأرجنتين في كأس العالم 2022؟","سالم الدوسري"],["حيوان مائي يتنفس بالخياشيم؟","السمك"]],
+'ش':[["أقرب نجم للأرض؟","الشمس"],["الشهر الهجري اللي قبل رمضان؟","شعبان"],["الشهر الهجري اللي بعد رمضان؟","شوال"],["مشروب يُحضّر من أوراق نبات، منه الأحمر والأخضر؟","الشاي"],["لعبة فيها ملك ووزير وحصان وفيل؟","الشطرنج"],["أبرد فصول السنة؟","الشتاء"],["الإمارة الإماراتية اللي عاصمتها بنفس اسمها وجنب دبي؟","الشارقة"],["قرد ذكي من أقرب الحيوانات للإنسان؟","الشمبانزي"]],
+'ص':[["الدولة اللي فيها السور العظيم؟","الصين"],["عاصمة اليمن؟","صنعاء"],["القائد اللي حرر القدس من الصليبيين؟","صلاح الدين الأيوبي"],["طائر جارح يصيد فيه العرب؟","الصقر"],["النبي المرسل إلى ثمود؟","صالح عليه السلام"],["أكبر صحراء حارة في العالم؟","الصحراء الكبرى"],["الركن الثاني من أركان الإسلام؟","الصلاة"],["فصل السنة الأشد حرارة؟","الصيف"]],
+'ض':[["برمائي ينق في المستنقعات؟","الضفدع"],["حيوان مفترس صوته يشبه الضحك؟","الضبع"],["زاحف صحراوي يعيش في الجحور ومشهور في نجد؟","الضب"],["الشي اللي سرعته تقارب 300 ألف كم في الثانية؟","الضوء"],["الغنم ذات الصوف؟","الضأن"],["السن الخلفي اللي يطحن الأكل؟","الضرس"],["صلاة نافلة بعد ارتفاع الشمس؟","الضحى"],["اللغة العربية تُسمى لغة…؟","الضاد"]],
+'ط':[["عاصمة اليابان؟","طوكيو"],["المدينة السعودية الملقبة بمدينة الورد؟","الطائف"],["عاصمة ليبيا؟","طرابلس"],["طائر يفرد ذيله الملوّن؟","الطاووس"],["خضار حمراء يُسوى منها الكاتشب؟","الطماطم"],["فاتح الأندلس اللي سُمي المضيق باسمه؟","طارق بن زياد"],["وسيلة نقل اخترعها الأخوان رايت؟","الطائرة"],["حي تاريخي في الدرعية مسجل في اليونسكو؟","الطريف"]],
+'ظ':[["حيوان رشيق يُشبّه بجمال العيون، اسمه الثاني الغزال؟","الظبي"],["الصلاة اللي بعد الفجر؟","الظهر"],["الشي اللي يتكون إذا جسم حجب الضوء؟","الظل"],["الطبقة القاسية في أطراف الأصابع؟","الظفر"],["عكس النور؟","الظلام"],["مدينة في الشرقية فيها جامعة الملك فهد للبترول والمعادن؟","الظهران"],["الإحساس بالحاجة للماء، مرادف العطش؟","الظمأ"]],
+'ع':[["عاصمة الأردن؟","عمّان"],["ثاني الخلفاء الراشدين؟","عمر بن الخطاب"],["ثالث الخلفاء الراشدين؟","عثمان بن عفان"],["الشاعر العبسي الفارس ابن شداد؟","عنترة"],["غذاء ينتجه النحل؟","العسل"],["كائن له ثمانية أرجل وينسج بيته؟","العنكبوت"],["النبي اللي كلّم الناس في المهد؟","عيسى عليه السلام"],["المنطقة السعودية اللي عاصمتها أبها؟","عسير"]],
+'غ':[["الطائر اللي علّم ابن آدم كيف يدفن أخاه؟","الغراب"],["أكبر القرود حجمًا؟","الغوريلا"],["مدينة فلسطينية ساحلية مشهورة؟","غزة"],["الجهة اللي تغيب منها الشمس؟","الغرب"],["مركبة تمشي تحت الماء؟","الغواصة"],["بخار ماء متجمع في السماء ينزل منه المطر؟","الغيم"],["الحيوان اللي اسمه الثاني الظبي؟","الغزال"]],
+'ف':[["الدولة اللي فيها برج إيفل؟","فرنسا"],["أكبر حيوان بري؟","الفيل"],["السورة اللي تُسمى أم الكتاب؟","الفاتحة"],["الدولة اللي فيها المسجد الأقصى؟","فلسطين"],["حشرة جميلة تطلع من الشرنقة؟","الفراشة"],["أسرع حيوان بري؟","الفهد"],["الشهر الميلادي اللي فيه يوم التأسيس السعودي؟","فبراير"],["حاكم مصر اللي طارد موسى عليه السلام؟","فرعون"]],
+'ق':[["عاصمة مصر؟","القاهرة"],["التابع الطبيعي الوحيد للأرض؟","القمر"],["المنطقة اللي عاصمتها بريدة؟","القصيم"],["دولة عاصمتها الدوحة؟","قطر"],["الحيوان اللي يُضرب فيه المثل بالتقليد؟","القرد"],["العضو اللي يضخ الدم؟","القلب"],["مشروب الضيافة العربي مع التمر؟","القهوة"],["القبيلة اللي ينتمي لها النبي ﷺ؟","قريش"]],
+'ك':[["دولة عاصمتها بنفس اسمها وتقع شمال شرق السعودية؟","الكويت"],["عاصمة أستراليا؟","كانبرا"],["قبلة المسلمين؟","الكعبة"],["أقصر سورة في القرآن؟","الكوثر"],["حيوان يحمل صغيره في جيب ببطنه؟","الكنغر"],["دولة عاصمتها أوتاوا؟","كندا"],["ظاهرة حجب القمر للشمس؟","الكسوف"],["أكثر رياضة شعبية في العالم؟","كرة القدم"]],
+'ل':[["المدينة الملقبة بمدينة الضباب؟","لندن"],["دولة عاصمتها بيروت؟","لبنان"],["فاكهة صفراء حامضة؟","الليمون"],["جوهر يُستخرج من المحار في الخليج؟","اللؤلؤ"],["الحكيم اللي وعظ ابنه وسُميت سورة باسمه؟","لقمان"],["النبي اللي أُرسل إلى قوم سدوم؟","لوط عليه السلام"],["دولة عاصمتها طرابلس؟","ليبيا"],["الوقت اللي بعد غروب الشمس إلى الفجر؟","الليل"]],
+'م':[["المدينة اللي فيها الكعبة؟","مكة المكرمة"],["عاصمة إسبانيا؟","مدريد"],["الكوكب الأحمر؟","المريخ"],["أكبر كواكب المجموعة الشمسية؟","المشتري"],["النبي الملقب بكليم الله؟","موسى عليه السلام"],["أول شهر في التقويم الهجري؟","محرم"],["الدولة اللي فيها الأهرامات؟","مصر"],["عاصمة سلطنة عُمان؟","مسقط"]],
+'ن':[["أطول نهر في العالم؟","النيل"],["النبي اللي بنى السفينة؟","نوح عليه السلام"],["حشرة تصنع العسل؟","النحل"],["أكبر طائر في العالم؟","النعامة"],["المدينة المستقبلية في شمال غرب المملكة؟","نيوم"],["حشرة سُميت باسمها سورة في القرآن؟","النمل"],["العالم المشهور بقانون الجاذبية؟","نيوتن"],["منطقة سعودية جنوبية ارتبط اسمها بقصة أصحاب الأخدود؟","نجران"]],
+'ه':[["النادي السعودي الملقب بالزعيم؟","الهلال"],["دولة عاصمتها نيودلهي؟","الهند"],["الطائر اللي جاء لسليمان بخبر ملكة سبأ؟","الهدهد"],["النبي المرسل إلى قوم عاد؟","هود عليه السلام"],["أخو موسى عليه السلام؟","هارون عليه السلام"],["أخف عنصر في الكون؟","الهيدروجين"],["بلد طواحين الهواء وزهور التوليب؟","هولندا"]],
+'و':[["عاصمة الولايات المتحدة؟","واشنطن"],["حيوان ضخم له قرن على أنفه؟","وحيد القرن"],["والد القائد خالد بن الوليد؟","الوليد بن المغيرة"],["كم قمرًا طبيعيًا للأرض؟","واحد"],["الطهارة بالماء قبل الصلاة؟","الوضوء"],["الزهرة اللي تشتهر فيها الطائف؟","الورد"],["وادٍ من أطول أودية الجزيرة العربية ويمر بالقصيم؟","وادي الرمة"]],
+'ي':[["البلد الملقب ببلد الشمس المشرقة؟","اليابان"],["النبي اللي ألقاه إخوته في البئر؟","يوسف عليه السلام"],["النبي اللي التقمه الحوت؟","يونس عليه السلام"],["دولة عاصمتها صنعاء؟","اليمن"],["أول شهر ميلادي؟","يناير"],["عملة اليابان؟","الين"],["عملة الاتحاد الأوروبي؟","اليورو"],["والد النبي يوسف عليه السلام؟","يعقوب عليه السلام"]]
+};
+const HQ_LETTERS = Object.keys(HQ);
+
 const CAT_KEYS = ['misc','sa','geo','hist','isl','jah','foot','space','weird','riddle','all'];
 const realCats = CAT_KEYS.filter(k => CATS[k]);
 const catTitle = k => k === 'all' ? 'الكل' : (CATS[k] ? CATS[k].t : '');
@@ -373,10 +433,11 @@ const catsTitle = a => (Array.isArray(a) ? a : [a]).filter(k => CATS[k]).map(k =
 const getQ = q => (Array.isArray(q) && CATS[q[0]] && CATS[q[0]].q[q[1]]) || null;
 const MODES = {
   type:{t:'✍️ كتابة', d:'الكل يكتب الجواب، والأسرع ياخذ نقاط أكثر'},
-  mix:{t:'⚡ مباشر', d:'وقت قصير، وكل لاعب يختار: خيارات جاهزة أو يكتب (والكتابة نقاطها أكثر)'},
-  kalak:{t:'🎭 كلك', d:'بالدور: كل واحد يختار فئة، الكل يكتب جواب غلط يقنع فيه، وبعدين تختارون الصح'}
+  mix:{t:'⚡ مباشر', d:'وقت قصير وأربع خيارات للكل، والأسرع ياخذ نقاط أكثر'},
+  kalak:{t:'🎭 كلك', d:'بالدور: كل واحد يختار فئة، الكل يكتب جواب غلط يقنع فيه، وبعدين تختارون الصح'},
+  huruf:{t:'🔤 الحروف', d:'فريقين على لوحة حروف بشاشة آيباد أو تلفزيون: الأزرق يوصل من فوق لتحت والأحمر من اليمين لليسار'}
 };
-const TIMES = {type:[10,15,20,30], mix:[5,8,10,15], kalak:[20,30,45]};
+const TIMES = {type:[10,15,20,30], mix:[5,8,10,15], kalak:[20,30,45], huruf:[15,15]};
 
 const QRLIB=(function(){const D={},C={};function req(n){n=n.replace(/\.js$/,'');if(n==='.'||n==='./')n='./index';if(C[n])return C[n].exports;const m={exports:{}};C[n]=m;D[n](m,m.exports,req);return m.exports;}
 D['./QR8bitByte']=function(module,exports,require){
@@ -1675,10 +1736,10 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let R = null, code = '', isHost = false, G = null, hostT0 = 0, rT0 = 0, lastKey = '', timers = [], saved = '';
-let S = {role:'play', mode:'type', cats:['misc'], n:10, tl:15};
+let S = {role:'play', mode:'type', cats:['misc'], n:10, tl:15, hb:{b:{n:'', m:''}, r:{n:'', m:''}}};
 let P = {n:'', gd:'', st:'choice'};
 let L = {k:''}, R2 = {k:'', t:0};
-let host = {order:[], turns:[], used:null};
+let host = {order:[], turns:[], used:null, undo:null, hpSeen:new Set()};
 try { P.n = localStorage.getItem('qname') || ''; P.gd = localStorage.getItem('qgd') || ''; } catch(e) {}
 const params = new URLSearchParams(location.search);
 const urlCode = (params.get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -1781,7 +1842,10 @@ const players = () => R.peers().filter(p => p.presence && typeof p.presence.n ==
 function hostState(){
   const h = R.peers().find(p => p.presence && p.presence.g && typeof p.presence.g === 'object');
   const g = h && h.presence.g; if(!g) return null;
-  if(!['lobby','q','r','pick','write','vote','kr','end'].includes(g.ph)) return null;
+  if(g.sc == null || typeof g.sc !== 'object') g.sc = {};
+  if(Array.isArray(g.opts)) g.opts = g.opts.map(o => Array.isArray(o) ? [o[0], Array.isArray(o[1]) ? o[1] : (o[1] && typeof o[1] === 'object' ? Object.values(o[1]) : [])] : ['', []]);
+  if(g.kres && typeof g.kres !== 'object') g.kres = {};
+  if(!['lobby','q','r','pick','write','vote','kr','end','hb','hq','hw','he'].includes(g.ph)) return null;
   return g;
 }
 const me = () => R.peers().find(p => p.sameTab) || {presence:{}, peer:PID};
@@ -1819,7 +1883,7 @@ function score(){
     const a = p.presence.a, has = a && a.gid === g.gid && a.qi === g.qi;
     const v = has ? String(a.v || '').slice(0,40) : '';
     const ms = has ? Math.min(Math.max(+a.ms || 0, 0), g.tl*1000) : g.tl*1000;
-    const typed = has && g.mode === 'mix' && !a.c ? 1 : 0;
+    const typed = 0;
     const ok = !!(has && v && qq && match(v, qq[1]));
     const pts = ok ? Math.round(ptsFor(ms, g.tl) * (typed ? 1.5 : 1)) : 0;
     sc[p.peer] = [sc[p.peer][0], sc[p.peer][1] + pts, sc[p.peer][2]];
@@ -1879,14 +1943,30 @@ function scoreKalak(){
   rT0 = Date.now();
   setG({ph:'kr', sc, kres, hold:false, rn:0});
 }
-const REVEAL = g => g && g.mode === 'kalak' ? 7 : 3;
+const REVEAL = g => g && g.mode === 'kalak' ? Math.max(12, Math.round((Array.isArray(g.opts) ? g.opts.length : 3) * 1.3 + 7)) : 7;
+const nxTag = g => g.gid + ':' + g.qi;
+function waitHTML(mineTxt){ return `<div class="card wait">${mineTxt || ''}<div id="wb"></div></div>`; }
+function fillWait(ps, done){
+  const wb = $('#wb'); if(!wb) return;
+  const n = ps.filter(done).length, all = ps.length && n === ps.length;
+  wb.innerHTML = `<p class="note" style="margin:6px 0 0;font-weight:700">${all ? 'تم ✅ الكل جاوب' : `بانتظار البقية… ${n} من ${ps.length}`}</p><div class="pl">${ps.map(p => `<span class="chip ${done(p) ? 'dn' : ''}">${done(p) ? '✓' : '⏳'} ${esc(p.presence.n)}</span>`).join('')}</div>`;
+}
+function nxBtn(){ return !isHost && amPlaying() ? `<button class="ghost nxv" id="nxv">التالي ⏭</button>` : ''; }
+function bindNx(g){ const b = $('#nxv'); if(b) b.onclick = () => { R.presence({nx: nxTag(g)}).catch(()=>{}); L.nx = nxTag(g); paintNx(g); }; }
+function paintNx(g){
+  const ps = players(), n = ps.filter(p => p.presence.nx === nxTag(g)).length, need = Math.ceil(ps.length / 2);
+  const b = $('#nxv'); if(b){ const me = L.nx === nxTag(g); b.disabled = me; b.textContent = (me ? 'ضغطت التالي ✓' : 'التالي ⏭') + ` (${n} من ${ps.length}، يكفي ${need})`; }
+  const t = $('#nxc'); if(t) t.textContent = n ? `${n} من ${ps.length} ضغطوا التالي (يكفي ${need})` : '';
+}
 function hostTick(){
   if(!isHost || !G) return;
+  if(G.mode === 'huruf'){ if(['hb','hq'].includes(G.ph)) hTick(Date.now()); return; }
   const ps = players(), now = Date.now(), cur = (k) => p => { const a = p.presence[k]; return a && a.gid === G.gid && a.qi === G.qi; };
   if(G.ph === 'q'){
     if((ps.length && ps.every(cur('a'))) || now - hostT0 > G.tl*1000 + 1500) score();
   } else if(G.ph === 'r' || G.ph === 'kr'){
-    if(!G.hold && now - rT0 > REVEAL(G)*1000) next();
+    const nxc = ps.filter(p => p.presence.nx === nxTag(G)).length;
+    if(!G.hold && (now - rT0 > REVEAL(G)*1000 || (ps.length && nxc >= Math.ceil(ps.length/2)))) next();
   } else if(G.ph === 'pick'){
     const p = ps.find(x => x.peer === G.picker), pk = p && p.presence.pk;
     if(pk && pk.gid === G.gid && pk.qi === G.qi) chooseCat(pk.cat);
@@ -1913,18 +1993,21 @@ function endGame(){
 // ---------- الدخول ----------
 function home(){
   lastKey = 'home'; $('#codeTag').textContent = '';
+  const jt = $('#joinTop'); jt.style.display = urlCode ? 'none' : '';
   app.innerHTML = `<div class="pop">
-    <h1>هلا! وش اسمك؟</h1>
-    <input id="nm" maxlength="20" placeholder="اسمك يطلع للكل" autocomplete="off">
-    <div class="seg" style="margin-top:10px"><button data-gd="m">👦 ذكر</button><button data-gd="f">👧 أنثى</button></div>
-    <p class="or">${urlCode ? 'عندك دعوة لغرفة 🎉' : 'ادخل غرفة صاحبك'}</p>
-    <input id="cd" class="cd" maxlength="8" placeholder="كود الغرفة" autocomplete="off" autocapitalize="characters">
-    <div class="row"><button id="jn">ادخل</button></div>
-    <p class="err" id="er"></p>
-    <p class="or">أو سوّ غرفتك وصِر الأدمن</p>
-    <input id="mycd" class="cd" maxlength="8" placeholder="كودك (اختياري)" autocomplete="off" autocapitalize="characters">
-    <div class="row"><button id="mk" class="teal">سوّ غرفة</button></div>
-    <p class="err" id="er2"></p>
+    <div class="card" id="joinBox" style="display:${urlCode ? '' : 'none'}"><b>${urlCode ? 'عندك دعوة لغرفة 🎉' : 'ادخل غرفة صاحبك'}</b>
+      <input id="cd" class="cd" maxlength="8" placeholder="كود الغرفة" autocomplete="off" autocapitalize="characters">
+      ${urlCode ? '' : '<div class="row"><button id="jn">ادخل</button></div><p class="err" id="er"></p>'}</div>
+    ${urlCode ? '' : '<div class="hero"><h1>تحدّوا بعض بالأسئلة</h1><p>سوّ غرفة، وربعك يدخلون من جوالاتهم</p></div>'}
+    <div class="card">
+      <label class="lbl" for="nm">اسمك</label>
+      <input id="nm" maxlength="20" placeholder="يطلع للكل" autocomplete="off">
+      <div class="seg" style="margin-top:10px"><button data-gd="m">👦 ذكر</button><button data-gd="f">👧 أنثى</button></div>
+    </div>
+    ${urlCode ? `<button id="jn">ادخل الغرفة ${esc(urlCode)}</button><p class="err" id="er"></p>
+      <details class="more"><summary>أو سوّ غرفة جديدة</summary><input id="mycd" class="cd" maxlength="8" placeholder="كود خاص (اختياري)" autocomplete="off" autocapitalize="characters" style="margin-top:8px"><div class="row"><button id="mk" class="teal">سوّ غرفة</button></div><p class="err" id="er2"></p></details>`
+    : `<button id="mk">سوّ غرفة 🎉</button><p class="err" id="er2"></p>
+      <details class="more"><summary>تبي كود خاص لغرفتك؟</summary><input id="mycd" class="cd" maxlength="8" placeholder="مثلاً YAZEED" autocomplete="off" autocapitalize="characters" style="margin-top:8px"></details>`}
     <div class="card how"><h2>الأنماط</h2>
       ${Object.values(MODES).map(m => `<p><b>${m.t}:</b> ${m.d}</p>`).join('')}
       <p>الأسئلة ما تتكرر بين الجولات، والأدمن يقدر يوقّف العد ويصحح أي جواب.</p>
@@ -1934,17 +2017,18 @@ function home(){
   const paint = () => app.querySelectorAll('[data-gd]').forEach(b => b.classList.toggle('sel', b.dataset.gd === P.gd));
   app.querySelectorAll('[data-gd]').forEach(b => b.onclick = () => { P.gd = b.dataset.gd; paint(); });
   paint();
+  jt.onclick = () => { const jb = $('#joinBox'); if(!jb) return; jb.style.display = jb.style.display ? '' : 'none'; if(!jb.style.display) $('#cd').focus(); };
   $('#jn').onclick = () => enter(false);
   $('#mk').onclick = () => enter(true);
 }
 const genCode = () => Array.from({length:4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');
 async function enter(asHost){
-  const nm = $('#nm').value.trim().slice(0,20), er = $(asHost ? '#er2' : '#er');
-  $('#er').textContent = ''; $('#er2').textContent = '';
+  const nm = $('#nm').value.trim().slice(0,20), er = $(asHost ? '#er2' : '#er') || {set textContent(v){}};
+  ['#er','#er2'].forEach(x => { const e = $(x); if(e) e.textContent = ''; });
   if(!nm){ er.textContent = 'اكتب اسمك أول'; $('#nm').focus(); return; }
   if(!P.gd){ er.textContent = 'اختر: ذكر أو أنثى'; return; }
   P.n = nm; try { localStorage.setItem('qname', nm); localStorage.setItem('qgd', P.gd); } catch(e) {}
-  let c = (asHost ? $('#mycd').value : $('#cd').value).trim().toUpperCase();
+  let c = ((asHost ? $('#mycd') : $('#cd')) || {value:''}).value.trim().toUpperCase();
   if(asHost && !c) c = genCode();
   if(!/^[A-Z0-9]{3,8}$/.test(c)){ er.textContent = 'الكود من 3 إلى 8 خانات، حروف إنجليزية أو أرقام'; return; }
   er.textContent = 'لحظة…';
@@ -1956,7 +2040,7 @@ async function enter(asHost){
     if(!asHost && !alive){ er.textContent = 'ما فيه غرفة شغالة بهالكود، تأكد منه'; return; }
   } catch(e) { er.textContent = 'تأكد من الإنترنت وجرب مرة ثانية'; return; }
   const room = fbRoom(c); room.open();
-  R = room; code = c; isHost = asHost;
+  R = room; code = c; isHost = asHost; $('#joinTop').style.display = 'none';
   $('#codeTag').textContent = code + (asHost ? ' · أدمن' : '');
   const base = {n: P.n, gd: P.gd, st: P.st, s: Date.now()};
   if(asHost){ G = {ph:'lobby', qi:-1, gid:'', sc:{}, cats:S.cats.slice(), mode:S.mode, tl:S.tl}; base.g = G; }
@@ -1989,6 +2073,9 @@ const rankList = g => Object.entries(g.sc || {}).filter(([,v]) => Array.isArray(
 function draw(){
   if(!R) return;
   const g = hostState(), mine = me();
+  if(VIEW) return drawTV(g);
+  if(g && g.mode === 'huruf' && g.ph === 'lobby') return drawHLobby(g, mine);
+  if(g && ['hb','hq','hw','he'].includes(g.ph)) return drawH(g, mine);
   if(!g){ if(lastKey !== 'wait'){ lastKey = 'wait'; app.innerHTML = `<div class="card pop"><h2>ننتظر الأدمن…</h2><p class="note">الأدمن طلع من الغرفة أو لسا ما دخل.</p><button class="ghost" id="bk">رجوع</button></div>`; $('#bk').onclick = leave; } return; }
   ({lobby:drawLobby, q:drawQ, r:drawR, pick:drawPick, write:drawWrite, vote:drawVote, kr:drawKR, end:drawEnd})[g.ph](g, mine);
 }
@@ -2007,6 +2094,7 @@ function countdown(g){
 }
 
 function drawLobby(g, mine){
+  if((isHost ? S.mode : g.mode) === 'huruf') return drawHLobby(g, mine);
   const key = 'lobby' + (isHost ? S.mode : g.mode);
   if(lastKey !== key){ lastKey = key;
     const segs = (name, opts, cur) => `<div class="seg">${opts.map(([v,t]) => `<button data-${name}="${v}" class="${String(v)===String(cur)?'sel':''}">${t}</button>`).join('')}</div>`;
@@ -2017,11 +2105,10 @@ function drawLobby(g, mine){
       <p class="note" style="margin:0">أو ادخلوا بالكود</p><div class="big">${esc(code)}</div>
       <div class="row" style="margin-top:4px"><button id="sh">شارك الرابط</button><button class="ghost" id="zq">كبّر الباركود</button></div>
       <div class="card"><b>اللاعبين (<span id="pc">0</span>)</b><div class="pl" id="pl"></div></div>
-      <div class="card" id="stCard" style="display:none"><b>وش تبي في النمط المباشر؟</b>${segs('st', [['choice','🔘 خيارات جاهزة'],['type','✍️ أكتب (نقاط ×1.5)']], P.st)}</div>
       ${isHost ? `
       <div class="card"><b>النمط</b><div class="modes">${Object.entries(MODES).map(([k,m]) => `<button data-mode="${k}" class="${k===S.mode?'sel':''}">${m.t}<small>${m.d}</small></button>`).join('')}</div></div>
       <div class="card"><b>وش دورك؟</b>${segs('role', [['play','أدمن وألعب'],['watch','أدمن أدير بس']], S.role)}</div>
-      <div class="card"><b>الفئات (وحدة أو أكثر)</b><div class="cats">${CAT_KEYS.map(k => `<button data-mc="${k}">${esc(catTitle(k))}<small>${k==='all'?'كل الفئات':esc(CATS[k].d)}</small></button>`).join('')}</div></div>
+      <div class="card"><b>${S.mode === 'kalak' ? 'الفئات اللي يختار منها صاحب الدور (وحدة أو أكثر)' : 'الفئات (وحدة أو أكثر)'}</b><div class="cats">${CAT_KEYS.map(k => `<button data-mc="${k}">${esc(catTitle(k))}<small>${k==='all'?'كل الفئات':esc(CATS[k].d)}</small></button>`).join('')}</div></div>
       <div class="card"><b>${S.mode === 'kalak' ? 'عدد الأدوار' : 'عدد الأسئلة'}</b>${segs('n', [[5,'5'],[10,'10'],[15,'15']], S.n)}</div>
       <div class="card"><b>${S.mode === 'kalak' ? 'وقت كتابة الكذبة' : 'وقت كل سؤال'}</b>${segs('tl', TIMES[S.mode].map(t => [t, t + ' ث']), S.tl)}</div>
       <button id="go">ابدأ اللعب</button>` : `<div class="card" style="text-align:center"><b>النمط: <span id="lmode"></span></b><div>الفئات: <span id="lcat"></span></div><p class="note" style="margin:4px 0 0">ننتظر الأدمن يبدأ…</p></div>`}
@@ -2030,7 +2117,6 @@ function drawLobby(g, mine){
       if(navigator.share) navigator.share({title: BRAND, text:'تعال العب معي ' + BRAND + '! الكود: ' + code, url}).catch(()=>{});
       else navigator.clipboard.writeText(url).then(() => sh.textContent = 'تم نسخ الرابط ✓', () => sh.textContent = url); };
     $('#zq').onclick = showQR;
-    app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { P.st = b.dataset.st; app.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('sel', x === b)); R.presence({st: P.st}).catch(()=>{}); });
     const paintCats = () => app.querySelectorAll('[data-mc]').forEach(b => { const k = b.dataset.mc; b.classList.toggle('sel', k === 'all' ? realCats.every(c => S.cats.includes(c)) : S.cats.includes(k)); });
     app.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => {
       const k = b.dataset.mc;
@@ -2040,7 +2126,7 @@ function drawLobby(g, mine){
       paintCats(); setG({cats: S.cats.slice()});
     });
     paintCats();
-    app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; S.tl = TIMES[S.mode][1]; setG({mode: S.mode, tl: S.tl}); lastKey = ''; draw(); });
+    app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; S.tl = TIMES[S.mode][1]; if(S.mode === 'kalak' && S.cats.length < 2) S.cats = realCats.slice(); setG({mode: S.mode, tl: S.tl, cats: S.cats.slice()}); lastKey = ''; draw(); });
     ['role','n','tl'].forEach(k => app.querySelectorAll(`[data-${k}]`).forEach(b => b.onclick = () => {
       const v = b.dataset[k]; S[k] = (k === 'n' || k === 'tl') ? +v : v;
       app.querySelectorAll(`[data-${k}]`).forEach(x => x.classList.toggle('sel', x === b));
@@ -2056,8 +2142,7 @@ function drawLobby(g, mine){
   }
   const ps = players(), mode = isHost ? S.mode : g.mode;
   $('#pc').textContent = ps.length;
-  $('#pl').innerHTML = ps.length ? ps.map(p => `<span class="chip ${p.sameTab?'me':''}">${p.presence.gd === 'f' ? '👧' : '👦'} ${esc(p.presence.n)}${p.sameTab?' (أنت)':''}${mode === 'mix' ? ` <small>${p.presence.st === 'type' ? '✍️' : '🔘'}</small>` : ''}</span>`).join('') : '<span class="note" style="margin:0">ما فيه أحد للحين</span>';
-  $('#stCard').style.display = mode === 'mix' && amPlaying() ? '' : 'none';
+  $('#pl').innerHTML = ps.length ? ps.map(p => `<span class="chip ${p.sameTab?'me':''}">${p.presence.gd === 'f' ? '👧' : '👦'} ${esc(p.presence.n)}${p.sameTab?' (أنت)':''}</span>`).join('') : '<span class="note" style="margin:0">ما فيه أحد للحين</span>';
   const lc = $('#lcat'); if(lc) lc.textContent = catsTitle(g.cats) || '—';
   const lm = $('#lmode'); if(lm) lm.textContent = (MODES[g.mode] || MODES.type).t + ' · ' + (g.tl || 15) + ' ث';
 }
@@ -2066,7 +2151,7 @@ function drawLobby(g, mine){
 function drawQ(g, mine){
   const qq = getQ(g.q); if(!qq) return;
   const k = g.gid + ':' + g.qi, play = amPlaying();
-  const useCh = g.mode === 'mix' && Array.isArray(g.ch) && (mine.presence.st || P.st) !== 'type';
+  const useCh = g.mode === 'mix' && Array.isArray(g.ch);
   if(L.k !== k){ L = {k, start: Date.now(), sent: false, v:''}; }
   const left = Math.max(0, g.tl - (Date.now() - L.start)/1000);
   if(play && left <= 0 && !L.sent){ L.sent = true; R.presence({a:{gid:g.gid, qi:g.qi, v:'', ms:g.tl*1000}}).catch(()=>{}); }
@@ -2077,7 +2162,7 @@ function drawQ(g, mine){
       <div class="q">${esc(qq[0])}</div>
       <div class="bar"><i id="br"></i></div><div class="tm"><span id="tl"></span><span id="ac"></span></div>
       ${!play ? `<div class="adm">أنت الأدمن · الجواب: <b>${esc(qq[1][0])}</b></div><div class="card"><b>مين جاوب</b><ul class="live" id="lv"></ul></div><button class="ghost" id="end">أنهِ السؤال الحين</button>`
-      : L.sent ? `<div class="card" style="text-align:center"><b>${L.v ? 'وصلت إجابتك: ' + esc(L.v) : 'خلص الوقت'}</b><p class="note" style="margin:4px 0 0">ننتظر الباقين…</p></div>`
+      : L.sent ? (useCh ? `<div class="opts">${g.ch.map((t,i) => `<button disabled class="${L.v === t ? 'sel' : 'mine'}">${esc(t)}${L.v === t ? ' ← اخترته' : ''}</button>`).join('')}</div>` : '') + waitHTML(`<b>${L.v ? 'جوابك: ' + esc(L.v) : 'خلص الوقت ⏰'}</b>`)
       : useCh ? `<div class="opts">${g.ch.map((t,i) => `<button data-ch="${i}">${esc(t)}</button>`).join('')}</div>`
       : `<div style="margin-top:14px"><input id="av" maxlength="40" placeholder="إجابتك" autocomplete="off"></div><div class="row"><button id="sb">أرسل</button></div>`}
     </div>`;
@@ -2093,6 +2178,7 @@ function drawQ(g, mine){
   $('#ac').textContent = `جاوب ${ps.filter(answered).length} من ${ps.length}`;
   const lv = $('#lv');
   if(lv) lv.innerHTML = ps.map(p => `<li><span>${esc(p.presence.n)}</span><span class="${answered(p)?'ok':''}">${answered(p) ? '✓ ' + esc(p.presence.a.v || '—') : '…'}</span></li>`).join('');
+  fillWait(ps, answered);
 }
 function drawR(g, mine){
   const qq = getQ(g.q); if(!qq) return;
@@ -2115,13 +2201,14 @@ function drawR(g, mine){
       <div class="ans"><small>الإجابة الصحيحة</small>${esc(qq[1][0])}</div>
       <div class="card"><ul class="rl">${rows || '<li>ما فيه لاعبين</li>'}</ul></div>
       <div class="reveal" id="rc"></div>
+      ${nxBtn()}<p class="note" id="nxc" style="margin:4px 0 0"></p>
       ${isHost ? '<div class="adm">إذا فيه جواب صح انحسب غلط: اضغط «⏸ وقّف» ثم «احسبه صح»</div>' : ''}
       ${holdRow(g)}
     </div>`;
-    bindHold();
+    bindHold(); bindNx(g);
     app.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => flip(b.dataset.fix));
   }
-  $('#rc').textContent = countdown(g);
+  $('#rc').textContent = countdown(g); paintNx(g);
 }
 
 // ----- نمط كلك -----
@@ -2152,7 +2239,7 @@ function drawWrite(g, mine){
       <div class="q">${esc(qq[0])}</div>
       <div class="bar"><i id="br"></i></div><div class="tm"><span id="tl"></span><span id="ac"></span></div>
       ${!play ? `<div class="adm">أنت الأدمن · الجواب الصحيح: <b>${esc(qq[1][0])}</b></div><div class="card"><b>الأجوبة الغلط اللي انكتبت</b><ul class="live" id="lv"></ul></div><button class="ghost" id="end">خلّصوا، روح للتصويت</button>`
-      : L.sent ? `<div class="card" style="text-align:center"><b>كذبتك: ${esc(L.v)}</b><p class="note" style="margin:4px 0 0">ننتظر الباقين يكتبون…</p></div>`
+      : L.sent ? waitHTML(`<b>كذبتك: ${esc(L.v)} 🎭</b>`)
       : `<div class="card"><b>اكتب جواب غلط يقنعهم إنه الصح 😏</b><input id="fk" maxlength="40" placeholder="جوابك الغلط" autocomplete="off"><p class="err" id="fer"></p><button id="fsb">أرسل</button></div>`}
     </div>`;
     const fsb = $('#fsb');
@@ -2167,6 +2254,7 @@ function drawWrite(g, mine){
   $('#tl').textContent = Math.ceil(left) + ' ثانية';
   $('#ac').textContent = `كتب ${ps.filter(wrote).length} من ${ps.length}`;
   const lv = $('#lv'); if(lv) lv.innerHTML = ps.map(p => `<li><span>${esc(p.presence.n)}</span><span>${wrote(p) ? esc(p.presence.fk.v) : '…'}</span></li>`).join('');
+  fillWait(ps, wrote);
 }
 function drawVote(g, mine){
   const qq = getQ(g.q); if(!qq || !Array.isArray(g.opts)) return;
@@ -2179,8 +2267,9 @@ function drawVote(g, mine){
       <div class="qnum"><span>الدور ${g.qi+1} من ${g.n}</span><span>${esc(catTitle(g.q[0]))}</span></div>
       <div class="q">${esc(qq[0])}</div>
       <div class="bar"><i id="br"></i></div><div class="tm"><span id="tl"></span><span id="ac"></span></div>
-      <p class="note" style="text-align:start;margin:6px 0 0">${play ? (L.sent ? 'اخترت، ننتظر الباقين…' : 'وش الجواب الصحيح؟ (ما تقدر تختار جوابك)') : 'أنت الأدمن، تتابع التصويت'}</p>
-      <div class="opts">${g.opts.map((o,i) => { const own = o[1].includes(mine.peer); return `<button data-vo="${i}" class="${own ? 'mine' : ''} ${L.i === i ? 'sel' : ''}" ${!play || own || L.sent ? 'disabled' : ''}>${esc(o[0])}${own ? ' (جوابك)' : ''}${!play && i === g.ci ? ' ✅' : ''}</button>`; }).join('')}</div>
+      <p class="note" style="text-align:start;margin:6px 0 0">${play ? (L.sent ? 'اخترت: ' + esc(g.opts[L.i] ? g.opts[L.i][0] : '') : 'وش الجواب الصحيح؟ (ما تقدر تختار جوابك)') : 'أنت الأدمن، تتابع التصويت'}</p>
+      <div class="opts">${g.opts.map((o,i) => { const own = o[1].includes(mine.peer); return `<button data-vo="${i}" class="${own ? 'mine' : ''} ${L.i === i ? 'sel' : ''}" ${!play || own || L.sent ? 'disabled' : ''}>${esc(o[0])}${own ? ' (كذبتك)' : ''}${L.i === i ? ' ← اخترته' : ''}${!play && i === g.ci ? ' ✅' : ''}</button>`; }).join('')}</div>
+      ${L.sent || !play ? waitHTML('') : ''}
       ${isHost ? '<div class="row"><button class="ghost" id="end">اكشف الحين</button></div>' : ''}
     </div>`;
     app.querySelectorAll('[data-vo]').forEach(b => b.onclick = () => { L.sent = true; L.i = +b.dataset.vo; R.presence({vt:{gid:g.gid, qi:g.qi, i:L.i}}).catch(()=>{}); draw(); });
@@ -2190,6 +2279,8 @@ function drawVote(g, mine){
   $('#br').style.width = (left / vt * 100) + '%';
   $('#tl').textContent = Math.ceil(left) + ' ثانية';
   $('#ac').textContent = `اختار ${ps.filter(voted).length} من ${ps.length}`;
+  const voters = ps.filter(p => g.opts.some(o => !o[1].includes(p.peer)));
+  fillWait(voters, voted);
 }
 function drawKR(g, mine){
   const qq = getQ(g.q); if(!qq || !Array.isArray(g.opts)) return;
@@ -2199,9 +2290,13 @@ function drawKR(g, mine){
     const kres = g.kres || {};
     const pickers = i => Object.entries(kres).filter(([,v]) => v[0] === i).map(([p]) => nameOf(p) || (g.sc[p] && g.sc[p][0]) || '');
     const order = g.opts.map((o,i) => [o,i]).sort((a,b) => (a[1] === g.ci) - (b[1] === g.ci));
-    const optsHtml = order.map(([o,i]) => { const who = pickers(i); return `<div class="kopt ${i === g.ci ? 'true' : ''}"><b>${esc(o[0])}</b>
-      <div>${i === g.ci ? '✅ الجواب الصحيح' : '🎭 كتبها: ' + esc(o[1].map(p => nameOf(p) || (g.sc[p] && g.sc[p][0])).join('، '))}</div>
-      <div>${who.length ? 'اختارها: ' + esc(who.join('، ')) : 'ما أحد اختارها'}</div></div>`; }).join('');
+    const nmOf = p => nameOf(p) || (g.sc[p] && g.sc[p][0]) || '؟';
+    const step = 1.3;
+    const optsHtml = order.map(([o,i], k) => { const who = pickers(i), ok = i === g.ci;
+      const head = ok ? '✅ الجواب الصحيح' : (o[1].length ? '🎭 كذبة ' + o[1].map(nmOf).join(' و') : '🤖 كذبة من اللعبة');
+      const foot = ok ? (who.length ? 'عرفوه: ' + who.join('، ') : 'ما أحد عرفه 😅') : (who.length ? 'انخدع فيها: ' + who.join('، ') + (o[1].length ? ` (+${500*who.length} لـ${o[1].map(nmOf).join(' و')})` : '') : 'ما أحد انخدع فيها');
+      return `<div class="kopt stg ${ok ? 'true' : ''}" style="animation-delay:${(k*step).toFixed(1)}s"><h4>${esc(head)}</h4><b>${esc(o[0])}</b><div>${esc(foot)}</div></div>`; }).join('');
+    const rankDelay = (order.length * step).toFixed(1);
     const rows = rankList(g).map(([peer,[nm,tot,gd]], i) => {
       const r = kres[peer] || [-1, 0, 0];
       const kind = r[2] > 0 ? 'fool' : r[0] === g.ci ? 'right' : r[0] >= 0 ? 'fooled' : 'none';
@@ -2212,13 +2307,14 @@ function drawKR(g, mine){
       <div class="qnum"><span>الدور ${g.qi+1} من ${g.n}</span><span>${esc(catTitle(g.q[0]))}</span></div>
       <div class="q" style="font-size:24px">${esc(qq[0])}</div>
       ${optsHtml}
-      <div class="card"><ul class="rl">${rows}</ul></div>
+      <div class="card stg" style="animation-delay:${rankDelay}s"><b>الترتيب</b><ul class="rl">${rows}</ul></div>
       <div class="reveal" id="rc"></div>
+      ${nxBtn()}<p class="note" id="nxc" style="margin:4px 0 0"></p>
       ${holdRow(g)}
     </div>`;
-    bindHold();
+    bindHold(); bindNx(g);
   }
-  $('#rc').textContent = countdown(g);
+  $('#rc').textContent = countdown(g); paintNx(g);
 }
 
 function drawEnd(g, mine){
@@ -2252,7 +2348,7 @@ function leave(){ timers.forEach(clearTimeout); try { R && R.leave(isHost); } ca
 
 // ---------- لوحة الأدمن: الغرف الحالية والسجل ----------
 async function dashboard(){
-  $('#codeTag').textContent = 'لوحة الأدمن';
+  $('#codeTag').textContent = 'لوحة الأدمن'; $('#joinTop').style.display = 'none';
   app.innerHTML = '<p class="note">جاري التحميل…</p>';
   const fmt = t => { try { return new Date(t).toLocaleString('ar-SA', {calendar:'gregory', dateStyle:'medium', timeStyle:'short'}); } catch(e) { return ''; } };
   const base = location.origin + location.pathname;
@@ -2295,8 +2391,301 @@ async function dashboard(){
   $('#hm').onclick = () => { location.href = base; };
 }
 
+// ---------- نمط الحروف ----------
+const HN = 5;
+const HT = {b:{c:'#2f6bff', d:'#1f4fd1', n:'الفريق الأزرق', dir:'من فوق لتحت'}, r:{c:'#e5484d', d:'#b8343a', n:'الفريق الأحمر', dir:'من اليمين لليسار'}};
+const VIEW = urlCode && (params.has('tv') ? 'tv' : params.has('score') ? 'score' : '');
+const viewURL = k => location.origin + location.pathname + '?r=' + code + '&' + k;
+const other = t => t === 'b' ? 'r' : 'b';
+const tName = (g, t) => (g.tm && g.tm[t] && g.tm[t].n) || HT[t].n;
+const tMem = (g, t) => (g.tm && g.tm[t] && Array.isArray(g.tm[t].m)) ? g.tm[t].m : [];
+const tCnt = (g, t) => { const c = g.cn && g.cn[t]; return tMem(g, t).map((_, i) => +(c && c[i]) || 0); };
+const hQ = q => (Array.isArray(q) && HQ[q[0]] && HQ[q[0]][q[1]]) || null;
+function hNbrs(i){
+  const r = Math.floor(i / HN), c = i % HN, odd = r & 1, out = [];
+  const d = odd ? [[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]] : [[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
+  d.forEach(([dr,dc]) => { const rr = r + dr, cc = c + dc; if(rr >= 0 && rr < HN && cc >= 0 && cc < HN) out.push(rr * HN + cc); });
+  return out;
+}
+function hReach(ow, t, starts){
+  const seen = new Set(), st = starts.filter(i => ow[i] === t);
+  st.forEach(i => seen.add(i));
+  while(st.length){ const i = st.pop(); hNbrs(i).forEach(j => { if(!seen.has(j) && ow[j] === t){ seen.add(j); st.push(j); } }); }
+  return seen;
+}
+// يرجع خلايا المسار الفايز أو null
+function hWin(ow, t){
+  const idx = [...Array(HN).keys()];
+  const A = t === 'b' ? idx : idx.map(r => r * HN), B = t === 'b' ? idx.map(c => (HN-1) * HN + c) : idx.map(r => r * HN + HN - 1);
+  const ra = hReach(ow, t, A); if(!B.some(i => ra.has(i))) return null;
+  const rb = hReach(ow, t, B);
+  return [...ra].filter(i => rb.has(i));
+}
+function hexSVG(g, o = {}){
+  const s = 50, w = Math.sqrt(3) * s, pad = 16, W = w * (HN + .5) + pad * 2, H = s * 2 + s * 1.5 * (HN - 1) + pad * 2;
+  const ow = String(g.ow || '').padEnd(HN*HN, '.'), bd = Array.isArray(g.bd) ? g.bd : [];
+  const win = new Set(o.win || []);
+  const pts = (cx, cy) => [0,1,2,3,4,5].map(k => { const a = Math.PI / 180 * (60 * k - 30); return (cx + s * .96 * Math.cos(a)).toFixed(1) + ',' + (cy + s * .96 * Math.sin(a)).toFixed(1); }).join(' ');
+  let cells = '';
+  for(let i = 0; i < HN*HN; i++){
+    const r = Math.floor(i / HN), c = i % HN, cx = pad + w * (c + .5 + .5 * (r & 1)), cy = pad + s + s * 1.5 * r;
+    const t = ow[i], sel = o.sel === i;
+    const fill = t === 'b' ? HT.b.c : t === 'r' ? HT.r.c : sel ? '#ffd23f' : '#fff';
+    const ink = t === '.' ? '#1d2340' : '#fff';
+    const can = o.click && t === '.';
+    cells += `<g ${can ? `data-hc="${i}" style="cursor:pointer"` : ''} class="${sel ? 'hsel' : ''}"><polygon points="${pts(cx, cy)}" fill="${fill}" stroke="${win.has(i) ? '#ffd23f' : t === '.' ? '#d9ccb4' : (t === 'b' ? HT.b.d : HT.r.d)}" stroke-width="${win.has(i) ? 7 : 3}"/><text x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${s * .9}" font-weight="800" fill="${ink}" font-family="'Baloo Bhaijaan 2',Tajawal,sans-serif">${esc(bd[i] || '')}</text></g>`;
+  }
+  const bar = 9;
+  return `<svg class="hex" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="لوحة الحروف">
+    <rect x="${pad}" y="0" width="${(W - pad*2).toFixed(0)}" height="${bar}" rx="4" fill="${HT.b.c}"/><rect x="${pad}" y="${(H - bar).toFixed(0)}" width="${(W - pad*2).toFixed(0)}" height="${bar}" rx="4" fill="${HT.b.c}"/>
+    <rect x="0" y="${pad}" width="${bar}" height="${(H - pad*2).toFixed(0)}" rx="4" fill="${HT.r.c}"/><rect x="${(W - bar).toFixed(0)}" y="${pad}" width="${bar}" height="${(H - pad*2).toFixed(0)}" rx="4" fill="${HT.r.c}"/>
+    ${cells}</svg>`;
+}
+const dots = n => '●'.repeat(n) + '○'.repeat(Math.max(0, 2 - n));
+function hStrip(g){
+  const rw = g.rw || {};
+  const side = t => `<div class="hs ${t}"><b>${esc(tName(g, t))}</b><span class="dt">${dots(+rw[t] || 0)}</span><small>${HT[t].dir} · ${+(g.tc && g.tc[t]) || 0} جواب</small></div>`;
+  return `<div class="hstrip">${side('b')}<div class="hr">الجولة<br><b>${g.rd || 1}</b><small>من 3</small></div>${side('r')}</div>`;
+}
+function hScore(g){
+  const team = t => { const m = tMem(g, t), c = tCnt(g, t), order = m.map((n, i) => [n, c[i]]).sort((a,b) => b[1] - a[1]);
+    return `<div class="card hcard ${t}"><b>${esc(tName(g, t))} <span class="dt">${dots(+(g.rw && g.rw[t]) || 0)}</span></b>
+      <div class="hbig">${+(g.tc && g.tc[t]) || 0}<small> جواب صح</small></div>
+      ${order.length ? `<ul class="live">${order.map(([n, k]) => `<li><span>${esc(n)}</span><span class="ok">${k}</span></li>`).join('')}</ul>` : '<p class="note" style="margin:0">ما فيه أسماء مسجلة</p>'}</div>`; };
+  return team('b') + team('r');
+}
+
+// منطق الأدمن
+function hNewBoard(){ return shuffle(HQ_LETTERS.slice()).slice(0, HN*HN); }
+function hTeamsFromLobby(){
+  const tm = {};
+  ['b','r'].forEach(t => {
+    const typed = String(S.hb[t].m || '').split(/[\n,،]+/).map(x => x.trim()).filter(Boolean);
+    const joined = players().filter(p => p.presence.tm === t).map(p => String(p.presence.n));
+    const m = [...new Set([...typed, ...joined])].slice(0, 20);
+    tm[t] = {n: (S.hb[t].n || '').trim().slice(0, 24) || HT[t].n, m};
+  });
+  return tm;
+}
+function hStart(){
+  R.presence({spec: true}).catch(()=>{});
+  const tm = hTeamsFromLobby();
+  host.undo = null; saved = '';
+  G = {...G, ph:'hb', gid: Math.random().toString(36).slice(2,7), mode:'huruf', tm, rw:{b:0, r:0}, rd:1, bd: hNewBoard(), ow: '.'.repeat(HN*HN),
+       cell:-1, q:null, cn:{b: tm.b.m.map(() => 0), r: tm.r.m.map(() => 0)}, tc:{b:0, r:0}, lw: Math.random() < .5 ? 'b' : 'r', bz:null, la:null, wt:null, qn:0, sc:{}, res:null, opts:null, kres:null};
+  R.presence({g:G}).catch(()=>{});
+}
+function hPickQ(letter){
+  const u = usedSet(), list = HQ[letter] || [];
+  let free = list.map((_, i) => i).filter(i => !u.has('h' + letter + i) && !(G.q && G.q[0] === letter && G.q[1] === i));
+  if(!free.length){ list.forEach((_, i) => u.delete('h' + letter + i)); free = list.map((_, i) => i).filter(i => !(G.q && G.q[0] === letter && G.q[1] === i)); }
+  if(!free.length) free = [0];
+  const i = free[Math.floor(Math.random() * free.length)]; u.add('h' + letter + i); saveUsed();
+  return [letter, i];
+}
+function hPick(i){
+  if(!G || G.ph !== 'hb' || String(G.ow)[i] !== '.') return;
+  setG({ph:'hq', cell:i, q: hPickQ(G.bd[i]), bz:null, qn:(G.qn || 0) + 1});
+}
+function hOtherQ(){ if(G.ph === 'hq') setG({q: hPickQ(G.bd[G.cell]), bz:null, qn:(G.qn || 0) + 1}); }
+function hCancel(){ if(G.ph === 'hq') setG({ph:'hb', cell:-1, q:null, bz:null}); }
+function hAward(t, mi){
+  if(G.ph !== 'hq' || G.cell < 0) return;
+  host.undo = JSON.parse(JSON.stringify(G));
+  const ow = String(G.ow).split(''); ow[G.cell] = t; const nw = ow.join('');
+  const cn = {b: tCnt(G, 'b'), r: tCnt(G, 'r')}; if(mi >= 0 && mi < cn[t].length) cn[t][mi]++;
+  const tc = {b: +G.tc.b || 0, r: +G.tc.r || 0}; tc[t]++;
+  const who = mi >= 0 ? tMem(G, t)[mi] : '';
+  const la = {t, who: who || '', l: G.bd[G.cell], q: G.q};
+  const path = hWin(nw, t);
+  if(path){
+    const rw = {b: +G.rw.b || 0, r: +G.rw.r || 0}; rw[t]++;
+    setG({ph:'hw', ow: nw, cn, tc, rw, la, lw: t, wt: t, cell:-1, bz:null});
+  } else setG({ph:'hb', ow: nw, cn, tc, la, lw: t, cell:-1, q:null, bz:null});
+}
+function hUndo(){ if(host.undo){ G = host.undo; host.undo = null; lastKey = ''; R.presence({g:G}).catch(()=>{}); } }
+function hNextRound(){
+  const rw = G.rw || {};
+  if((+rw.b || 0) >= 2 || (+rw.r || 0) >= 2) return hEnd();
+  host.undo = null;
+  setG({ph:'hb', rd:(G.rd || 1) + 1, bd: hNewBoard(), ow: '.'.repeat(HN*HN), cell:-1, q:null, bz:null, la:null, wt:null, lw: other(G.wt || 'b')});
+}
+function hEnd(){
+  host.undo = null;
+  setG({ph:'he'});
+  if(saved === G.gid) return; saved = G.gid;
+  const rw = G.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r';
+  const mem = [];
+  ['b','r'].forEach(t => tMem(G, t).forEach((n, i) => mem.push([n + ' (' + tName(G, t) + ')', tCnt(G, t)[i]])));
+  const rec = {code, at: Date.now(), mode:'huruf', cats:[], n: G.rd, admin: P.n,
+    players: [[tName(G, w) + ' 🏆', +rw[w] || 0], [tName(G, other(w)), +rw[other(w)] || 0], ...mem.sort((a,b) => b[1] - a[1])]};
+  fetch(DB + '/history/' + Date.now() + '_' + G.gid + '.json', {method:'PUT', body: JSON.stringify(rec)}).catch(()=>{});
+}
+function hTick(now){
+  if(G.ph === 'hq'){
+    const k = G.gid + ':' + G.qn, list = Array.isArray(G.bz) ? G.bz.slice() : [];
+    let ch = false;
+    players().forEach(p => { const b = p.presence.bz; if(b && b.k === k && !list.some(x => x[0] === p.peer)){ list.push([p.peer, String(p.presence.n).slice(0,20), p.presence.tm === 'r' ? 'r' : p.presence.tm === 'b' ? 'b' : '']); ch = true; } });
+    if(ch) setG({bz: list});
+  } else if(G.ph === 'hb'){
+    R.peers().forEach(p => { const h = p.presence && p.presence.hp; if(h && h.k === G.gid + ':' + G.rd && h.t && !host.hpSeen.has(p.peer + h.t)){ host.hpSeen.add(p.peer + h.t); hPick(+h.i); } });
+  }
+}
+
+// الرسم
+function hLinks(){
+  return `<div class="card"><b>📺 الشاشات</b>
+    <p class="note" style="text-align:start;margin:0 0 8px">افتح «شاشة الحروف» في آيباد أو تلفزيون، و«شاشة النتائج» في جوال ثاني. كل وحدة برابطها.</p>
+    <div class="row" style="margin-top:0"><button class="ghost" data-cpv="tv">انسخ رابط شاشة الحروف</button><button class="ghost" data-cpv="score">انسخ رابط شاشة النتائج</button></div>
+    <div class="row"><button class="ghost" data-qrv="tv">باركود شاشة الحروف</button><button class="ghost" data-qrv="score">باركود النتائج</button></div></div>`;
+}
+function bindLinks(){
+  app.querySelectorAll('[data-cpv]').forEach(b => b.onclick = () => { const u = viewURL(b.dataset.cpv); navigator.clipboard.writeText(u).then(() => b.textContent = 'تم النسخ ✓', () => b.textContent = u); });
+  app.querySelectorAll('[data-qrv]').forEach(b => b.onclick = () => { $('#qrB').innerHTML = qrSVG(viewURL(b.dataset.qrv)); $('#qrC').textContent = b.dataset.qrv === 'tv' ? 'شاشة الحروف' : 'شاشة النتائج'; $('#qrBig').style.display = 'flex'; });
+}
+function teamPick(mine){
+  const cur = mine.presence.tm;
+  return `<div class="row">${['b','r'].map(t => `<button class="tbtn ${t} ${cur === t ? 'sel' : ''}" data-jt="${t}">${cur === t ? '✓ ' : ''}${esc(tName(hostState() || {}, t))}</button>`).join('')}</div>`;
+}
+function bindTeamPick(){ app.querySelectorAll('[data-jt]').forEach(b => b.onclick = () => { R.presence({tm: b.dataset.jt}).catch(()=>{}); lastKey = ''; draw(); }); }
+
+function drawHLobby(g, mine){
+  const key = 'hlobby' + (isHost ? '' : (mine.presence.tm || '-') + JSON.stringify(g.tm || {}));
+  if(lastKey !== key){ lastKey = key;
+    app.innerHTML = `<div class="pop">
+      <div class="card" style="text-align:center"><b>🔤 نمط الحروف</b><p class="note" style="margin:0">${esc(HT.b.n)} يوصل ${HT.b.dir}، و${esc(HT.r.n)} ${HT.r.dir}. كل حرف سؤال جوابه يبدأ فيه، واللي يوصل أول ياخذ الجولة. من 3 جولات، اللي ياخذ جولتين يفوز.</p></div>
+      ${isHost ? `
+      <div class="card"><b>النمط</b><div class="modes">${Object.entries(MODES).map(([k,m]) => `<button data-mode="${k}" class="${k===S.mode?'sel':''}">${m.t}<small>${m.d}</small></button>`).join('')}</div></div>
+      ${['b','r'].map(t => `<div class="card hcard ${t}"><b>${HT[t].n} · ${HT[t].dir}</b>
+        <input data-tn="${t}" maxlength="24" placeholder="اسم الفريق (اختياري)" value="${esc(S.hb[t].n)}">
+        <textarea data-tmm="${t}" rows="3" placeholder="أسماء اللاعبين، كل اسم بسطر">${esc(S.hb[t].m)}</textarea>
+        <div class="pl" id="jp${t}" style="margin-top:8px"></div></div>`).join('')}
+      ${hLinks()}
+      <p class="note">اللي يدخل من جواله يختار فريقه وينضاف اسمه تلقائي، ويصير عنده زر «أعرفها 🔔» عشان أسرع واحد.</p>
+      <button id="hgo">ابدأ اللعب</button>` : `
+      <div class="card" style="text-align:center"><b>اختر فريقك</b>${teamPick(mine)}<p class="note" style="margin:8px 0 0">ننتظر الأدمن يبدأ…</p></div>`}
+      <p class="note" style="margin:10px 0 0">لاعبين يدخلون من جوالاتهم (اختياري):</p>
+      <div class="qr" style="max-width:200px">${qrSVG(joinURL())}</div><div class="big" style="font-size:40px">${esc(code)}</div>
+      <div class="card"><b>اللي دخلوا (<span id="pc">0</span>)</b><div class="pl" id="pl"></div></div>
+      <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
+    if(isHost){
+      app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; S.tl = TIMES[S.mode][1]; if(S.mode === 'kalak' && S.cats.length < 2) S.cats = realCats.slice(); setG({mode: S.mode, tl: S.tl, cats: S.cats.slice()}); lastKey = ''; draw(); });
+      const pub = () => { const tm = {}; ['b','r'].forEach(t => tm[t] = {n: S.hb[t].n.trim() || HT[t].n, m: S.hb[t].m.split(/[\n,،]+/).map(x => x.trim()).filter(Boolean)}); setG({tm}); };
+      app.querySelectorAll('[data-tn]').forEach(el => el.oninput = () => { S.hb[el.dataset.tn].n = el.value; pub(); });
+      app.querySelectorAll('[data-tmm]').forEach(el => el.oninput = () => { S.hb[el.dataset.tmm].m = el.value; pub(); });
+      bindLinks();
+      $('#hgo').onclick = hStart;
+    } else bindTeamPick();
+    $('#bk').onclick = leave;
+  }
+  const ps = players().filter(p => !(isHost && p.sameTab) && !p.presence.g);
+  $('#pc').textContent = ps.length;
+  $('#pl').innerHTML = ps.length ? ps.map(p => `<span class="chip ${p.presence.tm || ''}">${esc(p.presence.n)}${p.presence.tm ? ' · ' + (p.presence.tm === 'b' ? '🔵' : '🔴') : ''}</span>`).join('') : '<span class="note" style="margin:0">ما فيه أحد للحين</span>';
+  ['b','r'].forEach(t => { const el = $('#jp' + t); if(el) el.innerHTML = ps.filter(p => p.presence.tm === t).map(p => `<span class="chip">📱 ${esc(p.presence.n)}</span>`).join(''); });
+}
+
+function drawH(g, mine){
+  const bzN = Array.isArray(g.bz) ? g.bz.length : 0;
+  const myBz = L.bz === g.gid + ':' + g.qn;
+  const key = 'h' + g.ph + g.gid + g.rd + g.ow + g.cell + g.qn + bzN + JSON.stringify(g.rw) + JSON.stringify(g.cn) + (mine.presence.tm || '') + (myBz ? 'z' : '') + (host.undo ? 'u' : '');
+  if(lastKey === key) return;
+  const fresh = !String(lastKey).startsWith('h' + g.ph + g.gid + g.rd);
+  lastKey = key;
+  const qq = hQ(g.q), turn = g.lw || 'b';
+  const winCells = g.ph === 'hw' && g.wt ? hWin(String(g.ow), g.wt) : null;
+  const bzList = bzN ? `<div class="card"><b>🔔 ترتيب اللي ضغطوا</b><div class="pl">${g.bz.map((x, i) => `<span class="chip ${x[2]}">${i+1}. ${esc(x[1])}</span>`).join('')}</div></div>` : '';
+  const laTxt = g.la ? `<p class="note hla">آخر حرف (${esc(g.la.l)}) ${g.la.who ? 'جاوبه ' + esc(g.la.who) : 'أخذه'} لـ<b style="color:${HT[g.la.t].c}">${esc(tName(g, g.la.t))}</b></p>` : '';
+  let body = '';
+  if(isHost){
+    if(g.ph === 'hb') body = `${laTxt}<p class="note" style="font-weight:700">الدور على <span style="color:${HT[turn].c}">${esc(tName(g, turn))}</span> يختار حرف، اضغط الحرف اللي يقولونه</p>
+      ${hexSVG(g, {click: true})}
+      <div class="row">${host.undo ? '<button class="ghost" id="hun">↩️ تراجع عن آخر حرف</button>' : ''}<button class="ghost" id="hsc">📊 النتائج</button></div>
+      <div id="hscb" style="display:none">${hScore(g)}</div>${hLinks()}`;
+    else if(g.ph === 'hq') body = `<div class="hletter">${esc(g.bd[g.cell])}</div>
+      <div class="q" style="text-align:center">${qq ? esc(qq[0]) : ''}</div>
+      <div class="ans"><small>الجواب (لك بس)</small>${qq ? esc(qq[1]) : ''}</div>
+      ${bzList}
+      ${['b','r'].map(t => `<div class="card hcard ${t}"><b>✓ جاوب صح من ${esc(tName(g, t))}</b><div class="pl">${tMem(g, t).map((n, i) => `<button class="mb ${t}" data-aw="${t}:${i}">${esc(n)}</button>`).join('')}<button class="mb ${t}" data-aw="${t}:-1">${tMem(g, t).length ? 'غيرهم / الفريق' : 'الفريق'}</button></div></div>`).join('')}
+      <div class="row"><button class="ghost" id="hoq">🔄 سؤال ثاني لنفس الحرف</button><button class="ghost" id="hca">رجوع للوحة</button></div>`;
+    else if(g.ph === 'hw') body = `<h1 style="text-align:center;color:${HT[g.wt].c}">🏆 ${esc(tName(g, g.wt))} فاز بالجولة ${g.rd}</h1>${hexSVG(g, {win: winCells})}
+      <button id="hnr">${((+g.rw.b || 0) >= 2 || (+g.rw.r || 0) >= 2) ? 'النتيجة النهائية 🏆' : 'الجولة ' + ((g.rd || 1) + 1) + ' ▶'}</button>
+      ${host.undo ? '<div class="row"><button class="ghost" id="hun">↩️ تراجع (انحسب غلط)</button></div>' : ''}`;
+  } else {
+    const myT = mine.presence.tm;
+    if(!myT && g.ph !== 'he') body = `<div class="card" style="text-align:center"><b>اختر فريقك عشان تقدر تضغط الجرس</b>${teamPick(mine)}</div>`;
+    if(g.ph === 'hb') body += `${laTxt}<p class="note" style="font-weight:700">الدور على <span style="color:${HT[turn].c}">${esc(tName(g, turn))}</span> يختار حرف</p>${hexSVG(g)}`;
+    else if(g.ph === 'hq') body += `<div class="hletter">${esc(g.bd[g.cell])}</div><div class="q" style="text-align:center">${qq ? esc(qq[0]) : ''}</div>
+      ${myT ? (myBz ? `<div class="card wait"><b>ضغطت! 🔔</b><p class="note" style="margin:4px 0 0">${(() => { const k = bzN ? g.bz.findIndex(x => x[0] === mine.peer) : -1; return k === 0 ? 'أنت الأول، جاوب بصوت عالي!' : k > 0 ? 'ترتيبك ' + (k+1) : 'ننتظر…'; })()}</p></div>` : `<button class="buzz ${myT}" id="bzz">أعرفها 🔔</button>`) : ''}
+      ${bzList}`;
+    else if(g.ph === 'hw') body += `<h1 style="text-align:center;color:${HT[g.wt].c}">🏆 ${esc(tName(g, g.wt))} فاز بالجولة ${g.rd}</h1>${hexSVG(g, {win: winCells})}`;
+  }
+  if(g.ph === 'he'){
+    const rw = g.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r';
+    body = `<h1 style="text-align:center;color:${HT[w].c}">🏆 ${esc(tName(g, w))} فاز!</h1><p class="note" style="font-size:20px;font-weight:800">${+rw.b || 0} - ${+rw.r || 0}</p>${hScore(g)}
+      ${isHost ? '<button id="hag">لعبة جديدة</button>' : '<p class="note">الأدمن يقدر يبدأ لعبة جديدة</p>'}`;
+  }
+  app.innerHTML = `<div class="${fresh ? 'pop' : ''}">${hStrip(g)}${body}<div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
+  if(fresh && (g.ph === 'hw' || g.ph === 'he')) confetti(g.ph === 'he' ? 5000 : 2500);
+  app.querySelectorAll('[data-hc]').forEach(el => el.onclick = () => hPick(+el.dataset.hc));
+  app.querySelectorAll('[data-aw]').forEach(b => b.onclick = () => { const [t, i] = b.dataset.aw.split(':'); hAward(t, +i); });
+  const on = (id, f) => { const e = $('#' + id); if(e) e.onclick = f; };
+  on('hun', hUndo); on('hoq', hOtherQ); on('hca', hCancel); on('hnr', hNextRound);
+  on('hsc', () => { const e = $('#hscb'); e.style.display = e.style.display ? '' : 'none'; });
+  on('hag', () => { lastKey = ''; host.undo = null; setG({ph:'lobby', qi:-1}); });
+  on('bzz', () => { L.bz = g.gid + ':' + g.qn; R.presence({bz:{k: L.bz}}).catch(()=>{}); if(navigator.vibrate) navigator.vibrate(60); draw(); });
+  on('bk', leave);
+  bindTeamPick(); bindLinks();
+}
+
+// شاشة العرض (آيباد / تلفزيون) وشاشة النتائج
+function drawTV(g){
+  if(!g || g.mode !== 'huruf' || g.ph === 'lobby' || !['hb','hq','hw','he'].includes(g.ph)){
+    const key = 'tvw' + (g ? g.mode + JSON.stringify(g.tm || {}) : '');
+    if(lastKey === key) return; lastKey = key;
+    app.innerHTML = `<div class="pop" style="text-align:center">${VIEW === 'tv' ? '<h1>📺 شاشة الحروف</h1>' : '<h1>📊 شاشة النتائج</h1>'}
+      <p class="note">${g && g.mode === 'huruf' ? 'جاهزة، ننتظر الأدمن يبدأ…' : 'هذي الشاشة لنمط الحروف. خلّ الأدمن يختار نمط «🔤 الحروف».'}</p>
+      ${g && g.mode === 'huruf' ? `<div class="hstrip">${['b','r'].map(t => `<div class="hs ${t}"><b>${esc(tName(g, t))}</b><small>${HT[t].dir}</small><small>${esc(tMem(g, t).join('، '))}</small></div>`).join('<div></div>')}</div>` : ''}
+      <p class="note">اللاعبين يدخلون من جوالاتهم بالباركود (اختياري)</p><div class="qr" style="max-width:260px">${qrSVG(location.origin + location.pathname + '?r=' + code)}</div><div class="big">${esc(code)}</div></div>`;
+    return;
+  }
+  const bzN = Array.isArray(g.bz) ? g.bz.length : 0;
+  const key = 'tv' + VIEW + g.ph + g.gid + g.rd + g.ow + g.cell + g.qn + bzN + JSON.stringify(g.rw) + JSON.stringify(g.cn) + JSON.stringify(g.tm) + (L.tvSel === undefined ? '' : L.tvSel);
+  if(lastKey === key) return;
+  const fresh = !String(lastKey).startsWith('tv' + VIEW + g.ph + g.gid + g.rd);
+  lastKey = key;
+  const qq = hQ(g.q), turn = g.lw || 'b', winCells = g.ph === 'hw' && g.wt ? hWin(String(g.ow), g.wt) : null;
+  const first = bzN ? g.bz[0] : null;
+  let body = '';
+  if(VIEW === 'score'){
+    const st = g.ph === 'hb' ? `الدور على ${tName(g, turn)} يختار` : g.ph === 'hq' ? `سؤال حرف (${g.bd[g.cell]})` : g.ph === 'hw' ? `🏆 ${tName(g, g.wt)} فاز بالجولة ${g.rd}` : '🏁 انتهت اللعبة';
+    body = `<p class="note" style="font-size:20px;font-weight:800">${esc(st)}</p>${first ? `<p class="note">🔔 أول من ضغط: <b>${esc(first[1])}</b></p>` : ''}${hScore(g)}`;
+  } else {
+    const side = g.ph === 'hq' ? `<div class="tvq"><div class="hletter">${esc(g.bd[g.cell])}</div><div class="q">${qq ? esc(qq[0]) : ''}</div>${first ? `<div class="tvbz ${first[2]}">🔔 ${esc(first[1])}</div>` : ''}</div>`
+      : g.ph === 'hb' ? `<p class="tvt">الدور على <b style="color:${HT[turn].c}">${esc(tName(g, turn))}</b> يختار حرف${L.tvSel === undefined ? ' (تقدرون تضغطون عليه هنا)' : ''}</p>`
+      : g.ph === 'hw' ? `<h1 class="tvt" style="color:${HT[g.wt].c}">🏆 ${esc(tName(g, g.wt))} فاز بالجولة ${g.rd}!</h1>`
+      : (() => { const rw = g.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r'; return `<h1 class="tvt" style="color:${HT[w].c}">🏆 ${esc(tName(g, w))} فاز باللعبة! ${+rw.b || 0} - ${+rw.r || 0}</h1>`; })();
+    body = `<div class="tvg"><div>${side}</div><div>${hexSVG(g, {click: g.ph === 'hb', sel: g.ph === 'hq' ? g.cell : L.tvSel, win: winCells})}</div></div>`;
+  }
+  app.innerHTML = `<div class="${fresh ? 'pop' : ''}">${hStrip(g)}${body}</div>`;
+  if(fresh && (g.ph === 'hw' || g.ph === 'he')) confetti(g.ph === 'he' ? 6000 : 3000);
+  app.querySelectorAll('[data-hc]').forEach(el => el.onclick = () => { L.tvSel = +el.dataset.hc; R.presence({hp:{k: g.gid + ':' + g.rd, i: L.tvSel, t: Date.now()}}).catch(()=>{}); draw(); setTimeout(() => { L.tvSel = undefined; }, 2500); });
+}
+async function enterView(c){
+  document.body.classList.add('tvmode');
+  $('#codeTag').textContent = c + (VIEW === 'tv' ? ' · شاشة الحروف' : ' · النتائج');
+  app.innerHTML = '<p class="note">لحظة…</p>';
+  try {
+    const d = await (await fetch(DB + '/rooms/' + c + '.json')).json();
+    const alive = d && typeof d === 'object' && Object.values(d).some(p => p && Date.now() - (+p.s || 0) < 60000);
+    if(!alive){ app.innerHTML = `<div class="card pop" style="text-align:center"><h2>ما فيه غرفة شغالة بالكود ${esc(c)}</h2><p class="note">خلّ الأدمن يسوي الغرفة أول، بعدين حدّث الصفحة.</p><button id="rt">حدّث</button></div>`; $('#rt').onclick = () => location.reload(); return; }
+  } catch(e) { app.innerHTML = `<div class="card pop"><h2>تأكد من الإنترنت</h2><button id="rt">جرب مرة ثانية</button></div>`; $('#rt').onclick = () => location.reload(); return; }
+  const room = fbRoom(c); room.open(); R = room; code = c; isHost = false;
+  R.presence({n:'', spec: true, tv: VIEW, s: Date.now()}).catch(()=>{});
+  R.onPeers(() => draw()); draw();
+}
+
 setInterval(() => { if(R){ hostTick(); draw(); } }, 250);
-if(params.has('admin')) dashboard(); else home();
+if(params.has('admin')) dashboard(); else if(VIEW) enterView(urlCode); else home();
 }
 </script>
 </body>
