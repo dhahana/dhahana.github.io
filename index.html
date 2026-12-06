@@ -91,10 +91,26 @@ button:focus-visible,input:focus-visible{outline:3px solid #ff6b2c66;outline-off
 .buzz{min-height:150px;font-size:36px;border-radius:28px;margin-top:14px}.buzz.b{background:#2f6bff;box-shadow:0 6px 0 #1f4fd1}.buzz.r{background:#e5484d;box-shadow:0 6px 0 #b8343a}
 .chip.b{background:#e3ebff;color:#1f4fd1}.chip.r{background:#fde4e5;color:#b8343a}
 textarea{width:100%;font:500 17px Tajawal,sans-serif;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;resize:vertical;color:var(--ink);background:#fff;outline:none}
-body.tvmode main{max-width:1400px}body.tvmode .hex{max-height:calc(100vh - 190px)}@media(min-width:900px){.tvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center}}body.tvmode .hs b{font-size:24px}
+body.tvmode main{max-width:1600px}body.tvmode .hex{max-height:calc(100vh - 175px)}@media(min-width:900px){.tvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center}}body.tvmode .hs b{font-size:24px}
 .tvq{text-align:center}.tvq .q{font-size:clamp(22px,3.2vw,40px);text-align:center}.tvt{text-align:center;font-size:clamp(20px,2.6vw,34px);font-weight:800;margin:6px 0}
 .tvbz{display:inline-block;padding:6px 18px;border-radius:99px;color:#fff;font-size:24px;font-weight:800;background:var(--ink)}.tvbz.b{background:#2f6bff}.tvbz.r{background:#e5484d}
 .hla{margin:0 0 4px}
+.krt{padding:6px 10px}.krow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 4px;border-bottom:1.5px dashed var(--line)}.krow:last-child{border:0}
+.krow.true .kra b{color:var(--ok)}.kra b{display:block;font-size:18px}.kra small{color:var(--mut);font-weight:700}
+.krw{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:55%}.krw span{background:#f3ead9;border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px}.krow.true .krw span{background:#e6f8f0;color:var(--ok)}.krw em{color:var(--mut);font-size:13px}
+.stopg{display:block;width:auto;margin:18px auto 0;min-height:40px;padding:8px 18px;font-size:15px;background:#fff;color:var(--mut);border:2px solid var(--line);box-shadow:none}
+.tvg3{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3fr) minmax(150px,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.tvg3{grid-template-columns:1fr 1fr}.tvg3 .tvc{grid-column:1/-1;order:-1}}
+.tp{border-radius:22px;padding:14px;color:#fff;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.tp.b{background:#2f6bff}.tp.r{background:#e5484d}
+.tph b{display:block;font:800 24px/1.2 'Baloo Bhaijaan 2',Tajawal,sans-serif}.tph .dt{font-size:22px}
+.tpm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.tpm span{background:rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-weight:700}
+.tpq{width:100%;max-width:190px;margin:0;padding:8px}.tp small{opacity:.95}
+.tvtop{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-weight:800;color:var(--mut)}
+.tvtop .tvbz{font-size:clamp(22px,2.6vw,36px)}.tvbz small{font-size:.6em;opacity:.9}
+.pstat{border-radius:24px;padding:40px 16px;text-align:center;color:#fff;font:800 28px/1.3 'Baloo Bhaijaan 2',Tajawal,sans-serif;margin-top:14px}.pstat.b{background:#2f6bff}.pstat.r{background:#e5484d}
+.big2{min-height:84px;font-size:21px}
+.buzz{font-size:64px}
 .hero{text-align:center;margin:8px 0 6px}.hero h1{font-size:30px;margin:0}.hero p{color:var(--mut);margin:4px 0 0}
 .lbl{display:block;font-weight:800;margin:0 0 6px}
 details.more{margin-top:10px;color:var(--mut)}details.more summary{cursor:pointer;font-size:15px}
@@ -129,6 +145,7 @@ details.more{margin-top:10px;color:var(--mut)}details.more summary{cursor:pointe
 <main>
   <div class="top"><div class="logo">ذهانة</div><div class="tl"><div class="code" id="codeTag"></div><button class="jt" id="joinTop" style="display:none">🔑 ادخل بكود</button></div></div>
   <div id="app"><p class="note">جاري التحميل…</p></div>
+  <button id="stopG" class="stopg" style="display:none">⏹ إنهاء وتغيير النمط</button>
 </main>
 <script>
 {
@@ -139,6 +156,7 @@ const BRAND = 'ذهانة';
 const BANK = [["ما أسرع حيوان بري؟", ["الفهد", "فهد"]], ["كم ضلعًا للشكل السداسي؟", ["6", "سته", "ستة"]], ["كم يومًا في السنة الكبيسة؟", ["366"]], ["ما العنصر الكيميائي الذي رمزه O؟", ["الأكسجين", "الاكسجين", "اكسجين", "أكسجين"]], ["كم ثانية في الساعة الواحدة؟", ["3600"]], ["كم قلبًا للأخطبوط؟", ["3", "ثلاثه", "ثلاثة"]], ["كم عدد عظام جسم الإنسان البالغ؟", ["206"]], ["ما الحيوان الملقب بسفينة الصحراء؟", ["الجمل", "جمل", "البعير", "الناقة"]], ["ما أكبر عضو في جسم الإنسان؟", ["الجلد", "جلد"]], ["ما الغاز الذي تمتصه النباتات لصنع غذائها؟", ["ثاني أكسيد الكربون", "ثاني اكسيد الكربون", "co2"]], ["كم عدد ألوان قوس قزح؟", ["7", "سبعه", "سبعة"]], ["ما أكبر حيوان ثديي في العالم؟", ["الحوت الأزرق", "الحوت الازرق", "الحوت"]], ["كم عدد أسنان الإنسان البالغ مع ضروس العقل؟", ["32"]], ["كم عدد حروف اللغة العربية؟", ["28"]], ["ما المادة التي تعطي النبات لونه الأخضر؟", ["الكلوروفيل", "اليخضور", "كلوروفيل"]], ["كم دقيقة في اليوم الواحد؟", ["1440"]], ["ما الصيغة الكيميائية للماء؟", ["H2O"]], ["عند كم درجة مئوية يغلي الماء عند مستوى سطح البحر؟", ["100", "مية", "مئة"]], ["عند كم درجة مئوية يتجمد الماء؟", ["0", "صفر"]], ["ما أصلب مادة طبيعية معروفة؟", ["الألماس", "الالماس", "ألماس", "الماس"]], ["كم رِجلًا للعنكبوت؟", ["8", "ثمان", "ثمانية", "ثمانيه"]], ["كم رِجلًا للحشرة؟", ["6", "ست", "ستة", "سته"]], ["ما الحيوان الملقب بملك الغابة؟", ["الأسد", "الاسد", "أسد"]], ["ما أطول حيوان في العالم؟", ["الزرافة", "الزرافه", "زرافة"]], ["كم ساعة في الأسبوع؟", ["168"]], ["ما العضو الذي يضخ الدم في جسم الإنسان؟", ["القلب", "قلب"]], ["ما الطائر الذي لا يطير ويعيش في القطب الجنوبي؟", ["البطريق", "بطريق"]], ["ما المعدن الذي رمزه Fe؟", ["الحديد", "حديد"]], ["ما المعدن الذي رمزه Au؟", ["الذهب", "ذهب"]], ["كم لاعبًا لكل فريق داخل ملعب كرة السلة؟", ["5", "خمسة", "خمسه"]], ["كم درجة مجموع زوايا المثلث؟", ["180"]], ["كم ناتج 12 × 12؟", ["144"]], ["ما الجذر التربيعي للعدد 81؟", ["9", "تسعة", "تسعه"]], ["كم سنتيمترًا في المتر؟", ["100", "مية", "مئة"]], ["كم جرامًا في الكيلوجرام؟", ["1000", "ألف", "الف"]], ["ما الحشرة التي تصنع العسل؟", ["النحل", "النحلة", "نحل", "نحلة"]], ["ما أسرع طائر في العالم عند الانقضاض؟", ["الشاهين", "الصقر الجوال", "شاهين"]], ["ما اسم صغير الحصان؟", ["المهر", "مهر"]], ["ما اسم صغير الأسد؟", ["الشبل", "شبل"]], ["ما اسم بيت النحل؟", ["الخلية", "خلية", "الخليه"]], ["كم عدد الكروموسومات في خلية الإنسان؟", ["46"]], ["ما اللون الناتج من خلط الأزرق مع الأصفر؟", ["الأخضر", "الاخضر", "أخضر"]], ["ما الفيتامين الذي يصنعه الجسم عند التعرض للشمس؟", ["د", "فيتامين د", "D", "فيتامين دال"]], ["ما أطول عظمة في جسم الإنسان؟", ["عظمة الفخذ", "الفخذ", "عظم الفخذ"]], ["ما أصغر عظمة في جسم الإنسان؟", ["الركاب", "عظمة الركاب"]], ["كم عدد فصول السنة؟", ["4", "أربعة", "اربعه"]]];
 const CATS = {
  misc:{t:'متنوع', d:'ثقافة عامة', q:BANK},
+ amth:{t:'أمثال', d:'كمّل المثل بكلمة', q:[["كمّل المثل: «الصديق وقت …»", ["الضيق", "ضيق"], ["الفرح", "الحاجة", "السعة"]], ["كمّل المثل: «من جدّ …»", ["وجد"], ["نجح", "فاز", "سهر"]], ["كمّل المثل: «من زرع …»", ["حصد"], ["أكل", "ربح", "سقى"]], ["كمّل المثل: «اللي ما يعرف الصقر …»", ["يشويه"], ["يبيعه", "يطيّره", "يطلقه"]], ["كمّل المثل: «القرد في عين أمه …»", ["غزال"], ["جميل", "أسد", "ملك"]], ["كمّل المثل: «الباب اللي يجيك منه الريح … واستريح»", ["سدّه", "سده"], ["افتحه", "اتركه", "كسّره"]], ["كمّل المثل: «اللي فات …»", ["مات"], ["راح", "ضاع", "نسي"]], ["كمّل المثل: «كل تأخيرة فيها …»", ["خيرة"], ["حكمة", "رحمة", "بركة"]], ["كمّل المثل: «يا غريب كن …»", ["أديب"], ["قريب", "لطيف", "حبيب"]], ["كمّل المثل: «العين ما تعلى على …»", ["الحاجب", "حاجب"], ["الخشم", "الجبين", "الراس"]], ["كمّل المثل: «الجار قبل …»", ["الدار", "دار"], ["الدرب", "الأهل", "المال"]], ["كمّل المثل: «الرفيق قبل …»", ["الطريق", "طريق"], ["السفر", "الزاد", "الرحلة"]], ["كمّل المثل: «على قد لحافك مدّ …»", ["رجولك"], ["يدينك", "راسك", "فراشك"]], ["كمّل المثل: «اللي يبي الدح ما يقول …»", ["أح"], ["آه", "لا", "بس"]], ["كمّل المثل: «الطيور على أشكالها …»", ["تقع"], ["تطير", "تعيش", "تأكل"]], ["كمّل المثل: «درهم وقاية خير من قنطار …»", ["علاج"], ["ذهب", "مال", "ندم"]], ["كمّل المثل: «لا تؤجل عمل اليوم إلى …»", ["الغد", "غد"], ["الليل", "الأسبوع", "العصر"]], ["كمّل المثل: «في التأني السلامة وفي العجلة …»", ["الندامة", "ندامة"], ["الخسارة", "الهلاك", "الفشل"]], ["كمّل المثل: «إذا كان الكلام من فضة فالسكوت من …»", ["ذهب"], ["ألماس", "حديد", "لؤلؤ"]], ["كمّل المثل: «رُبّ أخ لك لم تلده …»", ["أمك"], ["الأيام", "الدنيا", "جدتك"]], ["كمّل المثل: «اتّقِ شر من أحسنت …»", ["إليه"], ["عليه", "له", "معه"]], ["كمّل المثل: «الوقت كالسيف إن لم تقطعه …»", ["قطعك"], ["ذبحك", "سبقك", "هزمك"]], ["كمّل المثل: «عصفور في اليد ولا عشرة على …»", ["الشجرة", "شجرة"], ["السطح", "الغصن", "الجدار"]], ["كمّل المثل: «اللي استحوا …»", ["ماتوا"], ["راحوا", "سكتوا", "ناموا"]], ["كمّل المثل: «يوم لك ويوم …»", ["عليك"], ["لغيرك", "لهم", "معك"]], ["كمّل المثل: «الحركة …»", ["بركة"], ["حياة", "صحة", "رزق"]], ["كمّل المثل: «كل إناء بما فيه …»", ["ينضح"], ["يفيض", "يمتلئ", "يقطر"]], ["كمّل المثل: «من شبّ على شيء … عليه»", ["شاب"], ["مات", "عاش", "كبر"]], ["كمّل المثل: «اللي ما يطول العنب يقول …»", ["حامض"], ["مر", "خايس", "ما أبيه"]], ["كمّل المثل: «ما حكّ جلدك مثل …»", ["ظفرك"], ["يدك", "أخوك", "صديقك"]], ["كمّل المثل: «خذ الحكمة من أفواه …»", ["المجانين", "مجانين"], ["الكبار", "الحكماء", "العلماء"]], ["كمّل المثل: «لكل جواد …»", ["كبوة"], ["سباق", "فارس", "ميدان"]], ["كمّل المثل: «أهل مكة أدرى ب…»", ["شعابها"], ["جبالها", "طرقها", "أسواقها"]], ["كمّل المثل: «الشق أكبر من …»", ["الرقعة", "رقعة"], ["الثوب", "الخياط", "الجرح"]], ["كمّل المثل: «جا يكحّلها …»", ["عماها"], ["كسرها", "جرحها", "خرّبها"]], ["كمّل المثل: «المال السايب يعلّم …»", ["السرقة", "سرقة"], ["الطمع", "الكسل", "التبذير"]], ["كمّل المثل: «ابن الوز …»", ["عوّام", "عوام"], ["طيّار", "جميل", "شاطر"]], ["كمّل المثل: «اسأل مجرّب ولا تسأل …»", ["حكيم"], ["طبيب", "عالم", "شيخ"]], ["كمّل المثل: «اللي في القدر يطلّعه …»", ["الملاس", "ملاس"], ["الغطا", "الماي", "الطباخ"]], ["كمّل المثل: «لسانك حصانك إن صنته …»", ["صانك"], ["حماك", "رفعك", "نفعك"]], ["كمّل المثل: «القناعة كنز لا …»", ["يفنى"], ["يضيع", "يُسرق", "يصدأ"]], ["كمّل المثل: «ما طار طير وارتفع إلا كما طار …»", ["وقع"], ["رجع", "نزل", "هبط"]], ["كمّل المثل: «اللي ما له أول ما له …»", ["تالي"], ["ثاني", "آخر", "باقي"]], ["كمّل المثل: «الضيف في حكم …»", ["المعزّب", "المعزب", "معزّب"], ["الكريم", "الله", "الجيران"]], ["كمّل المثل: «ما كل بيضاء …»", ["شحمة"], ["لؤلؤة", "ذهبة", "بيضة"]]]},
  jah:{t:'الجاهلية', d:'شعراء وأيام العرب', q:[
   ["من صاحب المعلقة التي مطلعها «قفا نبكِ من ذكرى حبيبٍ ومنزلِ»؟",["امرؤ القيس","امرئ القيس","امرء القيس"]],
   ["من الشاعر الجاهلي الملقب بالملك الضليل؟",["امرؤ القيس","امرئ القيس","امرء القيس"]],
@@ -426,7 +444,7 @@ const HQ = {
 };
 const HQ_LETTERS = Object.keys(HQ);
 
-const CAT_KEYS = ['misc','sa','geo','hist','isl','jah','foot','space','weird','riddle','all'];
+const CAT_KEYS = ['misc','sa','geo','hist','isl','jah','foot','space','weird','riddle','amth','all'];
 const realCats = CAT_KEYS.filter(k => CATS[k]);
 const catTitle = k => k === 'all' ? 'الكل' : (CATS[k] ? CATS[k].t : '');
 const catsTitle = a => (Array.isArray(a) ? a : [a]).filter(k => CATS[k]).map(k => CATS[k].t).join('، ');
@@ -434,7 +452,7 @@ const getQ = q => (Array.isArray(q) && CATS[q[0]] && CATS[q[0]].q[q[1]]) || null
 const MODES = {
   type:{t:'✍️ كتابة', d:'الكل يكتب الجواب، والأسرع ياخذ نقاط أكثر'},
   mix:{t:'⚡ مباشر', d:'وقت قصير وأربع خيارات للكل، والأسرع ياخذ نقاط أكثر'},
-  kalak:{t:'🎭 كلك', d:'بالدور: كل واحد يختار فئة، الكل يكتب جواب غلط يقنع فيه، وبعدين تختارون الصح'},
+  kalak:{t:'🎭 كلك', d:'بالدور: كل واحد يختار فئة، الكل يكتب جواب غلط يقنع فيه، وبعدين تختارون الصح. الصح بنقطتين، وكل واحد ينخدع بكذبتك لك نقطة'},
   huruf:{t:'🔤 الحروف', d:'فريقين على لوحة حروف بشاشة آيباد أو تلفزيون: الأزرق يوصل من فوق لتحت والأحمر من اليمين لليسار'}
 };
 const TIMES = {type:[10,15,20,30], mix:[5,8,10,15], kalak:[20,30,45], huruf:[15,15]};
@@ -1768,11 +1786,114 @@ const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 const ptsFor = (ms, tl) => Math.max(200, Math.round(1000 - 800 * Math.min(ms, tl*1000) / (tl*1000)));
 
 // ---------- خيارات جاهزة ----------
+// ---------- مجموعات للخيارات: الخيارات الغلط تكون من نفس نوع الجواب ----------
+const POOLS = [
+ 'الفهد،الجمل،الأسد،الزرافة،البطريق،النعامة،الدلفين،الحوت الأزرق،الكوالا،الخفاش،الحرباء،الكسلان،الفيل،الجمبري،النمر،الذئب،الثعلب،الغزال،الحصان،الدب القطبي،الكنغر،التمساح،الأخطبوط،القرد،السنجاب،البومة',
+ 'النحل،النمل،الفراشة،الجراد،البعوض،الذباب،الطنان،الخنفساء',
+ 'الشاهين،الصقر،النسر،العقاب،البومة،الحمام،الهدهد',
+ 'المهر،الشبل،الحوار،الجرو،العجل،الحمل،الجحش،الخشف،الهريرة',
+ 'الصهيل،الزئير،العواء،الخوار،النهيق،الثغاء،النباح،المواء،الرغاء',
+ 'الجلد،القلب،الكلية،الكبد،الرئة،المعدة،الدماغ،الطحال،البنكرياس',
+ 'عظمة الفخذ،الركاب،عظمة الساق،الجمجمة،عظمة العضد،الترقوة،المطرقة،السندان',
+ 'الأكسجين،ثاني أكسيد الكربون،الهيدروجين،النيتروجين،الهيليوم،الميثان،الأوزون',
+ 'الحديد،الذهب،الفضة،النحاس،الألمنيوم،الرصاص،الزئبق،البلاتين',
+ 'الألماس،الياقوت،الزمرد،الكوارتز،الجرانيت،الفيروز',
+ 'الكلوروفيل،الهيموجلوبين،الميلانين،الكيراتين،الأنسولين',
+ 'H2O،CO2،NaCl،O2،H2O2،CH4',
+ 'الأخضر،البرتقالي،البنفسجي،البني،الرمادي،الوردي',
+ 'د،أ،ج،ك،ب12،هـ',
+ 'الترمومتر،الباروميتر،الميكروسكوب،البوصلة،التلسكوب،الأميتر',
+ 'الخلية،العش،العرين،الجحر،الوكر،الإسطبل',
+ 'امرؤ القيس،عنترة،زهير،النابغة،الخنساء،طرفة،عمرو بن كلثوم،لبيد،الحارث بن حلزة،عروة بن الورد،الشنفرى،المهلهل،الأعشى،تأبط شرا،حاتم الطائي',
+ 'ذبيان،تغلب،عبس،طيء،قريش،بكر،هوازن،ثقيف،خزاعة،كندة',
+ 'عكاظ،ذو المجاز،مجنة،دومة الجندل،هجر',
+ 'أبرهة،جساس،النعمان بن المنذر،أكثم بن صيفي،عبد المطلب،شداد،حجر،كليب،قس بن ساعدة،هاشم',
+ 'تماضر،هند،عبلة،ليلى،فاطمة،سعاد',
+ 'هبل،اللات،العزى،مناة،ود،سواع',
+ 'الشام،الحيرة،اليمن،الحبشة،العراق،فارس',
+ 'دار الندوة،دار الأرقم،سقيفة بني ساعدة،شعب أبي طالب',
+ 'عام الفيل،عام الحزن،عام الوفود،عام الرمادة',
+ 'ذي قار،داحس والغبراء،البسوس،بعاث،الفجار',
+ 'الصعاليك،الفرسان،الكهان،الأحناف',
+ 'خيل،إبل،سيوف،غنم',
+ 'ذو القعدة،رمضان،محرم،شعبان،رجب،صفر،ذو الحجة،شوال،ربيع الأول،جمادى الأولى',
+ 'فبراير،يناير،مارس،أبريل،سبتمبر،ديسمبر',
+ 'الأرجنتين،قطر،الأوروغواي،إنجلترا،السعودية,فرنسا،ألمانيا،إسبانيا،المكسيك،إيطاليا،البرازيل،جنوب أفريقيا،روسيا،مصر،الصين،الجزائر،اليابان،كندا،الهند،تركيا،البرتغال',
+ 'الهلال،الاتحاد،النصر،الأهلي،التعاون،الرائد،الشباب،الاتفاق،الفتح،الفيصلي',
+ 'ريال مدريد،مانشستر يونايتد،برشلونة،يوفنتوس،بايرن ميونخ،ليفربول،تشيلسي،ميلان،باريس سان جيرمان',
+ 'سعيد العويران،سالم الدوسري،ماجد عبدالله،سامي الجابر،ياسر القحطاني،محمد الدعيع،نواف العابد',
+ 'ميسي،كلوزه،بيليه،رونالدو،مارادونا،زيدان،رونالدينيو,مبابي',
+ 'رينارد،مانشيني،بيتزي،كوزمين،فان مارفيك',
+ 'كامب نو،سانتياغو برنابيو،أولد ترافورد،أنفيلد،سان سيرو',
+ 'الكرة الذهبية،الحذاء الذهبي،القفاز الذهبي،جائزة الأفضل',
+ 'دوري أبطال آسيا،دوري أبطال أوروبا،كأس الخليج،كأس آسيا،كأس الملك',
+ 'عطارد،المشتري،المريخ،زحل،الزهرة،نبتون،أورانوس،الأرض،بلوتو',
+ 'غانيميد،تيتان،أوروبا،آيو،كاليستو،فوبوس',
+ 'يوري غاغارين،نيل آرمسترونغ،سلطان بن سلمان،ريانة برناوي،علي القرني،باز ألدرين',
+ 'درب التبانة،أندروميدا،سحابة ماجلان،المثلث',
+ 'هابل،جيمس ويب،كيبلر،سبيتزر',
+ 'سبوتنيك،أبولو،الأمل،فوياجر،محطة الفضاء الدولية،مير،أرتميس',
+ 'ناسا،سبيس إكس،روسكوزموس،بلو أوريجن،إيسا',
+ 'الكسوف،الخسوف،الثقب الأسود،النجم القطبي،حزام الكويكبات،البقعة الحمراء،المذنب،الشفق القطبي،السنة الضوئية',
+ 'لايكا،بيلكا،هام،فيليسيت',
+ 'الشمس،القمر,سهيل،الشعرى',
+ 'أوليمبوس،إيفرست،كليمنجارو،طويق،الألب',
+ 'البقرة،الكوثر،الإخلاص،التوبة،يونس،العلق،الفاتحة،النمل،مريم,الكهف،يس،الملك،النور',
+ 'أبو بكر،عمر،عثمان،علي،خالد بن الوليد،بلال،عبدالله،معاوية،أبو عبيدة',
+ 'خديجة،آمنة،حليمة السعدية،عائشة،فاطمة،أم أيمن',
+ 'إبراهيم،موسى،نوح،سليمان،عيسى،يوسف،هود،صالح،داود',
+ 'جبريل،ميكائيل،إسرافيل،مالك',
+ 'بدر،الخندق،أحد،القادسية،اليرموك،حطين،تبوك،خيبر,مؤتة',
+ 'قباء،المسجد الحرام،المسجد النبوي،المسجد الأقصى',
+ 'حراء،ثور،أحد،عرفات',
+ 'آية الدين،آية الكرسي،آية النور،آية السيف',
+ 'ليلة القدر،ليلة النصف من شعبان،ليلة الإسراء،يوم عرفة',
+ 'الحج،الصلاة،الزكاة،الصوم،العمرة',
+ 'القصواء،البراق،الدلدل،العضباء',
+ 'طوكيو،كانبرا،أوتاوا،أنقرة،برازيليا،مدريد،سيول،روما،برلين،باريس،موسكو،بكين،نيودلهي،الرباط،الخرطوم،بغداد،عمان،مسقط،صنعاء،المنامة،الدوحة،أبوظبي،طرابلس،إسلام آباد،بوينس آيرس،الفاتيكان،القاهرة،دمشق،بيروت،الجزائر،نواكشوط،مقديشو,لندن،كوالالمبور،طهران،واشنطن،سيدني،إسطنبول',
+ 'آسيا،أفريقيا،أوروبا،أستراليا،أمريكا الجنوبية',
+ 'النيل،الفولغا،الأمازون،الفرات،الدانوب،المسيسيبي',
+ 'الهادئ،الأطلسي،الهندي،المتجمد الشمالي',
+ 'البحر الميت،البحر الأحمر،البحر المتوسط،بحر العرب،بحر قزوين',
+ 'الين،اليورو،الدينار،الدرهم،الريال،الدولار،الروبية،الجنيه',
+ 'الصحراء الكبرى،الربع الخالي،النفود،الدهناء،صحراء أتاكاما',
+ 'دبي،الشارقة،أبوظبي,عجمان،رأس الخيمة',
+ 'بريدة،جدة،الدمام،الطائف،مكة،المدينة،المدينة المنورة،الرياض،الأحساء،نيوم،عنيزة،أبها،تبوك،حائل',
+ 'القصيم،عسير،الشرقية،الجوف،نجران،جازان،الحدود الشمالية،الباحة',
+ 'وادي الرمة،وادي حنيفة،وادي الدواسر،وادي بيشة،وادي فاطمة،وادي السرحان،وادي العقيق',
+ 'جامعة القصيم،جامعة الملك سعود،جامعة الملك عبدالعزيز،جامعة الإمام،جامعة الملك فهد للبترول والمعادن،جامعة أم القرى',
+ 'الحجر،الطريف،العلا،قصر المصمك،الدرعية،جبل طويق',
+ 'جسر الملك فهد،مطار الملك خالد،برج المملكة،برج خليفة،قطار الحرمين',
+ 'الملك عبدالعزيز،الملك فهد،الملك فيصل،الملك سعود،الملك خالد',
+ 'أرامكو،سابك،معادن،الاتصالات السعودية',
+ 'الكبسة،القهوة،الجريش،المرقوق،القرصان،المندي',
+ 'النخلة،الزيتون،السدر،الطلح،الأثل',
+ 'رؤية 2030،موسم الرياض،برنامج جودة الحياة،موسم الدرعية',
+ 'محمد الفاتح،صلاح الدين،طارق بن زياد,أبو جعفر المنصور،هارون الرشيد،عبد الرحمن الداخل،قطز،عمر المختار',
+ 'ابن سينا،الخوارزمي،ابن بطوطة،ابن خلدون،ابن الهيثم،الإدريسي،جابر بن حيان،الرازي',
+ 'غرناطة،قرطبة،إشبيلية،طليطلة',
+ 'إسطنبول،القسطنطينية،بغداد،دمشق،القاهرة',
+ 'تيتانيك،ماي فلاور،الكوين ماري',
+ 'رايت،إديسون،بيل،تسلا',
+ 'جورج واشنطن،أبراهام لينكولن،توماس جيفرسون،جون آدامز',
+ 'الفراعنة،السومريون،الفينيقيون،الرومان،البابليون',
+ 'الحفرة،المشط،السحاب،القلم،الإبرة،الزجاجة،البيضة،الجرس،الحذاء،الكرسي،السمسم،البالون،السور،النهر،نجم،الظل،الساعة،المفتاح،الشمعة،الإسفنج،العمر،الصدى',
+ 'اللام،القاف،الميم،النون،العين,الواو',
+ 'الفراولة،التفاح،الموز،العنب,البطيخ'
+].map(s => s.split(/[،,]/).map(x => x.trim()).filter(Boolean));
+
 function makeChoices(ref){
   const q = getQ(ref); if(!q) return null;
   const correct = q[1][0], nc = norm(correct), out = [correct];
-  const add = t => { const nt = norm(t); if(t && nt && !out.some(o => norm(o) === nt) && !match(t, q[1]) && out.length < 4) out.push(t); };
+  const close = (a, b) => a === b || (a.length > 2 && b.length > 2 && (a.includes(b) || b.includes(a)));
+  const nq = norm(q[0]);
+  const add = t => { const nt = norm(t); if(t && nt && !(nt.length > 2 && nq.includes(nt)) && !out.some(o => close(norm(o), nt)) && !match(t, q[1]) && out.length < 4) out.push(t); };
   if(Array.isArray(q[2])) shuffle(q[2].slice()).forEach(add);
+  const pool = POOLS.find(p => p.some(x => norm(x) === nc));
+  if(pool) shuffle(pool.slice()).forEach(add);
+  const fw = correct.split(/\s+/)[0];
+  if(out.length < 4 && correct.includes(' ') && /^(وادي|جامعة|البحر|بحر|جبل|نهر|مسجد|سورة|غزوة|معركة|الملك|جزيرة|برج|مطار|آية|ليلة)$/.test(fw))
+    shuffle([].concat(...realCats.map(k => CATS[k].q)).map(x => x[1][0]).filter(a => a.startsWith(fw + ' '))).forEach(add);
   if(/^\d+$/.test(nc)){
     const n = +nc, big = n >= 1000, step = big ? 1 : Math.max(1, Math.round(n * 0.15));
     const cands = shuffle(Array.from({length:12}, (_,i) => (i % 2 ? 1 : -1) * (Math.floor(i/2) + 1) * (big ? Math.ceil(Math.random()*6) : step)));
@@ -1937,13 +2058,13 @@ function scoreKalak(){
     const v = p.presence.vt; if(!v || v.gid !== G.gid || v.qi !== G.qi) continue;
     const i = +v.i, o = G.opts[i]; if(!o || o[1].includes(p.peer)) continue;
     kres[p.peer][0] = i;
-    if(i === G.ci) bump(p.peer, 1000);
-    else o[1].forEach(w => { bump(w, 500); kres[w][2] += 1; });
+    if(i === G.ci) bump(p.peer, 2);
+    else o[1].forEach(w => { bump(w, 1); kres[w][2] += 1; });
   }
   rT0 = Date.now();
   setG({ph:'kr', sc, kres, hold:false, rn:0});
 }
-const REVEAL = g => g && g.mode === 'kalak' ? Math.max(12, Math.round((Array.isArray(g.opts) ? g.opts.length : 3) * 1.3 + 7)) : 7;
+const REVEAL = g => 7;
 const nxTag = g => g.gid + ':' + g.qi;
 function waitHTML(mineTxt){ return `<div class="card wait">${mineTxt || ''}<div id="wb"></div></div>`; }
 function fillWait(ps, done){
@@ -1960,7 +2081,7 @@ function paintNx(g){
 }
 function hostTick(){
   if(!isHost || !G) return;
-  if(G.mode === 'huruf'){ if(['hb','hq'].includes(G.ph)) hTick(Date.now()); return; }
+  if(G.mode === 'huruf'){ if(['hb','hq'].includes(G.ph)) hTick(); return; }
   const ps = players(), now = Date.now(), cur = (k) => p => { const a = p.presence[k]; return a && a.gid === G.gid && a.qi === G.qi; };
   if(G.ph === 'q'){
     if((ps.length && ps.every(cur('a'))) || now - hostT0 > G.tl*1000 + 1500) score();
@@ -1995,14 +2116,15 @@ function home(){
   lastKey = 'home'; $('#codeTag').textContent = '';
   const jt = $('#joinTop'); jt.style.display = urlCode ? 'none' : '';
   app.innerHTML = `<div class="pop">
-    <div class="card" id="joinBox" style="display:${urlCode ? '' : 'none'}"><b>${urlCode ? 'عندك دعوة لغرفة 🎉' : 'ادخل غرفة صاحبك'}</b>
+    <div class="card" id="joinBox" style="display:${urlCode && !urlTeam ? '' : 'none'}"><b>${urlCode ? 'عندك دعوة لغرفة 🎉' : 'ادخل غرفة صاحبك'}</b>
       <input id="cd" class="cd" maxlength="8" placeholder="كود الغرفة" autocomplete="off" autocapitalize="characters">
       ${urlCode ? '' : '<div class="row"><button id="jn">ادخل</button></div><p class="err" id="er"></p>'}</div>
     ${urlCode ? '' : '<div class="hero"><h1>تحدّوا بعض بالأسئلة</h1><p>سوّ غرفة، وربعك يدخلون من جوالاتهم</p></div>'}
+    ${urlTeam ? `<div class="pstat ${urlTeam}" style="padding:18px;margin:0 0 6px">تدخل مع ${HT[urlTeam].n}</div>` : ''}
     <div class="card">
       <label class="lbl" for="nm">اسمك</label>
       <input id="nm" maxlength="20" placeholder="يطلع للكل" autocomplete="off">
-      <div class="seg" style="margin-top:10px"><button data-gd="m">👦 ذكر</button><button data-gd="f">👧 أنثى</button></div>
+      ${urlTeam ? '' : '<div class="seg" style="margin-top:10px"><button data-gd="m">👦 ذكر</button><button data-gd="f">👧 أنثى</button></div>'}
     </div>
     ${urlCode ? `<button id="jn">ادخل الغرفة ${esc(urlCode)}</button><p class="err" id="er"></p>
       <details class="more"><summary>أو سوّ غرفة جديدة</summary><input id="mycd" class="cd" maxlength="8" placeholder="كود خاص (اختياري)" autocomplete="off" autocapitalize="characters" style="margin-top:8px"><div class="row"><button id="mk" class="teal">سوّ غرفة</button></div><p class="err" id="er2"></p></details>`
@@ -2026,6 +2148,7 @@ async function enter(asHost){
   const nm = $('#nm').value.trim().slice(0,20), er = $(asHost ? '#er2' : '#er') || {set textContent(v){}};
   ['#er','#er2'].forEach(x => { const e = $(x); if(e) e.textContent = ''; });
   if(!nm){ er.textContent = 'اكتب اسمك أول'; $('#nm').focus(); return; }
+  if(!P.gd && urlTeam && !asHost) P.gd = 'm';
   if(!P.gd){ er.textContent = 'اختر: ذكر أو أنثى'; return; }
   P.n = nm; try { localStorage.setItem('qname', nm); localStorage.setItem('qgd', P.gd); } catch(e) {}
   let c = ((asHost ? $('#mycd') : $('#cd')) || {value:''}).value.trim().toUpperCase();
@@ -2042,7 +2165,8 @@ async function enter(asHost){
   const room = fbRoom(c); room.open();
   R = room; code = c; isHost = asHost; $('#joinTop').style.display = 'none';
   $('#codeTag').textContent = code + (asHost ? ' · أدمن' : '');
-  const base = {n: P.n, gd: P.gd, st: P.st, s: Date.now()};
+  const base = {n: P.n, gd: P.gd, s: Date.now()};
+  if(!asHost && urlTeam) base.tm = urlTeam;
   if(asHost){ G = {ph:'lobby', qi:-1, gid:'', sc:{}, cats:S.cats.slice(), mode:S.mode, tl:S.tl}; base.g = G; }
   R.presence(base).catch(()=>{});
   R.onPeers(() => draw());
@@ -2073,6 +2197,8 @@ const rankList = g => Object.entries(g.sc || {}).filter(([,v]) => Array.isArray(
 function draw(){
   if(!R) return;
   const g = hostState(), mine = me();
+  const sb = $('#stopG');
+  if(sb){ const show = !VIEW && isHost && g && !['lobby','end','he'].includes(g.ph); sb.style.display = show ? '' : 'none'; }
   if(VIEW) return drawTV(g);
   if(g && g.mode === 'huruf' && g.ph === 'lobby') return drawHLobby(g, mine);
   if(g && ['hb','hq','hw','he'].includes(g.ph)) return drawH(g, mine);
@@ -2289,14 +2415,11 @@ function drawKR(g, mine){
   if(lastKey !== rk){ lastKey = rk;
     const kres = g.kres || {};
     const pickers = i => Object.entries(kres).filter(([,v]) => v[0] === i).map(([p]) => nameOf(p) || (g.sc[p] && g.sc[p][0]) || '');
-    const order = g.opts.map((o,i) => [o,i]).sort((a,b) => (a[1] === g.ci) - (b[1] === g.ci));
+    const order = g.opts.map((o,i) => [o,i]).sort((a,b) => (b[1] === g.ci) - (a[1] === g.ci));
     const nmOf = p => nameOf(p) || (g.sc[p] && g.sc[p][0]) || '؟';
-    const step = 1.3;
-    const optsHtml = order.map(([o,i], k) => { const who = pickers(i), ok = i === g.ci;
-      const head = ok ? '✅ الجواب الصحيح' : (o[1].length ? '🎭 كذبة ' + o[1].map(nmOf).join(' و') : '🤖 كذبة من اللعبة');
-      const foot = ok ? (who.length ? 'عرفوه: ' + who.join('، ') : 'ما أحد عرفه 😅') : (who.length ? 'انخدع فيها: ' + who.join('، ') + (o[1].length ? ` (+${500*who.length} لـ${o[1].map(nmOf).join(' و')})` : '') : 'ما أحد انخدع فيها');
-      return `<div class="kopt stg ${ok ? 'true' : ''}" style="animation-delay:${(k*step).toFixed(1)}s"><h4>${esc(head)}</h4><b>${esc(o[0])}</b><div>${esc(foot)}</div></div>`; }).join('');
-    const rankDelay = (order.length * step).toFixed(1);
+    const optsHtml = `<div class="card krt">${order.map(([o,i]) => { const who = pickers(i), ok = i === g.ci;
+      const tag = ok ? '✅ الصحيح' : (o[1].length ? '🎭 كذبة ' + o[1].map(nmOf).join(' و') : '🤖 كذبة اللعبة');
+      return `<div class="krow ${ok ? 'true' : ''}"><div class="kra"><b>${esc(o[0])}</b><small>${esc(tag)}</small></div><div class="krw">${who.length ? who.map(n => `<span>${esc(n)}</span>`).join('') : '<em>ما أحد</em>'}</div></div>`; }).join('')}</div>`;
     const rows = rankList(g).map(([peer,[nm,tot,gd]], i) => {
       const r = kres[peer] || [-1, 0, 0];
       const kind = r[2] > 0 ? 'fool' : r[0] === g.ci ? 'right' : r[0] >= 0 ? 'fooled' : 'none';
@@ -2307,7 +2430,7 @@ function drawKR(g, mine){
       <div class="qnum"><span>الدور ${g.qi+1} من ${g.n}</span><span>${esc(catTitle(g.q[0]))}</span></div>
       <div class="q" style="font-size:24px">${esc(qq[0])}</div>
       ${optsHtml}
-      <div class="card stg" style="animation-delay:${rankDelay}s"><b>الترتيب</b><ul class="rl">${rows}</ul></div>
+      <div class="card"><b>الترتيب</b><ul class="rl">${rows}</ul></div>
       <div class="reveal" id="rc"></div>
       ${nxBtn()}<p class="note" id="nxc" style="margin:4px 0 0"></p>
       ${holdRow(g)}
@@ -2328,7 +2451,7 @@ function drawEnd(g, mine){
     <div class="reveal" id="rv">…</div>
     <div class="stage">${col(1)}${col(0)}${col(2)}</div>
     <div class="card" id="all" style="display:none"><ul class="rl">${rl.map(([peer,[nm,tot]], i) => `<li><span class="rk">${i+1}</span><span class="nm">${esc(nm)}${peer===mine.peer?'<span class="y">أنت</span>':''}</span><span class="tot">${+tot||0}</span></li>`).join('')}</ul></div>
-    <div id="after" style="display:none">${isHost ? '<button id="ag">جولة جديدة</button>' : '<p class="note">الأدمن يقدر يبدأ جولة جديدة</p>'}
+    <div id="after" style="display:none">${isHost ? '<button id="ag">لعبة جديدة / غيّر النمط</button>' : '<p class="note">الأدمن يقدر يبدأ جولة جديدة</p>'}
     <div class="row"><button class="ghost" id="bk">اطلع</button></div></div></div>`;
   const rv = $('#rv'), show = i => { const c = $('#c' + i); if(c) c.classList.add('on'); };
   const steps = [];
@@ -2393,14 +2516,15 @@ async function dashboard(){
 
 // ---------- نمط الحروف ----------
 const HN = 5;
-const HT = {b:{c:'#2f6bff', d:'#1f4fd1', n:'الفريق الأزرق', dir:'من فوق لتحت'}, r:{c:'#e5484d', d:'#b8343a', n:'الفريق الأحمر', dir:'من اليمين لليسار'}};
-const VIEW = urlCode && (params.has('tv') ? 'tv' : params.has('score') ? 'score' : '');
-const viewURL = k => location.origin + location.pathname + '?r=' + code + '&' + k;
+const HT = {b:{c:'#2f6bff', d:'#1f4fd1', l:'#e3ebff', n:'الفريق الأزرق', e:'🔵'}, r:{c:'#e5484d', d:'#b8343a', l:'#fde4e5', n:'الفريق الأحمر', e:'🔴'}};
+const VIEW = urlCode && (params.has('tv') || params.has('score')) ? 'tv' : '';
+const urlTeam = ['b','r'].includes(params.get('t')) ? params.get('t') : '';
+const viewURL = () => location.origin + location.pathname + '?r=' + code + '&tv';
+const teamURL = t => location.origin + location.pathname + '?r=' + code + '&t=' + t;
 const other = t => t === 'b' ? 'r' : 'b';
-const tName = (g, t) => (g.tm && g.tm[t] && g.tm[t].n) || HT[t].n;
-const tMem = (g, t) => (g.tm && g.tm[t] && Array.isArray(g.tm[t].m)) ? g.tm[t].m : [];
-const tCnt = (g, t) => { const c = g.cn && g.cn[t]; return tMem(g, t).map((_, i) => +(c && c[i]) || 0); };
+const tName = (g, t) => HT[t].n;
 const hQ = q => (Array.isArray(q) && HQ[q[0]] && HQ[q[0]][q[1]]) || null;
+const teamOf = t => players().filter(p => p.presence.tm === t && !p.presence.g);
 function hNbrs(i){
   const r = Math.floor(i / HN), c = i % HN, odd = r & 1, out = [];
   const d = odd ? [[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]] : [[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
@@ -2413,7 +2537,6 @@ function hReach(ow, t, starts){
   while(st.length){ const i = st.pop(); hNbrs(i).forEach(j => { if(!seen.has(j) && ow[j] === t){ seen.add(j); st.push(j); } }); }
   return seen;
 }
-// يرجع خلايا المسار الفايز أو null
 function hWin(ow, t){
   const idx = [...Array(HN).keys()];
   const A = t === 'b' ? idx : idx.map(r => r * HN), B = t === 'b' ? idx.map(c => (HN-1) * HN + c) : idx.map(r => r * HN + HN - 1);
@@ -2421,64 +2544,56 @@ function hWin(ow, t){
   const rb = hReach(ow, t, B);
   return [...ra].filter(i => rb.has(i));
 }
+// اللوحة: الأزرق فوق وتحت، والأحمر يمين ويسار
 function hexSVG(g, o = {}){
-  const s = 50, w = Math.sqrt(3) * s, pad = 16, W = w * (HN + .5) + pad * 2, H = s * 2 + s * 1.5 * (HN - 1) + pad * 2;
+  const s = 50, w = Math.sqrt(3) * s, pad = 46, W = w * (HN + .5) + pad * 2, H = s * 2 + s * 1.5 * (HN - 1) + pad * 2;
   const ow = String(g.ow || '').padEnd(HN*HN, '.'), bd = Array.isArray(g.bd) ? g.bd : [];
   const win = new Set(o.win || []);
-  const pts = (cx, cy) => [0,1,2,3,4,5].map(k => { const a = Math.PI / 180 * (60 * k - 30); return (cx + s * .96 * Math.cos(a)).toFixed(1) + ',' + (cy + s * .96 * Math.sin(a)).toFixed(1); }).join(' ');
+  const pts = (cx, cy, k = .97) => [0,1,2,3,4,5].map(n => { const a = Math.PI / 180 * (60 * n - 30); return (cx + s * k * Math.cos(a)).toFixed(1) + ',' + (cy + s * k * Math.sin(a)).toFixed(1); }).join(' ');
   let cells = '';
   for(let i = 0; i < HN*HN; i++){
     const r = Math.floor(i / HN), c = i % HN, cx = pad + w * (c + .5 + .5 * (r & 1)), cy = pad + s + s * 1.5 * r;
     const t = ow[i], sel = o.sel === i;
     const fill = t === 'b' ? HT.b.c : t === 'r' ? HT.r.c : sel ? '#ffd23f' : '#fff';
-    const ink = t === '.' ? '#1d2340' : '#fff';
     const can = o.click && t === '.';
-    cells += `<g ${can ? `data-hc="${i}" style="cursor:pointer"` : ''} class="${sel ? 'hsel' : ''}"><polygon points="${pts(cx, cy)}" fill="${fill}" stroke="${win.has(i) ? '#ffd23f' : t === '.' ? '#d9ccb4' : (t === 'b' ? HT.b.d : HT.r.d)}" stroke-width="${win.has(i) ? 7 : 3}"/><text x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${s * .9}" font-weight="800" fill="${ink}" font-family="'Baloo Bhaijaan 2',Tajawal,sans-serif">${esc(bd[i] || '')}</text></g>`;
+    cells += `<g ${can ? `data-hc="${i}" style="cursor:pointer"` : ''} class="${sel ? 'hsel' : ''}"><polygon points="${pts(cx, cy)}" fill="${fill}" stroke="${win.has(i) ? '#ffd23f' : '#e6d9c0'}" stroke-width="${win.has(i) ? 8 : 5}"/><text x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${s * .92}" font-weight="800" fill="${t === '.' ? '#1d2340' : '#fff'}" font-family="'Baloo Bhaijaan 2',Tajawal,sans-serif">${esc(bd[i] || '')}</text></g>`;
   }
-  const bar = 9;
-  return `<svg class="hex" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="لوحة الحروف">
-    <rect x="${pad}" y="0" width="${(W - pad*2).toFixed(0)}" height="${bar}" rx="4" fill="${HT.b.c}"/><rect x="${pad}" y="${(H - bar).toFixed(0)}" width="${(W - pad*2).toFixed(0)}" height="${bar}" rx="4" fill="${HT.b.c}"/>
-    <rect x="0" y="${pad}" width="${bar}" height="${(H - pad*2).toFixed(0)}" rx="4" fill="${HT.r.c}"/><rect x="${(W - bar).toFixed(0)}" y="${pad}" width="${bar}" height="${(H - pad*2).toFixed(0)}" rx="4" fill="${HT.r.c}"/>
+  const f = n => n.toFixed(0);
+  return `<svg class="hex" viewBox="0 0 ${f(W)} ${f(H)}" role="img" aria-label="لوحة الحروف">
+    <polygon points="0,0 ${f(W)},0 ${f(W-pad)},${pad} ${pad},${pad}" fill="${HT.b.c}"/>
+    <polygon points="0,${f(H)} ${f(W)},${f(H)} ${f(W-pad)},${f(H-pad)} ${pad},${f(H-pad)}" fill="${HT.b.c}"/>
+    <polygon points="0,0 ${pad},${pad} ${pad},${f(H-pad)} 0,${f(H)}" fill="${HT.r.c}"/>
+    <polygon points="${f(W)},0 ${f(W-pad)},${pad} ${f(W-pad)},${f(H-pad)} ${f(W)},${f(H)}" fill="${HT.r.c}"/>
+    <rect x="${pad}" y="${pad}" width="${f(W-pad*2)}" height="${f(H-pad*2)}" fill="#e6d9c0"/>
     ${cells}</svg>`;
 }
 const dots = n => '●'.repeat(n) + '○'.repeat(Math.max(0, 2 - n));
 function hStrip(g){
   const rw = g.rw || {};
-  const side = t => `<div class="hs ${t}"><b>${esc(tName(g, t))}</b><span class="dt">${dots(+rw[t] || 0)}</span><small>${HT[t].dir} · ${+(g.tc && g.tc[t]) || 0} جواب</small></div>`;
+  const side = t => `<div class="hs ${t}"><b>${HT[t].n}</b><span class="dt">${dots(+rw[t] || 0)}</span></div>`;
   return `<div class="hstrip">${side('b')}<div class="hr">الجولة<br><b>${g.rd || 1}</b><small>من 3</small></div>${side('r')}</div>`;
 }
-function hScore(g){
-  const team = t => { const m = tMem(g, t), c = tCnt(g, t), order = m.map((n, i) => [n, c[i]]).sort((a,b) => b[1] - a[1]);
-    return `<div class="card hcard ${t}"><b>${esc(tName(g, t))} <span class="dt">${dots(+(g.rw && g.rw[t]) || 0)}</span></b>
-      <div class="hbig">${+(g.tc && g.tc[t]) || 0}<small> جواب صح</small></div>
-      ${order.length ? `<ul class="live">${order.map(([n, k]) => `<li><span>${esc(n)}</span><span class="ok">${k}</span></li>`).join('')}</ul>` : '<p class="note" style="margin:0">ما فيه أسماء مسجلة</p>'}</div>`; };
-  return team('b') + team('r');
+function teamPanel(g, t, withQR){
+  const ms = teamOf(t), rw = (g && g.rw) || {};
+  return `<div class="tp ${t}"><div class="tph"><b>${HT[t].n}</b><span class="dt">${dots(+rw[t] || 0)}</span></div>
+    <div class="tpm">${ms.length ? ms.map(p => `<span>${esc(p.presence.n)}</span>`).join('') : '<small>ما دخل أحد</small>'}</div>
+    ${withQR ? `<div class="qr tpq">${qrSVG(teamURL(t))}</div><small>امسح وادخل مع ${HT[t].n}</small>` : ''}</div>`;
 }
 
 // منطق الأدمن
 function hNewBoard(){ return shuffle(HQ_LETTERS.slice()).slice(0, HN*HN); }
-function hTeamsFromLobby(){
-  const tm = {};
-  ['b','r'].forEach(t => {
-    const typed = String(S.hb[t].m || '').split(/[\n,،]+/).map(x => x.trim()).filter(Boolean);
-    const joined = players().filter(p => p.presence.tm === t).map(p => String(p.presence.n));
-    const m = [...new Set([...typed, ...joined])].slice(0, 20);
-    tm[t] = {n: (S.hb[t].n || '').trim().slice(0, 24) || HT[t].n, m};
-  });
-  return tm;
-}
 function hStart(){
   R.presence({spec: true}).catch(()=>{});
-  const tm = hTeamsFromLobby();
   host.undo = null; saved = '';
-  G = {...G, ph:'hb', gid: Math.random().toString(36).slice(2,7), mode:'huruf', tm, rw:{b:0, r:0}, rd:1, bd: hNewBoard(), ow: '.'.repeat(HN*HN),
-       cell:-1, q:null, cn:{b: tm.b.m.map(() => 0), r: tm.r.m.map(() => 0)}, tc:{b:0, r:0}, lw: Math.random() < .5 ? 'b' : 'r', bz:null, la:null, wt:null, qn:0, sc:{}, res:null, opts:null, kres:null};
+  G = {...G, ph:'hb', gid: Math.random().toString(36).slice(2,7), mode:'huruf', rw:{b:0, r:0}, rd:1, bd: hNewBoard(), ow: '.'.repeat(HN*HN),
+       cell:-1, q:null, tc:{b:0, r:0}, lw: Math.random() < .5 ? 'b' : 'r', bz:null, la:null, wt:null, qn:0, sc:{}, res:null, opts:null, kres:null};
   R.presence({g:G}).catch(()=>{});
 }
 function hPickQ(letter){
   const u = usedSet(), list = HQ[letter] || [];
-  let free = list.map((_, i) => i).filter(i => !u.has('h' + letter + i) && !(G.q && G.q[0] === letter && G.q[1] === i));
-  if(!free.length){ list.forEach((_, i) => u.delete('h' + letter + i)); free = list.map((_, i) => i).filter(i => !(G.q && G.q[0] === letter && G.q[1] === i)); }
+  const notCur = i => !(G.q && G.q[0] === letter && G.q[1] === i);
+  let free = list.map((_, i) => i).filter(i => !u.has('h' + letter + i) && notCur(i));
+  if(!free.length){ list.forEach((_, i) => u.delete('h' + letter + i)); free = list.map((_, i) => i).filter(notCur); }
   if(!free.length) free = [0];
   const i = free[Math.floor(Math.random() * free.length)]; u.add('h' + letter + i); saveUsed();
   return [letter, i];
@@ -2489,19 +2604,23 @@ function hPick(i){
 }
 function hOtherQ(){ if(G.ph === 'hq') setG({q: hPickQ(G.bd[G.cell]), bz:null, qn:(G.qn || 0) + 1}); }
 function hCancel(){ if(G.ph === 'hq') setG({ph:'hb', cell:-1, q:null, bz:null}); }
-function hAward(t, mi){
+function hShuffle(){
+  if(G.ph !== 'hb') return;
+  const ow = String(G.ow), used = new Set(G.bd.filter((_, i) => ow[i] !== '.'));
+  const pool = shuffle(HQ_LETTERS.filter(l => !used.has(l)));
+  setG({bd: G.bd.map((l, i) => ow[i] !== '.' ? l : pool.pop())});
+}
+function hAward(t){
   if(G.ph !== 'hq' || G.cell < 0) return;
   host.undo = JSON.parse(JSON.stringify(G));
   const ow = String(G.ow).split(''); ow[G.cell] = t; const nw = ow.join('');
-  const cn = {b: tCnt(G, 'b'), r: tCnt(G, 'r')}; if(mi >= 0 && mi < cn[t].length) cn[t][mi]++;
-  const tc = {b: +G.tc.b || 0, r: +G.tc.r || 0}; tc[t]++;
-  const who = mi >= 0 ? tMem(G, t)[mi] : '';
-  const la = {t, who: who || '', l: G.bd[G.cell], q: G.q};
-  const path = hWin(nw, t);
-  if(path){
+  const tc = {b: +(G.tc && G.tc.b) || 0, r: +(G.tc && G.tc.r) || 0}; tc[t]++;
+  const fb = (Array.isArray(G.bz) ? G.bz : []).find(x => x[2] === t);
+  const la = {t, who: fb ? fb[1] : '', l: G.bd[G.cell]};
+  if(hWin(nw, t)){
     const rw = {b: +G.rw.b || 0, r: +G.rw.r || 0}; rw[t]++;
-    setG({ph:'hw', ow: nw, cn, tc, rw, la, lw: t, wt: t, cell:-1, bz:null});
-  } else setG({ph:'hb', ow: nw, cn, tc, la, lw: t, cell:-1, q:null, bz:null});
+    setG({ph:'hw', ow: nw, tc, rw, la, lw: t, wt: t, cell:-1, bz:null});
+  } else setG({ph:'hb', ow: nw, tc, la, lw: t, cell:-1, q:null, bz:null});
 }
 function hUndo(){ if(host.undo){ G = host.undo; host.undo = null; lastKey = ''; R.presence({g:G}).catch(()=>{}); } }
 function hNextRound(){
@@ -2515,13 +2634,12 @@ function hEnd(){
   setG({ph:'he'});
   if(saved === G.gid) return; saved = G.gid;
   const rw = G.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r';
-  const mem = [];
-  ['b','r'].forEach(t => tMem(G, t).forEach((n, i) => mem.push([n + ' (' + tName(G, t) + ')', tCnt(G, t)[i]])));
+  const mem = ['b','r'].flatMap(t => teamOf(t).map(p => [p.presence.n + ' ' + HT[t].e, 0]));
   const rec = {code, at: Date.now(), mode:'huruf', cats:[], n: G.rd, admin: P.n,
-    players: [[tName(G, w) + ' 🏆', +rw[w] || 0], [tName(G, other(w)), +rw[other(w)] || 0], ...mem.sort((a,b) => b[1] - a[1])]};
+    players: [[HT[w].n + ' 🏆', +rw[w] || 0], [HT[other(w)].n, +rw[other(w)] || 0], ...mem]};
   fetch(DB + '/history/' + Date.now() + '_' + G.gid + '.json', {method:'PUT', body: JSON.stringify(rec)}).catch(()=>{});
 }
-function hTick(now){
+function hTick(){
   if(G.ph === 'hq'){
     const k = G.gid + ':' + G.qn, list = Array.isArray(G.bz) ? G.bz.slice() : [];
     let ch = false;
@@ -2531,159 +2649,138 @@ function hTick(now){
     R.peers().forEach(p => { const h = p.presence && p.presence.hp; if(h && h.k === G.gid + ':' + G.rd && h.t && !host.hpSeen.has(p.peer + h.t)){ host.hpSeen.add(p.peer + h.t); hPick(+h.i); } });
   }
 }
+const membersKey = () => ['b','r'].map(t => teamOf(t).map(p => p.presence.n).join(',')).join('|');
 
-// الرسم
-function hLinks(){
-  return `<div class="card"><b>📺 الشاشات</b>
-    <p class="note" style="text-align:start;margin:0 0 8px">افتح «شاشة الحروف» في آيباد أو تلفزيون، و«شاشة النتائج» في جوال ثاني. كل وحدة برابطها.</p>
-    <div class="row" style="margin-top:0"><button class="ghost" data-cpv="tv">انسخ رابط شاشة الحروف</button><button class="ghost" data-cpv="score">انسخ رابط شاشة النتائج</button></div>
-    <div class="row"><button class="ghost" data-qrv="tv">باركود شاشة الحروف</button><button class="ghost" data-qrv="score">باركود النتائج</button></div></div>`;
+// جوال الأدمن واللاعبين
+function screenCard(){
+  return `<div class="card"><b>📺 شاشة العرض</b><div class="row" style="margin-top:0"><button class="ghost" id="cpv">انسخ الرابط</button><button class="ghost" id="qrv">باركود</button></div></div>`;
 }
-function bindLinks(){
-  app.querySelectorAll('[data-cpv]').forEach(b => b.onclick = () => { const u = viewURL(b.dataset.cpv); navigator.clipboard.writeText(u).then(() => b.textContent = 'تم النسخ ✓', () => b.textContent = u); });
-  app.querySelectorAll('[data-qrv]').forEach(b => b.onclick = () => { $('#qrB').innerHTML = qrSVG(viewURL(b.dataset.qrv)); $('#qrC').textContent = b.dataset.qrv === 'tv' ? 'شاشة الحروف' : 'شاشة النتائج'; $('#qrBig').style.display = 'flex'; });
+function bindScreen(){
+  const c = $('#cpv'); if(c) c.onclick = () => navigator.clipboard.writeText(viewURL()).then(() => c.textContent = 'تم النسخ ✓', () => c.textContent = viewURL());
+  const q = $('#qrv'); if(q) q.onclick = () => { $('#qrB').innerHTML = qrSVG(viewURL()); $('#qrC').textContent = 'شاشة العرض'; $('#qrBig').style.display = 'flex'; };
+  app.querySelectorAll('[data-tq]').forEach(b => b.onclick = () => { const t = b.dataset.tq; $('#qrB').innerHTML = qrSVG(teamURL(t)); $('#qrC').textContent = HT[t].n; $('#qrBig').style.display = 'flex'; });
 }
 function teamPick(mine){
   const cur = mine.presence.tm;
-  return `<div class="row">${['b','r'].map(t => `<button class="tbtn ${t} ${cur === t ? 'sel' : ''}" data-jt="${t}">${cur === t ? '✓ ' : ''}${esc(tName(hostState() || {}, t))}</button>`).join('')}</div>`;
+  return `<div class="row">${['b','r'].map(t => `<button class="tbtn ${t} ${cur === t ? 'sel' : ''}" data-jt="${t}">${cur === t ? '✓ ' : ''}${HT[t].n}</button>`).join('')}</div>`;
 }
 function bindTeamPick(){ app.querySelectorAll('[data-jt]').forEach(b => b.onclick = () => { R.presence({tm: b.dataset.jt}).catch(()=>{}); lastKey = ''; draw(); }); }
 
 function drawHLobby(g, mine){
-  const key = 'hlobby' + (isHost ? '' : (mine.presence.tm || '-') + JSON.stringify(g.tm || {}));
-  if(lastKey !== key){ lastKey = key;
+  const key = 'hlobby' + (isHost ? '' : (mine.presence.tm || '-')) + membersKey();
+  if(lastKey === key) return; lastKey = key;
+  if(isHost){
     app.innerHTML = `<div class="pop">
-      <div class="card" style="text-align:center"><b>🔤 نمط الحروف</b><p class="note" style="margin:0">${esc(HT.b.n)} يوصل ${HT.b.dir}، و${esc(HT.r.n)} ${HT.r.dir}. كل حرف سؤال جوابه يبدأ فيه، واللي يوصل أول ياخذ الجولة. من 3 جولات، اللي ياخذ جولتين يفوز.</p></div>
-      ${isHost ? `
       <div class="card"><b>النمط</b><div class="modes">${Object.entries(MODES).map(([k,m]) => `<button data-mode="${k}" class="${k===S.mode?'sel':''}">${m.t}<small>${m.d}</small></button>`).join('')}</div></div>
-      ${['b','r'].map(t => `<div class="card hcard ${t}"><b>${HT[t].n} · ${HT[t].dir}</b>
-        <input data-tn="${t}" maxlength="24" placeholder="اسم الفريق (اختياري)" value="${esc(S.hb[t].n)}">
-        <textarea data-tmm="${t}" rows="3" placeholder="أسماء اللاعبين، كل اسم بسطر">${esc(S.hb[t].m)}</textarea>
-        <div class="pl" id="jp${t}" style="margin-top:8px"></div></div>`).join('')}
-      ${hLinks()}
-      <p class="note">اللي يدخل من جواله يختار فريقه وينضاف اسمه تلقائي، ويصير عنده زر «أعرفها 🔔» عشان أسرع واحد.</p>
-      <button id="hgo">ابدأ اللعب</button>` : `
-      <div class="card" style="text-align:center"><b>اختر فريقك</b>${teamPick(mine)}<p class="note" style="margin:8px 0 0">ننتظر الأدمن يبدأ…</p></div>`}
-      <p class="note" style="margin:10px 0 0">لاعبين يدخلون من جوالاتهم (اختياري):</p>
-      <div class="qr" style="max-width:200px">${qrSVG(joinURL())}</div><div class="big" style="font-size:40px">${esc(code)}</div>
-      <div class="card"><b>اللي دخلوا (<span id="pc">0</span>)</b><div class="pl" id="pl"></div></div>
+      ${['b','r'].map(t => `<div class="card hcard ${t}"><b>${HT[t].n} (${teamOf(t).length})</b><div class="pl">${teamOf(t).map(p => `<span class="chip ${t}">${esc(p.presence.n)}</span>`).join('') || '<span class="note" style="margin:0">ما دخل أحد</span>'}</div>
+        <div class="row"><button class="ghost" data-tq="${t}">باركود ${HT[t].n}</button></div></div>`).join('')}
+      ${screenCard()}
+      <button id="hgo">ابدأ اللعب</button>
       <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
-    if(isHost){
-      app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; S.tl = TIMES[S.mode][1]; if(S.mode === 'kalak' && S.cats.length < 2) S.cats = realCats.slice(); setG({mode: S.mode, tl: S.tl, cats: S.cats.slice()}); lastKey = ''; draw(); });
-      const pub = () => { const tm = {}; ['b','r'].forEach(t => tm[t] = {n: S.hb[t].n.trim() || HT[t].n, m: S.hb[t].m.split(/[\n,،]+/).map(x => x.trim()).filter(Boolean)}); setG({tm}); };
-      app.querySelectorAll('[data-tn]').forEach(el => el.oninput = () => { S.hb[el.dataset.tn].n = el.value; pub(); });
-      app.querySelectorAll('[data-tmm]').forEach(el => el.oninput = () => { S.hb[el.dataset.tmm].m = el.value; pub(); });
-      bindLinks();
-      $('#hgo').onclick = hStart;
-    } else bindTeamPick();
-    $('#bk').onclick = leave;
+    app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; S.tl = TIMES[S.mode][1]; if(S.mode === 'kalak' && S.cats.length < 2) S.cats = realCats.slice(); setG({mode: S.mode, tl: S.tl, cats: S.cats.slice()}); lastKey = ''; draw(); });
+    bindScreen();
+    $('#hgo').onclick = hStart;
+  } else {
+    const t = mine.presence.tm;
+    app.innerHTML = `<div class="pop"><div class="card" style="text-align:center"><b>${t ? 'أنت مع ' + HT[t].n : 'اختر فريقك'}</b>${teamPick(mine)}<p class="note" style="margin:8px 0 0">ننتظر الأدمن يبدأ…</p></div>
+      <div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
+    bindTeamPick();
   }
-  const ps = players().filter(p => !(isHost && p.sameTab) && !p.presence.g);
-  $('#pc').textContent = ps.length;
-  $('#pl').innerHTML = ps.length ? ps.map(p => `<span class="chip ${p.presence.tm || ''}">${esc(p.presence.n)}${p.presence.tm ? ' · ' + (p.presence.tm === 'b' ? '🔵' : '🔴') : ''}</span>`).join('') : '<span class="note" style="margin:0">ما فيه أحد للحين</span>';
-  ['b','r'].forEach(t => { const el = $('#jp' + t); if(el) el.innerHTML = ps.filter(p => p.presence.tm === t).map(p => `<span class="chip">📱 ${esc(p.presence.n)}</span>`).join(''); });
+  $('#bk').onclick = leave;
 }
 
 function drawH(g, mine){
-  const bzN = Array.isArray(g.bz) ? g.bz.length : 0;
-  const myBz = L.bz === g.gid + ':' + g.qn;
-  const key = 'h' + g.ph + g.gid + g.rd + g.ow + g.cell + g.qn + bzN + JSON.stringify(g.rw) + JSON.stringify(g.cn) + (mine.presence.tm || '') + (myBz ? 'z' : '') + (host.undo ? 'u' : '');
+  const bzN = Array.isArray(g.bz) ? g.bz.length : 0, myBz = L.bz === g.gid + ':' + g.qn;
+  const key = 'h' + g.ph + g.gid + g.rd + g.ow + g.cell + g.qn + bzN + JSON.stringify(g.rw) + (g.bd || []).join('') + (mine.presence.tm || '') + (myBz ? 'z' : '') + (host.undo ? 'u' : '');
   if(lastKey === key) return;
   const fresh = !String(lastKey).startsWith('h' + g.ph + g.gid + g.rd);
   lastKey = key;
   const qq = hQ(g.q), turn = g.lw || 'b';
   const winCells = g.ph === 'hw' && g.wt ? hWin(String(g.ow), g.wt) : null;
-  const bzList = bzN ? `<div class="card"><b>🔔 ترتيب اللي ضغطوا</b><div class="pl">${g.bz.map((x, i) => `<span class="chip ${x[2]}">${i+1}. ${esc(x[1])}</span>`).join('')}</div></div>` : '';
-  const laTxt = g.la ? `<p class="note hla">آخر حرف (${esc(g.la.l)}) ${g.la.who ? 'جاوبه ' + esc(g.la.who) : 'أخذه'} لـ<b style="color:${HT[g.la.t].c}">${esc(tName(g, g.la.t))}</b></p>` : '';
+  const bzList = bzN ? `<div class="card"><b>🔔 أول من ضغط</b><div class="pl">${g.bz.map((x, i) => `<span class="chip ${x[2]}">${i+1}. ${esc(x[1])}</span>`).join('')}</div></div>` : '';
+  const done = (+((g.rw || {}).b) || 0) >= 2 || (+((g.rw || {}).r) || 0) >= 2;
   let body = '';
-  if(isHost){
-    if(g.ph === 'hb') body = `${laTxt}<p class="note" style="font-weight:700">الدور على <span style="color:${HT[turn].c}">${esc(tName(g, turn))}</span> يختار حرف، اضغط الحرف اللي يقولونه</p>
-      ${hexSVG(g, {click: true})}
-      <div class="row">${host.undo ? '<button class="ghost" id="hun">↩️ تراجع عن آخر حرف</button>' : ''}<button class="ghost" id="hsc">📊 النتائج</button></div>
-      <div id="hscb" style="display:none">${hScore(g)}</div>${hLinks()}`;
-    else if(g.ph === 'hq') body = `<div class="hletter">${esc(g.bd[g.cell])}</div>
-      <div class="q" style="text-align:center">${qq ? esc(qq[0]) : ''}</div>
-      <div class="ans"><small>الجواب (لك بس)</small>${qq ? esc(qq[1]) : ''}</div>
-      ${bzList}
-      ${['b','r'].map(t => `<div class="card hcard ${t}"><b>✓ جاوب صح من ${esc(tName(g, t))}</b><div class="pl">${tMem(g, t).map((n, i) => `<button class="mb ${t}" data-aw="${t}:${i}">${esc(n)}</button>`).join('')}<button class="mb ${t}" data-aw="${t}:-1">${tMem(g, t).length ? 'غيرهم / الفريق' : 'الفريق'}</button></div></div>`).join('')}
-      <div class="row"><button class="ghost" id="hoq">🔄 سؤال ثاني لنفس الحرف</button><button class="ghost" id="hca">رجوع للوحة</button></div>`;
-    else if(g.ph === 'hw') body = `<h1 style="text-align:center;color:${HT[g.wt].c}">🏆 ${esc(tName(g, g.wt))} فاز بالجولة ${g.rd}</h1>${hexSVG(g, {win: winCells})}
-      <button id="hnr">${((+g.rw.b || 0) >= 2 || (+g.rw.r || 0) >= 2) ? 'النتيجة النهائية 🏆' : 'الجولة ' + ((g.rd || 1) + 1) + ' ▶'}</button>
-      ${host.undo ? '<div class="row"><button class="ghost" id="hun">↩️ تراجع (انحسب غلط)</button></div>' : ''}`;
-  } else {
-    const myT = mine.presence.tm;
-    if(!myT && g.ph !== 'he') body = `<div class="card" style="text-align:center"><b>اختر فريقك عشان تقدر تضغط الجرس</b>${teamPick(mine)}</div>`;
-    if(g.ph === 'hb') body += `${laTxt}<p class="note" style="font-weight:700">الدور على <span style="color:${HT[turn].c}">${esc(tName(g, turn))}</span> يختار حرف</p>${hexSVG(g)}`;
-    else if(g.ph === 'hq') body += `<div class="hletter">${esc(g.bd[g.cell])}</div><div class="q" style="text-align:center">${qq ? esc(qq[0]) : ''}</div>
-      ${myT ? (myBz ? `<div class="card wait"><b>ضغطت! 🔔</b><p class="note" style="margin:4px 0 0">${(() => { const k = bzN ? g.bz.findIndex(x => x[0] === mine.peer) : -1; return k === 0 ? 'أنت الأول، جاوب بصوت عالي!' : k > 0 ? 'ترتيبك ' + (k+1) : 'ننتظر…'; })()}</p></div>` : `<button class="buzz ${myT}" id="bzz">أعرفها 🔔</button>`) : ''}
-      ${bzList}`;
-    else if(g.ph === 'hw') body += `<h1 style="text-align:center;color:${HT[g.wt].c}">🏆 ${esc(tName(g, g.wt))} فاز بالجولة ${g.rd}</h1>${hexSVG(g, {win: winCells})}`;
-  }
   if(g.ph === 'he'){
     const rw = g.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r';
-    body = `<h1 style="text-align:center;color:${HT[w].c}">🏆 ${esc(tName(g, w))} فاز!</h1><p class="note" style="font-size:20px;font-weight:800">${+rw.b || 0} - ${+rw.r || 0}</p>${hScore(g)}
-      ${isHost ? '<button id="hag">لعبة جديدة</button>' : '<p class="note">الأدمن يقدر يبدأ لعبة جديدة</p>'}`;
+    body = `<h1 style="text-align:center;color:${HT[w].c}">🏆 ${HT[w].n} فاز!</h1><p class="note" style="font-size:22px;font-weight:800">${+rw.b || 0} - ${+rw.r || 0}</p>
+      ${isHost ? '<button id="hag">لعبة جديدة / غيّر النمط</button>' : '<p class="note">الأدمن يقدر يبدأ لعبة جديدة</p>'}`;
+  } else if(isHost){
+    if(g.ph === 'hb') body = `<p class="note" style="font-weight:700">يختار: <span style="color:${HT[turn].c}">${HT[turn].n}</span></p>
+      ${hexSVG(g, {click: true})}
+      <div class="row"><button class="ghost" id="hsh">🔀 غيّر الحروف</button>${host.undo ? '<button class="ghost" id="hun">↩️ تراجع</button>' : ''}</div>${screenCard()}`;
+    else if(g.ph === 'hq') body = `<div class="hletter">${esc(g.bd[g.cell])}</div>
+      <div class="q" style="text-align:center">${qq ? esc(qq[0]) : ''}</div>
+      <div class="ans"><small>الجواب</small>${qq ? esc(qq[1]) : ''}</div>
+      ${bzList}
+      <div class="row"><button class="mb b big2" data-aw="b">✓ ${HT.b.n}</button><button class="mb r big2" data-aw="r">✓ ${HT.r.n}</button></div>
+      <div class="row"><button class="ghost" id="hoq">🔄 سؤال ثاني</button><button class="ghost" id="hca">رجوع للحروف</button></div>`;
+    else if(g.ph === 'hw') body = `<h1 style="text-align:center;color:${HT[g.wt].c}">🏆 ${HT[g.wt].n} فاز بالجولة ${g.rd}</h1>${hexSVG(g, {win: winCells})}
+      <button id="hnr">${done ? 'النتيجة النهائية 🏆' : 'الجولة ' + ((g.rd || 1) + 1) + ' ▶'}</button>
+      ${host.undo ? '<div class="row"><button class="ghost" id="hun">↩️ تراجع</button></div>' : ''}`;
+  } else {
+    const myT = mine.presence.tm;
+    if(!myT) body = `<div class="card" style="text-align:center"><b>اختر فريقك</b>${teamPick(mine)}</div>`;
+    else if(g.ph === 'hb') body = `<div class="pstat ${myT}">يختار ${HT[turn].n} حرف…</div>`;
+    else if(g.ph === 'hq') body = `<div class="hletter">${esc(g.bd[g.cell])}</div>
+      ${myBz ? `<div class="pstat ${myT}">${(() => { const k = bzN ? g.bz.findIndex(x => x[0] === mine.peer) : -1; return k === 0 ? 'أنت الأول! جاوب 🔔' : k > 0 ? 'ضغطت، ترتيبك ' + (k+1) : 'ضغطت…'; })()}</div>` : `<button class="buzz ${myT}" id="bzz">🔔</button>`}`;
+    else if(g.ph === 'hw') body = `<h1 style="text-align:center;color:${HT[g.wt].c}">🏆 ${HT[g.wt].n} فاز بالجولة ${g.rd}</h1>`;
   }
   app.innerHTML = `<div class="${fresh ? 'pop' : ''}">${hStrip(g)}${body}<div class="row"><button class="ghost" id="bk">اطلع</button></div></div>`;
   if(fresh && (g.ph === 'hw' || g.ph === 'he')) confetti(g.ph === 'he' ? 5000 : 2500);
   app.querySelectorAll('[data-hc]').forEach(el => el.onclick = () => hPick(+el.dataset.hc));
-  app.querySelectorAll('[data-aw]').forEach(b => b.onclick = () => { const [t, i] = b.dataset.aw.split(':'); hAward(t, +i); });
+  app.querySelectorAll('[data-aw]').forEach(b => b.onclick = () => hAward(b.dataset.aw));
   const on = (id, f) => { const e = $('#' + id); if(e) e.onclick = f; };
-  on('hun', hUndo); on('hoq', hOtherQ); on('hca', hCancel); on('hnr', hNextRound);
-  on('hsc', () => { const e = $('#hscb'); e.style.display = e.style.display ? '' : 'none'; });
+  on('hun', hUndo); on('hoq', hOtherQ); on('hca', hCancel); on('hnr', hNextRound); on('hsh', hShuffle);
   on('hag', () => { lastKey = ''; host.undo = null; setG({ph:'lobby', qi:-1}); });
   on('bzz', () => { L.bz = g.gid + ':' + g.qn; R.presence({bz:{k: L.bz}}).catch(()=>{}); if(navigator.vibrate) navigator.vibrate(60); draw(); });
   on('bk', leave);
-  bindTeamPick(); bindLinks();
+  bindTeamPick(); bindScreen();
 }
 
-// شاشة العرض (آيباد / تلفزيون) وشاشة النتائج
+// شاشة العرض: الحروف + الفريقين + الباركود + الجرس
 function drawTV(g){
-  if(!g || g.mode !== 'huruf' || g.ph === 'lobby' || !['hb','hq','hw','he'].includes(g.ph)){
-    const key = 'tvw' + (g ? g.mode + JSON.stringify(g.tm || {}) : '');
-    if(lastKey === key) return; lastKey = key;
-    app.innerHTML = `<div class="pop" style="text-align:center">${VIEW === 'tv' ? '<h1>📺 شاشة الحروف</h1>' : '<h1>📊 شاشة النتائج</h1>'}
-      <p class="note">${g && g.mode === 'huruf' ? 'جاهزة، ننتظر الأدمن يبدأ…' : 'هذي الشاشة لنمط الحروف. خلّ الأدمن يختار نمط «🔤 الحروف».'}</p>
-      ${g && g.mode === 'huruf' ? `<div class="hstrip">${['b','r'].map(t => `<div class="hs ${t}"><b>${esc(tName(g, t))}</b><small>${HT[t].dir}</small><small>${esc(tMem(g, t).join('، '))}</small></div>`).join('<div></div>')}</div>` : ''}
-      <p class="note">اللاعبين يدخلون من جوالاتهم بالباركود (اختياري)</p><div class="qr" style="max-width:260px">${qrSVG(location.origin + location.pathname + '?r=' + code)}</div><div class="big">${esc(code)}</div></div>`;
+  const live = g && g.mode === 'huruf' && ['hb','hq','hw','he'].includes(g.ph);
+  const bzN = live && Array.isArray(g.bz) ? g.bz.length : 0;
+  const key = 'tv' + (g ? g.mode + g.ph + g.gid + g.rd + g.ow + g.cell + g.qn + JSON.stringify(g.rw) + (g.bd || []).join('') : '') + bzN + membersKey() + (L.tvSel === undefined ? '' : L.tvSel);
+  if(lastKey === key) return;
+  const fresh = !String(lastKey).startsWith('tv' + (g ? g.mode + g.ph + g.gid + g.rd : ''));
+  lastKey = key;
+  if(!live){
+    const ok = g && g.mode === 'huruf';
+    app.innerHTML = `<div class="tvg3">${teamPanel(g, 'b', true)}<div class="tvc">${ok ? `<h1 class="tvt">🔤 الحروف</h1><p class="tvt" style="font-weight:600">امسحوا الباركود وادخلوا مع فريقكم</p>` : `<p class="tvt">خلّ الأدمن يختار نمط «🔤 الحروف»</p>`}</div>${teamPanel(g, 'r', true)}</div>`;
     return;
   }
-  const bzN = Array.isArray(g.bz) ? g.bz.length : 0;
-  const key = 'tv' + VIEW + g.ph + g.gid + g.rd + g.ow + g.cell + g.qn + bzN + JSON.stringify(g.rw) + JSON.stringify(g.cn) + JSON.stringify(g.tm) + (L.tvSel === undefined ? '' : L.tvSel);
-  if(lastKey === key) return;
-  const fresh = !String(lastKey).startsWith('tv' + VIEW + g.ph + g.gid + g.rd);
-  lastKey = key;
-  const qq = hQ(g.q), turn = g.lw || 'b', winCells = g.ph === 'hw' && g.wt ? hWin(String(g.ow), g.wt) : null;
-  const first = bzN ? g.bz[0] : null;
-  let body = '';
-  if(VIEW === 'score'){
-    const st = g.ph === 'hb' ? `الدور على ${tName(g, turn)} يختار` : g.ph === 'hq' ? `سؤال حرف (${g.bd[g.cell]})` : g.ph === 'hw' ? `🏆 ${tName(g, g.wt)} فاز بالجولة ${g.rd}` : '🏁 انتهت اللعبة';
-    body = `<p class="note" style="font-size:20px;font-weight:800">${esc(st)}</p>${first ? `<p class="note">🔔 أول من ضغط: <b>${esc(first[1])}</b></p>` : ''}${hScore(g)}`;
-  } else {
-    const side = g.ph === 'hq' ? `<div class="tvq"><div class="hletter">${esc(g.bd[g.cell])}</div><div class="q">${qq ? esc(qq[0]) : ''}</div>${first ? `<div class="tvbz ${first[2]}">🔔 ${esc(first[1])}</div>` : ''}</div>`
-      : g.ph === 'hb' ? `<p class="tvt">الدور على <b style="color:${HT[turn].c}">${esc(tName(g, turn))}</b> يختار حرف${L.tvSel === undefined ? ' (تقدرون تضغطون عليه هنا)' : ''}</p>`
-      : g.ph === 'hw' ? `<h1 class="tvt" style="color:${HT[g.wt].c}">🏆 ${esc(tName(g, g.wt))} فاز بالجولة ${g.rd}!</h1>`
-      : (() => { const rw = g.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r'; return `<h1 class="tvt" style="color:${HT[w].c}">🏆 ${esc(tName(g, w))} فاز باللعبة! ${+rw.b || 0} - ${+rw.r || 0}</h1>`; })();
-    body = `<div class="tvg"><div>${side}</div><div>${hexSVG(g, {click: g.ph === 'hb', sel: g.ph === 'hq' ? g.cell : L.tvSel, win: winCells})}</div></div>`;
-  }
-  app.innerHTML = `<div class="${fresh ? 'pop' : ''}">${hStrip(g)}${body}</div>`;
+  const turn = g.lw || 'b', first = bzN ? g.bz[0] : null, winCells = g.ph === 'hw' && g.wt ? hWin(String(g.ow), g.wt) : null;
+  const rw = g.rw || {}, w = (+rw.b || 0) >= (+rw.r || 0) ? 'b' : 'r';
+  const banner = g.ph === 'hq' ? (first ? `<div class="tvbz ${first[2]}">🔔 ${esc(first[1])}${bzN > 1 ? `<small> ثم ${g.bz.slice(1, 4).map(x => esc(x[1])).join('، ')}</small>` : ''}</div>` : `<div class="tvbz">حرف ${esc(g.bd[g.cell])} · مين يضغط أول؟ 🔔</div>`)
+    : g.ph === 'hb' ? `<div class="tvbz ${turn}">يختار ${HT[turn].n} حرف</div>`
+    : g.ph === 'hw' ? `<div class="tvbz ${g.wt}">🏆 ${HT[g.wt].n} فاز بالجولة ${g.rd}!</div>`
+    : `<div class="tvbz ${w}">🏆 ${HT[w].n} فاز باللعبة! ${+rw.b || 0} - ${+rw.r || 0}</div>`;
+  app.innerHTML = `<div class="${fresh ? 'pop' : ''}"><div class="tvtop"><span>الجولة ${g.rd || 1} من 3</span>${banner}</div>
+    <div class="tvg3">${teamPanel(g, 'b', true)}<div class="tvc">${hexSVG(g, {click: g.ph === 'hb', sel: g.ph === 'hq' ? g.cell : L.tvSel, win: winCells})}</div>${teamPanel(g, 'r', true)}</div></div>`;
   if(fresh && (g.ph === 'hw' || g.ph === 'he')) confetti(g.ph === 'he' ? 6000 : 3000);
   app.querySelectorAll('[data-hc]').forEach(el => el.onclick = () => { L.tvSel = +el.dataset.hc; R.presence({hp:{k: g.gid + ':' + g.rd, i: L.tvSel, t: Date.now()}}).catch(()=>{}); draw(); setTimeout(() => { L.tvSel = undefined; }, 2500); });
 }
 async function enterView(c){
   document.body.classList.add('tvmode');
-  $('#codeTag').textContent = c + (VIEW === 'tv' ? ' · شاشة الحروف' : ' · النتائج');
+  $('#codeTag').textContent = c + ' · شاشة العرض';
   app.innerHTML = '<p class="note">لحظة…</p>';
   try {
     const d = await (await fetch(DB + '/rooms/' + c + '.json')).json();
     const alive = d && typeof d === 'object' && Object.values(d).some(p => p && Date.now() - (+p.s || 0) < 60000);
-    if(!alive){ app.innerHTML = `<div class="card pop" style="text-align:center"><h2>ما فيه غرفة شغالة بالكود ${esc(c)}</h2><p class="note">خلّ الأدمن يسوي الغرفة أول، بعدين حدّث الصفحة.</p><button id="rt">حدّث</button></div>`; $('#rt').onclick = () => location.reload(); return; }
+    if(!alive){ app.innerHTML = `<div class="card pop" style="text-align:center"><h2>ما فيه غرفة شغالة بالكود ${esc(c)}</h2><button id="rt">حدّث</button></div>`; $('#rt').onclick = () => location.reload(); return; }
   } catch(e) { app.innerHTML = `<div class="card pop"><h2>تأكد من الإنترنت</h2><button id="rt">جرب مرة ثانية</button></div>`; $('#rt').onclick = () => location.reload(); return; }
   const room = fbRoom(c); room.open(); R = room; code = c; isHost = false;
-  R.presence({n:'', spec: true, tv: VIEW, s: Date.now()}).catch(()=>{});
+  R.presence({n:'', spec: true, tv: 1, s: Date.now()}).catch(()=>{});
   R.onPeers(() => draw()); draw();
 }
 
+$('#stopG').onclick = () => {
+  if(!isHost || !G || !confirm('توقف اللعبة وترجع لصفحة الانتظار؟ تقدر تغيّر النمط وتكمل بنفس الغرفة.')) return;
+  host.undo = null; lastKey = '';
+  setG({ph:'lobby', qi:-1, sc:{}, res:null, opts:null, kres:null, hold:false, bz:null, q:null});
+  draw();
+};
 setInterval(() => { if(R){ hostTick(); draw(); } }, 250);
 if(params.has('admin')) dashboard(); else if(VIEW) enterView(urlCode); else home();
 }
